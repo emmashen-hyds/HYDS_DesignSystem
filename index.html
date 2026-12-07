@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYDS Design System｜半年設計</title>
+<meta name="description" content="半年設計 HYDS Design System：品牌色彩、文字、間距、圖示與 UI 元件規範。">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<button class="hy-icon-btn hy-icon-btn--secondary menu-btn" id="menuBtn" aria-label="開啟目錄"></button>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#top">
+      <div class="brand-mark">HY</div>
+      <div><div class="brand-name">HYDS</div><div class="brand-sub">Design System v0.1</div></div>
+    </a>
+    <nav class="nav">
+      <div class="nav-group"><div class="nav-title">開始</div>
+        <a href="#intro">介紹</a><a href="#start">如何使用</a><a href="#principles">設計原則</a></div>
+      <div class="nav-group"><div class="nav-title">Foundations 基礎</div>
+        <a href="#color">色彩 Color</a><a href="#typography">文字 Typography</a><a href="#spacing">間距 Spacing</a>
+        <a href="#radius">圓角 Radius</a><a href="#shadow">陰影 Shadow</a><a href="#layout">版面 Layout</a><a href="#icons">圖示 Icons</a></div>
+      <div class="nav-group"><div class="nav-title">Components 元件</div>
+        <a href="#button">Button 按鈕</a><a href="#chip">Chip 選項</a><a href="#badge">Badge 狀態</a>
+        <a href="#selection">Checkbox・Radio・Toggle</a><a href="#field">輸入欄位</a><a href="#quantity">Quantity 數量</a>
+        <a href="#step">Step 步驟</a><a href="#avatar">Avatar 頭像</a><a href="#feedback">Toast・Tooltip</a></div>
+      <div class="nav-group"><div class="nav-title">資源</div>
+        <a href="#resources">下載與 AI 使用</a></div>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <!-- 介紹 -->
+    <section class="hero" id="intro">
+      <div class="blob" style="width:420px;height:420px;right:-80px;top:-140px;background:var(--hy-wood-200)"></div>
+      <div class="blob" style="width:300px;height:300px;right:240px;bottom:-180px;background:var(--hy-wood-300);opacity:.6"></div>
+      <div class="blob" style="width:260px;height:260px;right:-40px;bottom:-120px;background:var(--hy-wood-100)"></div>
+      <span class="hy-badge hy-badge--warning tag-draft">初版規劃中</span>
+      <h1>HYDS Design System</h1>
+      <p>半年設計的設計語言：黑色主色、木質金點綴、寬鬆留白。這裡整理了品牌色彩、文字、間距、圖示與 UI 元件，讓大家做網頁或小工具時，都能用同一套樣子。</p>
+      <div class="actions">
+        <a class="hy-btn hy-btn--primary" href="#start">開始使用</a>
+        <a class="hy-btn hy-btn--secondary hy-btn--icon-left" href="#resources" data-icon="download">下載 Token</a>
+      </div>
+    </section>
+
+    <!-- 如何使用 -->
+    <section class="section" id="start">
+      <div class="eyebrow">Getting started</div>
+      <h2>如何使用</h2>
+      <p class="lead">依照你的角色選一種方式。不管哪一種，都請優先使用「語意」Token（例如 <code>text/primary</code>），不要直接寫色碼。</p>
+      <div class="grid grid-3">
+        <div class="panel"><span data-icon="pen-tool"></span><h4>設計師</h4><p>在 Figma 使用 HYDS 元件庫與變數。元件都已綁定 Token，改主檔就會全部同步。</p></div>
+        <div class="panel"><span data-icon="monitor"></span><h4>工程師</h4><p>在網頁載入 <code>tokens.css</code> 和 <code>components.css</code>，用 <code>var(--hy-…)</code> 變數與 <code>hy-</code> 開頭的 class。</p></div>
+        <div class="panel"><span data-icon="sparkles"></span><h4>用 AI 做小工具</h4><p>把 <code>DESIGN.md</code> 的網址或內容貼給 AI（Claude、Cursor、v0…），請它照這份規範做畫面。</p></div>
+      </div>
+      <h3 style="margin-top:32px">最快的開始方式</h3>
+      <p class="note">在 HTML 的 &lt;head&gt; 放這兩行，就能使用全部的顏色、文字與元件樣式。</p>
+      <pre id="snippetLink"></pre>
+      <h3>給 AI 的一句話</h3>
+      <p class="note">複製下面這段，貼在你跟 AI 的對話最前面。</p>
+      <pre id="snippetPrompt"></pre>
+    </section>
+
+    <!-- 原則 -->
+    <section class="section" id="principles">
+      <div class="eyebrow">Principles</div>
+      <h2>設計原則</h2>
+      <p class="lead">這些是做 HYDS 畫面時最常用到的判斷依據。</p>
+      <div class="rule-list" id="rules"></div>
+    </section>
+
+    <!-- 色彩 -->
+    <section class="section" id="color">
+      <div class="eyebrow">Foundations</div>
+      <h2>色彩 Color</h2>
+      <p class="lead">分兩層：原色（Primitives）是調色盤，語意色（Semantic）說明「用在哪裡」。做畫面時用語意色；點色塊可以複製色碼。</p>
+      <h3>語意色 Semantic</h3>
+      <div id="semanticTables"></div>
+      <h3>原色 Primitives</h3>
+      <p class="note">灰、木質金是品牌主色；Muted 系列用在狀態的底色與文字，亮色系列只用在狀態圓點與圖示。</p>
+      <div class="scale-head"><div></div><div>50</div><div>100</div><div>200</div><div>300</div><div>400</div><div>500</div><div>600</div><div>700</div><div>800</div><div>900</div></div>
+      <div id="scales"></div>
+    </section>
+
+    <!-- 文字 -->
+    <section class="section" id="typography">
+      <div class="eyebrow">Foundations</div>
+      <h2>文字 Typography</h2>
+      <p class="lead">英數用 Sora，中文用 Noto Sans TC。Body 用在閱讀的段落，行高比較寬；Label 用在按鈕、標籤這類短文字，行高比較緊。字距：16px 以上 6%，16px 以下 4%。</p>
+      <div id="typeList"></div>
+    </section>
+
+    <!-- 間距 -->
+    <section class="section" id="spacing">
+      <div class="eyebrow">Foundations</div>
+      <h2>間距 Spacing</h2>
+      <p class="lead">以 4 的倍數為主。元件內距常用 xs–lg，區塊之間常用 xl–4xl。</p>
+      <div id="spaceList"></div>
+    </section>
+
+    <!-- 圓角 -->
+    <section class="section" id="radius">
+      <div class="eyebrow">Foundations</div>
+      <h2>圓角 Radius</h2>
+      <p class="lead">小元件用 sm（8），按鈕與輸入框用 md（12），卡片用 lg（16），大區塊用 xl（24）；Chip、Badge、頭像用 full。</p>
+      <div class="grid grid-3" id="radiusList"></div>
+    </section>
+
+    <!-- 陰影 -->
+    <section class="section" id="shadow">
+      <div class="eyebrow">Foundations</div>
+      <h2>陰影 Shadow</h2>
+      <p class="lead">陰影只用在需要「浮起來」的元件。卡片、浮層（下拉選單、日曆）不加陰影，用白底區分就好。</p>
+      <div class="grid grid-3" id="shadowList"></div>
+    </section>
+
+    <!-- 版面 -->
+    <section class="section" id="layout">
+      <div class="eyebrow">Foundations</div>
+      <h2>版面 Layout</h2>
+      <p class="lead">四個斷點。桌機內容最寬 1280 置中；長段落每行最多約 720px，比較好讀。</p>
+      <table class="token-table" id="layoutTable"></table>
+      <h3 style="margin-top:32px">背景層次</h3>
+      <p class="note">頁面底 bg/subtle → 大卡片 bg/page → 卡片內的次區塊 bg/subtle → 最上層的白色元件 bg/surface。大卡片與面板不加邊框。</p>
+      <div class="demo on-subtle" style="padding:24px">
+        <div style="flex:1;background:var(--hy-bg-page);border-radius:24px;padding:24px;display:flex;gap:16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:200px;background:var(--hy-bg-subtle);border-radius:16px;padding:20px;font:400 12px/18px var(--hy-font-primary);color:var(--hy-text-tertiary)">bg/subtle 次區塊
+            <div style="margin-top:12px;background:var(--hy-bg-surface);border-radius:12px;padding:16px;color:var(--hy-text-primary)">bg/surface 白色元件</div></div>
+          <div style="flex:1;min-width:200px;padding:20px;font:400 12px/18px var(--hy-font-primary);color:var(--hy-text-tertiary)">bg/page 大卡片</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon -->
+    <section class="section" id="icons">
+      <div class="eyebrow">Foundations</div>
+      <h2>圖示 Icons</h2>
+      <p class="lead">20×20、線寬 1.75、圓角端點。白底用 icon/default，黑底用 icon/on-inverse（木質金），停用用 icon/disabled。點圖示可以複製 SVG。</p>
+      <div class="icon-toolbar">
+        <div class="hy-search" style="flex:1;max-width:320px"><span data-icon="search"></span><input class="hy-input" id="iconSearch" placeholder="搜尋圖示名稱" aria-label="搜尋圖示"></div>
+        <span class="muted" id="iconCount" style="font-size:14px"></span>
+      </div>
+      <div id="iconGroups"></div>
+    </section>
+
+    <!-- Button -->
+    <section class="section" id="button">
+      <div class="eyebrow">Components</div>
+      <h2>Button 按鈕</h2>
+      <p class="lead">Primary 黑底用在頁面最主要的一個動作；Secondary 白底用在其他動作。預設有陰影，滑過時陰影消失、Secondary 換成木質金底。</p>
+      <div class="comp-block">
+        <div class="demo">
+          <div class="demo-label">md（高 44）</div>
+          <button class="hy-btn hy-btn--primary">送出報價</button>
+          <button class="hy-btn hy-btn--secondary">儲存草稿</button>
+          <button class="hy-btn hy-btn--primary hy-btn--icon-left" data-icon="plus">新增項目</button>
+          <button class="hy-btn hy-btn--secondary hy-btn--icon-right" data-icon-right="arrow-right">下一步</button>
+          <button class="hy-btn hy-btn--primary" disabled>停用</button>
+          <div class="demo-label">sm（高 34）</div>
+          <button class="hy-btn hy-btn--primary hy-btn--sm">確認</button>
+          <button class="hy-btn hy-btn--secondary hy-btn--sm">取消</button>
+          <button class="hy-btn hy-btn--secondary hy-btn--sm hy-btn--icon-left" data-icon="download">下載</button>
+        </div>
+        <div class="spec"><b>規格</b>　md：內距左右 20、radius/md；sm：內距左右 16、radius/sm。有圖示那一側內距少 4。文字 Label 標籤/14/medium。</div>
+        <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
+      <div class="comp-block">
+        <h3>Text Button 文字按鈕・Icon Button 圖示按鈕</h3>
+        <div class="demo">
+          <button class="hy-text-btn">查看全部</button>
+          <button class="hy-text-btn" data-icon="edit">編輯</button>
+          <button class="hy-text-btn hy-text-btn--sm">取消</button>
+          <span style="width:24px"></span>
+          <button class="hy-icon-btn" aria-label="關閉" data-icon="close"></button>
+          <button class="hy-icon-btn hy-icon-btn--secondary" aria-label="更多" data-icon="more-horizontal"></button>
+          <button class="hy-icon-btn hy-icon-btn--sm" aria-label="上一個月" data-icon="chevron-left"></button>
+          <button class="hy-icon-btn" aria-label="停用" data-icon="trash" disabled></button>
+        </div>
+        <div class="spec"><b>用法</b>　文字按鈕用在低強調的操作（查看全部、編輯、取消）；只有圖示的按鈕一定要加 aria-label。滑過都是淡木質金底 bg/accent-subtle。</div>
+        <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
+    </section>
+
+    <!-- Chip -->
+    <section class="section" id="chip">
+      <div class="eyebrow">Components</div>
+      <h2>Chip 選項</h2>
+      <p class="lead">可點選的膠囊選項，選取後變黑底。Chip Card 是卡片版，用在需要圖示和補充說明的選擇。</p>
+      <div class="comp-block">
+        <div class="demo" data-toggle-group>
+          <button class="hy-chip" aria-pressed="true">品牌識別</button>
+          <button class="hy-chip" aria-pressed="false">網站設計</button>
+          <button class="hy-chip" aria-pressed="false">影像製作</button>
+          <button class="hy-chip" disabled>停用</button>
+          <div class="demo-label">sm</div>
+          <button class="hy-chip hy-chip--sm" aria-pressed="false">急件</button>
+          <button class="hy-chip hy-chip--sm" aria-pressed="true">含稅</button>
+        </div>
+        <div class="spec"><b>狀態</b>　Default 白底＋border/subtle、Hover 木質金 bg/accent、Selected 黑底 action/primary、Disabled bg/subtle。</div>
+        <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
+      <div class="comp-block">
+        <h3>Chip Card</h3>
+        <div class="demo on-subtle" data-toggle-group>
+          <button class="hy-chip-card" aria-pressed="true"><span data-icon="pen-tool"></span><span><div class="hy-chip-card__title">品牌識別設計</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
+          <button class="hy-chip-card" aria-pressed="false"><span data-icon="layout"></span><span><div class="hy-chip-card__title">網站 UI 設計</div><div class="hy-chip-card__meta">UI/UX</div></span></button>
+          <button class="hy-chip-card" aria-pressed="false"><span data-icon="video"></span><span><div class="hy-chip-card__title">形象影片</div><div class="hy-chip-card__meta">影像製作</div></span></button>
+        </div>
+        <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
+    </section>
+
+    <!-- Badge -->
+    <section class="section" id="badge">
+      <div class="eyebrow">Components</div>
+      <h2>Badge 狀態</h2>
+      <p class="lead">顯示狀態，不能點。底色用 status/*/bg-strong，圓點用亮色 status/*/icon，不加邊框。</p>
+      <div class="demo">
+        <span class="hy-badge">草稿</span>
+        <span class="hy-badge hy-badge--info">已送出</span>
+        <span class="hy-badge hy-badge--warning">待確認</span>
+        <span class="hy-badge hy-badge--success">已成交</span>
+        <span class="hy-badge hy-badge--danger">未成交</span>
+        <div class="demo-label">sm</div>
+        <span class="hy-badge hy-badge--sm hy-badge--success">已成交</span>
+        <span class="hy-badge hy-badge--sm hy-badge--warning">待確認</span>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Selection -->
+    <section class="section" id="selection">
+      <div class="eyebrow">Components</div>
+      <h2>Checkbox・Radio・Toggle</h2>
+      <p class="lead">整列都可以點，滑過時整塊出現 bg/subtle 底。勾選後是黑底；Radio 中間是木質金圓點。Toggle 用在「立刻生效」的設定。</p>
+      <div class="grid grid-3">
+        <div class="demo col"><div class="demo-label">Checkbox 可複選</div>
+          <label class="hy-check"><input type="checkbox" checked>開立發票</label>
+          <label class="hy-check"><input type="checkbox">印刷監製</label>
+          <label class="hy-check"><input type="checkbox" disabled>停用</label></div>
+        <div class="demo col"><div class="demo-label">Radio 單選</div>
+          <label class="hy-check"><input type="radio" name="pay" checked>一次付清</label>
+          <label class="hy-check"><input type="radio" name="pay">分兩期</label>
+          <label class="hy-check"><input type="radio" name="pay" disabled>停用</label></div>
+        <div class="demo col"><div class="demo-label">Toggle 開關</div>
+          <label class="hy-check hy-toggle"><input type="checkbox" role="switch" checked>顯示含稅價</label>
+          <label class="hy-check hy-toggle"><input type="checkbox" role="switch">寄送副本</label></div>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre id="codeSelection"></pre></details>
+    </section>
+
+    <!-- Field -->
+    <section class="section" id="field">
+      <div class="eyebrow">Components</div>
+      <h2>輸入欄位</h2>
+      <p class="lead">Input、Select、Textarea、Search 共用同一種外框：白底、1.5px border/default、radius/md。Focus 只用黑框，不加外圈。標題與提示文字左右內縮 8，對齊圓角內側。</p>
+      <div class="demo" style="align-items:flex-start;gap:24px">
+        <div class="hy-field"><label class="hy-field__label">客戶名稱 <small>必填</small></label><input class="hy-input" placeholder="例如：好日子咖啡"><div class="hy-field__hint">會顯示在報價單抬頭</div></div>
+        <div class="hy-field"><label class="hy-field__label">專案類型</label><select class="hy-select"><option>品牌識別設計</option><option>網站設計</option><option>影像製作</option></select><div class="hy-field__hint">&nbsp;</div></div>
+        <div class="hy-field hy-field--error"><label class="hy-field__label">Email</label><input class="hy-input" value="hello@" aria-invalid="true"><div class="hy-field__hint">Email 格式不正確</div></div>
+        <div class="hy-field"><label class="hy-field__label">停用</label><input class="hy-input" value="無法編輯" disabled></div>
+        <div class="hy-field"><label class="hy-field__label">備註 <small>選填</small></label><textarea class="hy-textarea" placeholder="付款條件、交期等"></textarea></div>
+        <div class="hy-field"><label class="hy-field__label">Search</label><div class="hy-search"><span data-icon="search"></span><input class="hy-input" placeholder="搜尋項目"></div></div>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Quantity -->
+    <section class="section" id="quantity">
+      <div class="eyebrow">Components</div>
+      <h2>Quantity 數量</h2>
+      <p class="lead">加減數量。到最小值時減號停用，到最大值時加號停用。數字用 Sora。</p>
+      <div class="demo">
+        <div class="hy-quantity" data-quantity data-min="0" data-max="10"><button aria-label="減少" data-icon="minus"></button><output>1</output><button aria-label="增加" data-icon="plus"></button></div>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Step -->
+    <section class="section" id="step">
+      <div class="eyebrow">Components</div>
+      <h2>Step 步驟</h2>
+      <p class="lead">顯示流程進度。Done 木質金底＋勾、Current 黑底、Upcoming 白底灰框。桌機用卡片式手風琴，平板與手機用橫式 Step Segment。</p>
+      <div class="demo col">
+        <div class="demo-label">Step Indicator</div>
+        <div style="display:flex;gap:12px"><span class="hy-step-indicator hy-step-indicator--done" data-icon-small="check"></span><span class="hy-step-indicator hy-step-indicator--current">2</span><span class="hy-step-indicator hy-step-indicator--upcoming">3</span></div>
+        <div class="demo-label">Step Segment</div>
+        <div class="demo on-subtle" style="width:100%;padding:16px">
+          <div class="hy-step-segment" style="width:100%"><div class="is-done" data-icon-small="check">選擇項目</div><div class="is-current"><b>2</b>客戶資料</div><div><b>3</b>付款方式</div><div><b>4</b>確認送出</div></div>
+        </div>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Avatar -->
+    <section class="section" id="avatar">
+      <div class="eyebrow">Components</div>
+      <h2>Avatar 頭像</h2>
+      <p class="lead">沒有照片時顯示姓名縮寫，木質金底。尺寸 lg 48、md 40、sm 32、xs 24。</p>
+      <div class="demo">
+        <span class="hy-avatar hy-avatar--lg">HY</span><span class="hy-avatar">EM</span><span class="hy-avatar hy-avatar--sm">AL</span><span class="hy-avatar hy-avatar--xs">J</span>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Feedback -->
+    <section class="section" id="feedback">
+      <div class="eyebrow">Components</div>
+      <h2>Toast・Tooltip</h2>
+      <p class="lead">Toast 是短暫通知，黑底白字、左側狀態色小點，動作文字用木質金，顯示約 4 秒。Tooltip 是滑過時的簡短說明。</p>
+      <div class="demo" style="gap:24px">
+        <div class="hy-toast">已儲存草稿 <button>復原</button></div>
+        <div class="hy-toast hy-toast--info">報價單已寄出</div>
+        <div class="hy-toast hy-toast--danger">送出失敗，請再試一次</div>
+        <div class="hy-tooltip">複製連結</div>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Resources -->
+    <section class="section" id="resources">
+      <div class="eyebrow">Resources</div>
+      <h2>下載與 AI 使用</h2>
+      <p class="lead">這些檔案都可以直接下載或用網址引用。</p>
+      <div class="grid grid-2">
+        <div class="panel"><span data-icon="file-text"></span><h4>DESIGN.md</h4><p>給 AI 讀的設計規範：顏色、文字、元件規則與禁止事項，一份就夠。</p><p style="margin-top:16px"><a class="hy-text-btn" href="DESIGN.md" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="layers"></span><h4>tokens.css</h4><p>所有 Token 的 CSS 變數，以及 .hy-text-* 文字樣式 class。</p><p style="margin-top:16px"><a class="hy-text-btn" href="tokens.css" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="grid"></span><h4>components.css</h4><p>Button、Chip、Badge、表單欄位等元件樣式（需搭配 tokens.css）。</p><p style="margin-top:16px"><a class="hy-text-btn" href="components.css" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="sliders"></span><h4>tokens.json</h4><p>結構化的 Token 資料，方便轉成 Tailwind、Figma 或其他工具的格式。</p><p style="margin-top:16px"><a class="hy-text-btn" href="tokens.json" data-icon="external">開啟</a></p></div>
+      </div>
+      <footer>HYDS Design System v0.1・初版規劃中，內容會持續更新。來源：Figma「設計工具發散地」。</footer>
+    </section>
+  </main>
+</div>
+<div class="hy-toast copied-toast" id="copiedToast">已複製</div>
+<script src="assets/icons.js"></script>
+<script src="assets/tokens-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

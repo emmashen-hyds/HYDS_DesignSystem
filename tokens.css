@@ -1,0 +1,235 @@
+/* HYDS Design Tokens — 由 scripts/build_tokens.py 產生，請勿手動修改 */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+:root {
+  /* 原色 Primitives */
+  --hy-white: #ffffff;
+  --hy-black: #000000;
+  --hy-gray-50: #f9f9f9;
+  --hy-gray-100: #f0f0f0;
+  --hy-gray-200: #dddddd;
+  --hy-gray-300: #c4c4c4;
+  --hy-gray-400: #a6a6a6;
+  --hy-gray-500: #888888;
+  --hy-gray-600: #686868;
+  --hy-gray-700: #484848;
+  --hy-gray-800: #2e2e2e;
+  --hy-gray-900: #1a1a1a;
+  --hy-wood-50: #fdf7ec;
+  --hy-wood-100: #f3ead8;
+  --hy-wood-200: #eadabb;
+  --hy-wood-300: #d8c59f;
+  --hy-wood-400: #baa57e;
+  --hy-wood-500: #9d8766;
+  --hy-wood-600: #806d51;
+  --hy-wood-700: #66553f;
+  --hy-wood-800: #4e402f;
+  --hy-wood-900: #372c20;
+  --hy-green-muted-50: #ecfcf6;
+  --hy-green-muted-100: #d8f3ea;
+  --hy-green-muted-200: #bbeada;
+  --hy-green-muted-300: #9ed5c3;
+  --hy-green-muted-400: #7ab6a3;
+  --hy-green-muted-500: #619886;
+  --hy-green-muted-600: #4d7b6d;
+  --hy-green-muted-700: #416056;
+  --hy-green-muted-800: #314840;
+  --hy-green-muted-900: #20322c;
+  --hy-blue-muted-50: #effaff;
+  --hy-blue-muted-100: #d8eaf3;
+  --hy-blue-muted-200: #bbdaea;
+  --hy-blue-muted-300: #9ed0e8;
+  --hy-blue-muted-400: #7bb0cb;
+  --hy-blue-muted-500: #6192aa;
+  --hy-blue-muted-600: #4e768a;
+  --hy-blue-muted-700: #415c6a;
+  --hy-blue-muted-800: #314650;
+  --hy-blue-muted-900: #203038;
+  --hy-orange-muted-50: #fff6f0;
+  --hy-orange-muted-100: #fde7d9;
+  --hy-orange-muted-200: #fbd5bd;
+  --hy-orange-muted-300: #ffb486;
+  --hy-orange-muted-400: #e4905c;
+  --hy-orange-muted-500: #c17544;
+  --hy-orange-muted-600: #9d5e36;
+  --hy-orange-muted-700: #794b2e;
+  --hy-orange-muted-800: #583a28;
+  --hy-orange-muted-900: #3e281a;
+  --hy-red-muted-50: #fff5f4;
+  --hy-red-muted-100: #ffe5e3;
+  --hy-red-muted-200: #ffd1ce;
+  --hy-red-muted-300: #f1b6b3;
+  --hy-red-muted-400: #d39593;
+  --hy-red-muted-500: #b27a77;
+  --hy-red-muted-600: #906260;
+  --hy-red-muted-700: #6f4e4d;
+  --hy-red-muted-800: #543b3a;
+  --hy-red-muted-900: #3b2827;
+  --hy-green-50: #ecfbf3;
+  --hy-green-100: #d5f6e4;
+  --hy-green-200: #b7efd2;
+  --hy-green-300: #89e4b8;
+  --hy-green-400: #59dca3;
+  --hy-green-500: #0fd392;
+  --hy-green-600: #00a974;
+  --hy-green-700: #008157;
+  --hy-green-800: #005b3c;
+  --hy-green-900: #003823;
+  --hy-blue-50: #eff8ff;
+  --hy-blue-100: #dbf0ff;
+  --hy-blue-200: #c1e5ff;
+  --hy-blue-300: #86caf8;
+  --hy-blue-400: #55b4ef;
+  --hy-blue-500: #17a0e4;
+  --hy-blue-600: #0083bd;
+  --hy-blue-700: #006695;
+  --hy-blue-800: #004b6f;
+  --hy-blue-900: #00324b;
+  --hy-orange-50: #fff4ef;
+  --hy-orange-100: #ffe7db;
+  --hy-orange-200: #ffd6c0;
+  --hy-orange-300: #ffb790;
+  --hy-orange-400: #ff9b64;
+  --hy-orange-500: #ff812f;
+  --hy-orange-600: #d3630f;
+  --hy-orange-700: #a54a01;
+  --hy-orange-800: #773300;
+  --hy-orange-900: #4c1e00;
+  --hy-red-50: #fff4f2;
+  --hy-red-100: #ffe6e3;
+  --hy-red-200: #ffd4ce;
+  --hy-red-300: #ffa398;
+  --hy-red-400: #fd776b;
+  --hy-red-500: #f0534a;
+  --hy-red-600: #ca3d37;
+  --hy-red-700: #a12e29;
+  --hy-red-800: #78221e;
+  --hy-red-900: #521613;
+
+  /* 語意色 Semantic — 做畫面時用這一層 */
+  --hy-text-primary: var(--hy-gray-900);
+  --hy-text-secondary: var(--hy-gray-700);
+  --hy-text-tertiary: var(--hy-gray-600);
+  --hy-text-disabled: var(--hy-gray-500);
+  --hy-text-inverse: var(--hy-white);
+  --hy-text-accent: var(--hy-wood-700);
+  --hy-text-highlight: var(--hy-wood-500);
+  --hy-bg-page: var(--hy-gray-50);
+  --hy-bg-surface: var(--hy-white);
+  --hy-bg-subtle: var(--hy-gray-100);
+  --hy-bg-inverse: var(--hy-black);
+  --hy-bg-accent: var(--hy-wood-200);
+  --hy-bg-accent-subtle: var(--hy-wood-100);
+  --hy-bg-range: #eadabb8c;
+  --hy-border-subtle: var(--hy-gray-100);
+  --hy-border-default: var(--hy-gray-200);
+  --hy-border-strong: var(--hy-gray-300);
+  --hy-border-hover: var(--hy-gray-500);
+  --hy-border-accent: var(--hy-wood-300);
+  --hy-icon-default: var(--hy-gray-700);
+  --hy-icon-on-inverse: var(--hy-wood-300);
+  --hy-icon-disabled: var(--hy-gray-400);
+  --hy-action-primary: var(--hy-black);
+  --hy-action-primary-hover: var(--hy-gray-800);
+  --hy-action-secondary: var(--hy-white);
+  --hy-action-secondary-hover: var(--hy-gray-100);
+  --hy-action-disabled: var(--hy-gray-100);
+  --hy-status-neutral-bg: var(--hy-gray-50);
+  --hy-status-neutral-bg-strong: var(--hy-gray-100);
+  --hy-status-neutral-border: var(--hy-gray-200);
+  --hy-status-neutral-icon: var(--hy-gray-500);
+  --hy-status-neutral-text: var(--hy-gray-700);
+  --hy-status-success-bg: var(--hy-green-muted-50);
+  --hy-status-success-bg-strong: var(--hy-green-muted-100);
+  --hy-status-success-border: var(--hy-green-muted-200);
+  --hy-status-success-icon: var(--hy-green-500);
+  --hy-status-success-text: var(--hy-green-muted-700);
+  --hy-status-info-bg: var(--hy-blue-muted-50);
+  --hy-status-info-bg-strong: var(--hy-blue-muted-100);
+  --hy-status-info-border: var(--hy-blue-muted-200);
+  --hy-status-info-icon: var(--hy-blue-500);
+  --hy-status-info-text: var(--hy-blue-muted-700);
+  --hy-status-warning-bg: var(--hy-orange-muted-50);
+  --hy-status-warning-bg-strong: var(--hy-orange-muted-100);
+  --hy-status-warning-border: var(--hy-orange-muted-200);
+  --hy-status-warning-icon: var(--hy-orange-500);
+  --hy-status-warning-text: var(--hy-orange-muted-700);
+  --hy-status-danger-bg: var(--hy-red-muted-50);
+  --hy-status-danger-bg-strong: var(--hy-red-muted-100);
+  --hy-status-danger-border: var(--hy-red-muted-200);
+  --hy-status-danger-icon: var(--hy-red-500);
+  --hy-status-danger-text: var(--hy-red-muted-700);
+
+  /* 間距 Spacing */
+  --hy-spacing-none: 0px;
+  --hy-spacing-3xs: 2px;
+  --hy-spacing-2xs: 4px;
+  --hy-spacing-xs: 8px;
+  --hy-spacing-sm: 12px;
+  --hy-spacing-md: 16px;
+  --hy-spacing-lg: 20px;
+  --hy-spacing-xl: 24px;
+  --hy-spacing-2xl: 32px;
+  --hy-spacing-3xl: 40px;
+  --hy-spacing-4xl: 48px;
+  --hy-spacing-5xl: 64px;
+  --hy-spacing-6xl: 80px;
+
+  /* 圓角 Radius */
+  --hy-radius-none: 0px;
+  --hy-radius-xs: 4px;
+  --hy-radius-sm: 8px;
+  --hy-radius-md: 12px;
+  --hy-radius-lg: 16px;
+  --hy-radius-xl: 24px;
+  --hy-radius-2xl: 32px;
+  --hy-radius-3xl: 40px;
+  --hy-radius-full: 999px;
+
+  /* 陰影 Shadow */
+  --hy-shadow-button-primary: 0 8px 32px rgba(0,0,0,.16);
+  --hy-shadow-button-secondary: 0 8px 40px rgba(0,0,0,.04);
+  --hy-shadow-selected: 0 4px 24px rgba(0,0,0,.32);
+  --hy-shadow-range-edge: 0 4px 12px rgba(198,131,65,.2);
+  --hy-shadow-highlight-glow: 0 4px 8px rgba(157,135,102,.4);
+  --hy-shadow-knob: 0 2px 6px rgba(0,0,0,.16);
+
+  /* 字體 Font */
+  --hy-font-primary: 'Sora', 'Noto Sans TC', system-ui, sans-serif;
+  --hy-font-number: 'Sora', system-ui, sans-serif;
+  --hy-container-max: 1280px;
+}
+
+/* 文字樣式 Text styles：class 名稱 .hy-text-<名稱> */
+.hy-text-display-lg { font-family: var(--hy-font-primary); font-weight: 700; font-size: 48px; line-height: 60px; letter-spacing: 0.06em; }
+.hy-text-display-md { font-family: var(--hy-font-primary); font-weight: 700; font-size: 40px; line-height: 52px; letter-spacing: 0.06em; }
+.hy-text-heading-h1 { font-family: var(--hy-font-primary); font-weight: 700; font-size: 32px; line-height: 44px; letter-spacing: 0.06em; }
+.hy-text-heading-h2 { font-family: var(--hy-font-primary); font-weight: 700; font-size: 28px; line-height: 38px; letter-spacing: 0.06em; }
+.hy-text-heading-h3 { font-family: var(--hy-font-primary); font-weight: 700; font-size: 24px; line-height: 34px; letter-spacing: 0.06em; }
+.hy-text-heading-h4 { font-family: var(--hy-font-primary); font-weight: 700; font-size: 20px; line-height: 30px; letter-spacing: 0.06em; }
+.hy-text-heading-h5 { font-family: var(--hy-font-primary); font-weight: 600; font-size: 18px; line-height: 28px; letter-spacing: 0.06em; }
+.hy-text-heading-h6 { font-family: var(--hy-font-primary); font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: 0.06em; }
+.hy-text-body-18-regular { font-family: var(--hy-font-primary); font-weight: 400; font-size: 18px; line-height: 28px; letter-spacing: 0.06em; }
+.hy-text-body-18-medium { font-family: var(--hy-font-primary); font-weight: 600; font-size: 18px; line-height: 28px; letter-spacing: 0.06em; }
+.hy-text-body-18-bold { font-family: var(--hy-font-primary); font-weight: 700; font-size: 18px; line-height: 28px; letter-spacing: 0.06em; }
+.hy-text-body-16-regular { font-family: var(--hy-font-primary); font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: 0.06em; }
+.hy-text-body-16-medium { font-family: var(--hy-font-primary); font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: 0.06em; }
+.hy-text-body-16-bold { font-family: var(--hy-font-primary); font-weight: 700; font-size: 16px; line-height: 24px; letter-spacing: 0.06em; }
+.hy-text-body-14-regular { font-family: var(--hy-font-primary); font-weight: 400; font-size: 14px; line-height: 22px; letter-spacing: 0.04em; }
+.hy-text-body-14-medium { font-family: var(--hy-font-primary); font-weight: 600; font-size: 14px; line-height: 22px; letter-spacing: 0.04em; }
+.hy-text-body-14-bold { font-family: var(--hy-font-primary); font-weight: 700; font-size: 14px; line-height: 22px; letter-spacing: 0.04em; }
+.hy-text-body-12-regular { font-family: var(--hy-font-primary); font-weight: 400; font-size: 12px; line-height: 18px; letter-spacing: 0.04em; }
+.hy-text-body-12-medium { font-family: var(--hy-font-primary); font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: 0.04em; }
+.hy-text-body-12-bold { font-family: var(--hy-font-primary); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: 0.04em; }
+.hy-text-label-16-regular { font-family: var(--hy-font-primary); font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: 0.06em; }
+.hy-text-label-16-medium { font-family: var(--hy-font-primary); font-weight: 600; font-size: 16px; line-height: 20px; letter-spacing: 0.06em; }
+.hy-text-label-16-bold { font-family: var(--hy-font-primary); font-weight: 700; font-size: 16px; line-height: 20px; letter-spacing: 0.06em; }
+.hy-text-label-14-regular { font-family: var(--hy-font-primary); font-weight: 400; font-size: 14px; line-height: 18px; letter-spacing: 0.04em; }
+.hy-text-label-14-medium { font-family: var(--hy-font-primary); font-weight: 600; font-size: 14px; line-height: 18px; letter-spacing: 0.04em; }
+.hy-text-label-14-bold { font-family: var(--hy-font-primary); font-weight: 700; font-size: 14px; line-height: 18px; letter-spacing: 0.04em; }
+.hy-text-label-12-regular { font-family: var(--hy-font-primary); font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0.04em; }
+.hy-text-label-12-medium { font-family: var(--hy-font-primary); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.04em; }
+.hy-text-label-12-bold { font-family: var(--hy-font-primary); font-weight: 700; font-size: 12px; line-height: 16px; letter-spacing: 0.04em; }
+.hy-text-number-xl { font-family: var(--hy-font-number); font-weight: 600; font-size: 32px; line-height: 44px; letter-spacing: 0.06em; }
+.hy-text-number-lg { font-family: var(--hy-font-number); font-weight: 600; font-size: 24px; line-height: 34px; letter-spacing: 0.06em; }
+.hy-text-number-md { font-family: var(--hy-font-number); font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: 0.06em; }
+.hy-text-number-sm { font-family: var(--hy-font-number); font-weight: 400; font-size: 14px; line-height: 22px; letter-spacing: 0.04em; }

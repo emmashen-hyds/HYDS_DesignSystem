@@ -1,0 +1,146 @@
+# HYDS Design System — 給 AI 與開發者的設計規範
+
+> 半年設計（HYDS）的設計語言。用 AI 工具（Claude、Cursor、v0、Lovable…）做畫面時，請把這份文件整份交給 AI。
+> 版本：v0.1（初版規劃中）
+
+## 0. 必須遵守
+
+1. 在 `<head>` 載入兩個檔案，**只使用裡面的變數與 class**：
+   ```html
+   <link rel="stylesheet" href="https://emmashen-hyds.github.io/HYDS_DesignSystem/tokens.css">
+   <link rel="stylesheet" href="https://emmashen-hyds.github.io/HYDS_DesignSystem/components.css">
+   ```
+2. 顏色只用語意變數 `var(--hy-…)`，**不要寫色碼**，也不要發明新顏色。
+3. 字級、行高、字距用 `.hy-text-*` class 或下表數值，**不要自己訂字級**。
+4. 間距與圓角只用 `--hy-spacing-*`、`--hy-radius-*`。
+5. 有現成元件（`hy-btn`、`hy-chip`、`hy-input`…）就直接用，不要重做。
+
+## 1. 視覺風格
+
+- **主色是黑色**（`--hy-action-primary`）。主要按鈕、選取狀態都是黑色。
+- **木質金是點綴**（wood 色系）：Hover 底色、黑底上的圖示、強調文字。不要大面積使用。
+- **乾淨、寬鬆、扁平**：卡片白底、**無邊框、無陰影**。不要用玻璃感（半透明＋模糊）、不要漸層按鈕。
+- **有底色的元素不加同色系邊框**（Badge、提示框、面板）。只有白底小元件用 `--hy-border-subtle` 細框。
+- 浮層（下拉選單、日曆）：白底＋`--hy-border-subtle` 細框，**不加陰影**。
+- 背景層次：頁面 `--hy-bg-subtle` → 大卡片 `--hy-bg-page` → 卡片內次區塊 `--hy-bg-subtle` → 白色元件 `--hy-bg-surface`。
+- 裝飾背景（選用）：`--hy-bg-subtle` 底加幾顆大型模糊圓（wood/100–300，`filter: blur(60px)`）。
+
+## 2. 顏色（語意變數）
+
+| 用途 | 變數 |
+|---|---|
+| 主要文字 / 次要 / 輔助 / 停用 | `--hy-text-primary` / `--hy-text-secondary` / `--hy-text-tertiary` / `--hy-text-disabled` |
+| 深色底上的文字 | `--hy-text-inverse` |
+| 金色強調文字 | `--hy-text-accent` |
+| 頁面底 / 卡片 / 次區塊 / 深色區塊 | `--hy-bg-page` / `--hy-bg-surface` / `--hy-bg-subtle` / `--hy-bg-inverse` |
+| Hover、選取底色（木質金） | `--hy-bg-accent`、淡色 `--hy-bg-accent-subtle` |
+| 邊框（由淺到深） | `--hy-border-subtle` / `--hy-border-default` / `--hy-border-strong` / `--hy-border-hover` |
+| 主要按鈕 / Hover | `--hy-action-primary` / `--hy-action-primary-hover` |
+| 次要按鈕 / 停用 | `--hy-action-secondary` / `--hy-action-disabled` |
+| 圖示 | `--hy-icon-default`（白底）、`--hy-icon-on-inverse`（黑底，木質金）、`--hy-icon-disabled` |
+| 狀態 | `--hy-status-{neutral,info,success,warning,danger}-{bg,bg-strong,icon,text}` |
+
+狀態意義：neutral 草稿、info 已送出、warning 待確認、success 已成交、danger 未成交／錯誤。
+狀態標籤：底色用 `bg-strong`、文字用 `text`、圓點用 `icon`（亮色），不加邊框。
+
+## 3. 文字
+
+- 字體：`var(--hy-font-primary)`（Sora＋Noto Sans TC）；數字、金額用 `var(--hy-font-number)`（Sora）。
+- 字距：**16px 以上 6%、16px 以下 4%**（`letter-spacing: .06em / .04em`）。
+- **Body 內文**：閱讀用段落，行高寬。**Label 標籤**：按鈕、標籤、表單標題等短文字，行高緊。
+- 可點的文字（按鈕、Chip、表單標籤）用 **medium（600）**；標題用 bold（700）。
+
+| class | 字級 / 行高 | 字重 | 用途 |
+|---|---|---|---|
+| `.hy-text-display-lg` | 48 / 60 | 700 | 封面大標 |
+| `.hy-text-heading-h1` | 32 / 44 | 700 | 頁面標題 |
+| `.hy-text-heading-h2` | 28 / 38 | 700 | 區塊標題 |
+| `.hy-text-heading-h3` | 24 / 34 | 700 | 卡片標題 |
+| `.hy-text-heading-h4` | 20 / 30 | 700 | 小節標題 |
+| `.hy-text-heading-h5` | 18 / 28 | 600 | 小標 |
+| `.hy-text-body-16-regular` | 16 / 24 | 400 | 一般內文 |
+| `.hy-text-body-14-regular` | 14 / 22 | 400 | 表格、表單內文 |
+| `.hy-text-body-12-regular` | 12 / 18 | 400 | 註解 |
+| `.hy-text-label-16-medium` | 16 / 20 | 600 | 大按鈕、頁籤 |
+| `.hy-text-label-14-medium` | 14 / 18 | 600 | 按鈕、表單標籤 |
+| `.hy-text-label-12-medium` | 12 / 16 | 600 | 小標籤、徽章 |
+| `.hy-text-number-lg` | 24 / 34 | 600 | 重點金額 |
+
+（Body／Label 都有 regular、medium、bold 三種，名稱規則 `.hy-text-body-{18|16|14|12}-{regular|medium|bold}`。）
+
+## 4. 間距、圓角、陰影
+
+- 間距：`--hy-spacing-` `3xs 2`、`2xs 4`、`xs 8`、`sm 12`、`md 16`、`lg 20`、`xl 24`、`2xl 32`、`3xl 40`、`4xl 48`、`5xl 64`、`6xl 80`（px）。
+- 圓角：`--hy-radius-` `xs 4`、`sm 8`（小元件）、`md 12`（按鈕、輸入框）、`lg 16`（卡片）、`xl 24`（大區塊）、`full`（Chip、Badge、頭像）。
+- 陰影：**只有按鈕預設狀態有陰影**（`--hy-shadow-button-primary`、`--hy-shadow-button-secondary`），Hover 時移除。卡片與浮層不加陰影。
+- **標題內縮 8px**：標題下方緊接圓角區塊時，標題左右 `padding: 0 var(--hy-spacing-xs)`，對齊圓角內側。表單欄位的標籤與提示文字也一樣。
+
+## 5. 版面
+
+| 斷點 | 寬度 | 欄 | 邊距 | 欄間距 |
+|---|---|---|---|---|
+| Mobile | 0–767 | 4 | 20 | 16 |
+| Tablet | 768–1023 | 8 | 40 | 20 |
+| Laptop | 1024–1279 | 12 | 40 | 24 |
+| Desktop | 1280+ | 12 | 80 | 24（內容最大 1280 置中） |
+
+長段落每行最多約 720px。
+
+## 6. 元件（components.css）
+
+```html
+<!-- 按鈕：一個畫面只有一個 Primary -->
+<button class="hy-btn hy-btn--primary">送出</button>
+<button class="hy-btn hy-btn--secondary">取消</button>
+<button class="hy-btn hy-btn--primary hy-btn--sm">小按鈕</button>
+<button class="hy-btn hy-btn--primary hy-btn--icon-left"><svg class="hy-icon">…</svg>新增</button>
+<button class="hy-text-btn">查看全部</button>
+<button class="hy-icon-btn" aria-label="關閉"><svg class="hy-icon">…</svg></button>
+
+<!-- 選項 -->
+<button class="hy-chip" aria-pressed="false">品牌識別</button>
+<button class="hy-chip" aria-pressed="true">已選</button>
+
+<!-- 狀態 -->
+<span class="hy-badge hy-badge--success">已成交</span>   <!-- --info / --warning / --danger，預設 neutral -->
+
+<!-- 勾選 -->
+<label class="hy-check"><input type="checkbox">開立發票</label>
+<label class="hy-check"><input type="radio" name="pay">一次付清</label>
+<label class="hy-check hy-toggle"><input type="checkbox" role="switch">顯示含稅價</label>
+
+<!-- 欄位（錯誤時外層加 hy-field--error） -->
+<div class="hy-field">
+  <label class="hy-field__label">客戶名稱 <small>必填</small></label>
+  <input class="hy-input" placeholder="請輸入">
+  <div class="hy-field__hint">提示文字</div>
+</div>
+<select class="hy-select">…</select>
+<textarea class="hy-textarea"></textarea>
+
+<!-- 其他 -->
+<span class="hy-avatar">HY</span>
+<div class="hy-toast">已儲存 <button>復原</button></div>
+<div class="hy-card">白色卡片</div>
+```
+
+元件狀態規則：
+- Hover：白底元件換成 `--hy-bg-accent`（木質金）；透明元件換成 `--hy-bg-accent-subtle`。
+- Selected：黑底 `--hy-action-primary`＋白字。
+- Disabled：`--hy-action-disabled` 底＋`--hy-text-disabled` 字，不加邊框。
+- Focus（輸入欄位）：只把邊框換成黑色，不加外圈或陰影。
+
+## 7. 圖示
+
+- 20×20、線寬 1.75、圓角端點與轉角、`stroke="currentColor"`、無填色。
+- 網站提供 `assets/icons.js`：`hydsIcon('search')` 回傳 SVG 字串。也可以用 Lucide 圖示庫補充，但要把線寬設成 1.75。
+- 顏色：白底 `--hy-icon-default`、黑底 `--hy-icon-on-inverse`、停用 `--hy-icon-disabled`。
+
+## 8. 不要做
+
+- ❌ 寫死色碼、用 Tailwind 預設色（blue-500 等）或其他品牌色
+- ❌ 卡片加陰影或邊框、玻璃感、漸層
+- ❌ 有底色的元素加同色系邊框
+- ❌ 一個畫面放多個黑色 Primary 按鈕
+- ❌ Focus 加藍色外圈
+- ❌ 自訂字級（例如 15px、13px）或字重 500
