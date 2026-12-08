@@ -19,10 +19,10 @@
 
 - **主色是黑色**（`--hy-action-primary`）。主要按鈕、選取狀態都是黑色。
 - **木質金是點綴**（wood 色系）：黑底上的圖示、強調文字、頭像。不要大面積使用，**Hover 不用木質金**。
-- **乾淨、寬鬆、扁平**：卡片白底、**無邊框、無陰影**。不要用玻璃感（半透明＋模糊）、不要漸層按鈕。
+- **乾淨、寬鬆、扁平**：資訊卡片 gray 50 底（`--hy-bg-card`）、**無邊框、無陰影**。不要用玻璃感（半透明＋模糊）、不要漸層按鈕。
 - **有底色的元素不加同色系邊框**（Badge、提示框、面板）。只有白底小元件用 `--hy-border-subtle` 細框。
 - 浮層（下拉選單、日曆）：白底＋`--hy-border-subtle` 細框，可加 `--hy-shadow-overlay`（很淡的暖灰陰影）。
-- 背景層次：頁面 `--hy-bg-subtle` → 大卡片 `--hy-bg-page` → 卡片內次區塊 `--hy-bg-subtle` → 白色元件 `--hy-bg-surface`。
+- 背景層次：頁面 `--hy-bg-subtle` → 資訊卡片 `--hy-bg-card`（gray 50，**不要用全白**，白色按鈕、Chip、欄位才看得清楚）→ 卡片內次區塊 `--hy-bg-subtle` → 白色元件 `--hy-bg-surface`。
 - 裝飾背景（選用）：`--hy-bg-subtle` 底加幾顆大型模糊圓（wood/100–300，`filter: blur(60px)`）。
 
 ## 2. 顏色（語意變數）
@@ -32,7 +32,7 @@
 | 主要文字 / 次要 / 輔助 / 停用 | `--hy-text-primary` / `--hy-text-secondary` / `--hy-text-tertiary` / `--hy-text-disabled` |
 | 深色底上的文字 | `--hy-text-inverse` |
 | 金色強調文字 | `--hy-text-accent` |
-| 頁面底 / 卡片 / 次區塊 / 深色區塊 | `--hy-bg-page` / `--hy-bg-surface` / `--hy-bg-subtle` / `--hy-bg-inverse` |
+| 資訊卡片 / 白色元件 / 次區塊 / 深色區塊 | `--hy-bg-card` / `--hy-bg-surface` / `--hy-bg-subtle` / `--hy-bg-inverse` |
 | 木質金底色（點綴） | `--hy-bg-accent`、淡色 `--hy-bg-accent-subtle` |
 | 邊框（由淺到深） | `--hy-border-subtle` / `--hy-border-default` / `--hy-border-strong` / `--hy-border-hover` / `--hy-border-primary`（全黑：選取、Focus） |
 | 主要按鈕 | `--hy-action-primary`（Hover 維持黑底白字） |
@@ -101,6 +101,9 @@
 <button class="hy-chip" aria-pressed="false">品牌識別</button>
 <button class="hy-chip" aria-pressed="true">已選</button>
 
+<!-- 卡片選項（標題＋一行說明，不放圖示） -->
+<button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><div class="hy-chip-card__title">品牌識別設計</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
+
 <!-- 狀態 -->
 <span class="hy-badge hy-badge--success">已成交</span>   <!-- --info / --warning / --danger，預設 neutral -->
 
@@ -126,6 +129,8 @@
   <button class="hy-tab" role="tab" disabled>封存</button>
 </div>
 
+<!-- 分頁加數量：<button class="hy-tab">草稿<span class="hy-tab__count">3</span></button>；可捲動＋底線滑動：外層加 hy-tabs--slide（需 site.js） -->
+
 <!-- 表格 -->
 <div class="hy-table-wrap"><table class="hy-table">
   <thead><tr><th>專案</th><th class="is-num">頁數</th><th>狀態</th><th></th></tr></thead>
@@ -143,6 +148,9 @@
   <li class="hy-timeline__item is-current"><div class="hy-timeline__body"><div class="hy-timeline__title">設計中</div><div class="hy-timeline__meta">12/08</div><p class="hy-timeline__desc">說明文字</p></div></li>
 </ol>
 
+<!-- 日期選擇：欄位＋下方日曆（白底細框）。日期格 .hy-day 加 is-today / is-selected / is-range-start / is-range-mid / is-range-end / is-outside -->
+<div class="hy-datefield"><label class="hy-field__label">交件日期</label><button class="hy-input hy-datefield__trigger">2026/12/19（六）<svg class="hy-icon">…chevron-down…</svg></button><div class="hy-calendar">…</div></div>
+
 <!-- 展開與收合：卡片式（行內式加 hy-accordion--inline），用原生 details -->
 <div class="hy-accordion-group">
   <details class="hy-accordion" open><summary class="hy-accordion__head">製作流程需要多久？<svg class="hy-icon hy-accordion__icon">…chevron-down…</svg></summary><div class="hy-accordion__body">說明文字</div></details>
@@ -153,15 +161,15 @@
 <!-- 其他 -->
 <span class="hy-avatar">HY</span>
 <div class="hy-toast">已儲存 <button>復原</button></div>
-<div class="hy-card">白色卡片</div>
+<div class="hy-card">資訊卡片（gray 50）</div>
 ```
 
 元件狀態規則：
-- Hover：一律用淺灰 `--hy-bg-subtle`（Secondary 按鈕、Chip、Tab、Icon Button、Text Button、Accordion），同時移除陰影與邊框。例外：Primary 按鈕 Hover 維持黑底白字＋陰影；本身就是淺灰底的 Tag，Hover 加深成 `--hy-gray-200`。
+- Hover：一律用淺灰 `--hy-bg-subtle`（Secondary 按鈕、Chip、Tab、Icon Button、Text Button、Accordion），同時移除陰影與邊框。例外：Primary 按鈕 Hover 維持黑底、文字與圖示 80% 透明、移除陰影；Secondary 按鈕不加邊框；本身就是淺灰底的 Tag，Hover 加深成 `--hy-gray-200`。
 - 按鈕尺寸：md 高 48、文字 16；sm 高 34、文字 14。
 - Selected：黑底 `--hy-action-primary`＋白字（Chip 加 `--hy-shadow-button-primary`）；外框式選取（Tab 底線、Chip Card）用 `--hy-border-primary`。
 - Disabled：`--hy-action-disabled` 底＋`--hy-text-disabled` 字，不加邊框。
-- 輸入欄位（Input／Select／Textarea／Search）：高 54、內距 `sm-plus 14`／`lg 20`。預設無底色＋1px `--hy-border-subtle`；Hover 白底＋1px `--hy-border-default`；Focus 只把邊框換成 1.5px `--hy-border-primary`，不加外圈或陰影；填寫後白底細框；錯誤 `--hy-status-danger-bg` 底＋1.5px `--hy-status-danger-icon` 框。標題、欄位、提示文字間距 8。
+- 輸入欄位（Input／Select／Textarea／Search）：高 54、內距 `sm-plus 14`／`lg 20`。預設 Input 用半透明白 `--hy-bg-glass`（Search、Textarea 無底色）＋1px `--hy-border-subtle`；Hover 白底＋1px `--hy-border-default`；Focus 只把邊框換成 1.5px `--hy-border-primary`，不加外圈或陰影；填寫後白底細框；錯誤 `--hy-status-danger-bg` 底＋1.5px `--hy-status-danger-icon` 框。標題、欄位、提示文字間距 8。
 
 ## 7. 圖示
 

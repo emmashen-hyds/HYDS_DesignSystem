@@ -29,7 +29,7 @@
         <a href="#radius">圓角 Radius</a><a href="#shadow">陰影 Shadow</a><a href="#layout">版面 Layout</a><a href="#icons">圖示 Icons</a></div>
       <div class="nav-group"><div class="nav-title">Components 元件</div>
         <a href="#button">Button 按鈕</a><a href="#chip">Chip 選項</a><a href="#tab">Tab 分頁</a><a href="#table">Table 表格</a><a href="#badge">Badge 狀態</a><a href="#tag">Tag 標籤</a>
-        <a href="#selection">Checkbox・Radio・Toggle</a><a href="#field">輸入欄位</a><a href="#quantity">Quantity 數量</a>
+        <a href="#selection">Checkbox・Radio・Toggle</a><a href="#field">輸入欄位</a><a href="#quantity">Quantity 數量</a><a href="#datepicker">Date Picker 日期</a>
         <a href="#step">Step 步驟</a><a href="#timeline">Timeline 時間軸</a><a href="#carousel">Carousel 輪播</a><a href="#accordion">Accordion 展開收合</a><a href="#avatar">Avatar 頭像</a><a href="#feedback">Toast・Tooltip</a></div>
       <div class="nav-group"><div class="nav-title">資源</div>
         <a href="#resources">下載與 AI 使用</a></div>
@@ -39,7 +39,6 @@
   <main id="top">
     <!-- 介紹 -->
     <section class="hero" id="intro">
-      <span class="hy-badge hy-badge--warning tag-draft">初版規劃中</span>
       <h1>HYDS Design System</h1>
       <p>半年設計的設計語言：黑色主色、木質金點綴、寬鬆留白。這裡整理了品牌色彩、文字、間距、圖示與 UI 元件，讓大家做網頁或小工具時，都能用同一套樣子。</p>
       <div class="actions">
@@ -152,7 +151,7 @@
     <section class="section" id="button">
       <div class="eyebrow">Components</div>
       <h2>Button 按鈕</h2>
-      <p class="lead">Primary 黑底用在頁面最主要的一個動作；Secondary 白底用在其他動作。預設有陰影。Primary 滑過時維持黑底白字；Secondary 滑過時陰影消失、換成淺灰底 bg/subtle。md 高 48、sm 高 34。</p>
+      <p class="lead">Primary 黑底用在頁面最主要的一個動作；Secondary 白底用在其他動作。預設有陰影。兩種滑過時陰影都會消失：Primary 維持黑底、文字變 80% 透明；Secondary 換成淺灰底 bg/subtle。Secondary 不加邊框。md 高 48、sm 高 34。</p>
       <div class="comp-block">
         <div class="demo">
           <div class="demo-label">md（高 48）</div>
@@ -190,7 +189,7 @@
     <section class="section" id="chip">
       <div class="eyebrow">Components</div>
       <h2>Chip 選項</h2>
-      <p class="lead">可點選的膠囊選項，選取後變黑底。Chip Card 是卡片版，用在需要圖示和補充說明的選擇。</p>
+      <p class="lead">可點選的膠囊選項，選取後變黑底。Chip Card 是卡片版，用在需要補充說明的選擇（標題＋一行說明）。</p>
       <div class="comp-block">
         <div class="demo" data-toggle-group>
           <button class="hy-chip" aria-pressed="true">品牌識別</button>
@@ -207,9 +206,9 @@
       <div class="comp-block">
         <h3>Chip Card</h3>
         <div class="demo on-subtle" data-toggle-group>
-          <button class="hy-chip-card" aria-pressed="true"><span data-icon="pen-tool"></span><span><div class="hy-chip-card__title">品牌識別設計</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
-          <button class="hy-chip-card" aria-pressed="false"><span data-icon="layout"></span><span><div class="hy-chip-card__title">網站 UI 設計</div><div class="hy-chip-card__meta">UI/UX</div></span></button>
-          <button class="hy-chip-card" aria-pressed="false"><span data-icon="video"></span><span><div class="hy-chip-card__title">形象影片</div><div class="hy-chip-card__meta">影像製作</div></span></button>
+          <button class="hy-chip-card" aria-pressed="true"><span class="hy-chip-card__text"><div class="hy-chip-card__title">品牌識別設計</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
+          <button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><div class="hy-chip-card__title">網站 UI 設計</div><div class="hy-chip-card__meta">UI/UX</div></span></button>
+          <button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><div class="hy-chip-card__title">形象影片</div><div class="hy-chip-card__meta">影像製作</div></span></button>
         </div>
         <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
       </div>
@@ -220,6 +219,7 @@
       <div class="eyebrow">Components</div>
       <h2>Tab 分頁</h2>
       <p class="lead">切換同一頁裡的不同內容。選中的分頁用 2px 黑色底線 border/primary，滑過時淺灰底 bg/subtle。lg 高 48 用在頁面主分頁；sm 高 36 用在卡片或面板裡。</p>
+      <div class="comp-block">
       <div class="demo col">
         <div class="demo-label">lg</div>
         <div class="hy-tabs" role="tablist" data-tabs style="width:100%"><button class="hy-tab" role="tab" aria-selected="true">全部</button><button class="hy-tab" role="tab" aria-selected="false">草稿</button><button class="hy-tab" role="tab" aria-selected="false">已送出</button><button class="hy-tab" role="tab" aria-selected="false">已成交</button><button class="hy-tab" role="tab" aria-selected="false" disabled>已封存</button></div>
@@ -227,6 +227,15 @@
         <div class="hy-tabs hy-tabs--sm" role="tablist" data-tabs style="width:100%"><button class="hy-tab" role="tab" aria-selected="true">基本資料</button><button class="hy-tab" role="tab" aria-selected="false">品項</button><button class="hy-tab" role="tab" aria-selected="false">紀錄</button></div>
       </div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
+      <div class="comp-block">
+        <div class="demo col">
+          <div class="demo-label">可捲動＋數量（放不下時左右滑，切換時底線滑過去）</div>
+          <div class="hy-tabs hy-tabs--slide" role="tablist" data-tabs style="width:100%;max-width:480px"><button class="hy-tab" role="tab" aria-selected="true">全部<span class="hy-tab__count">30</span></button><button class="hy-tab" role="tab" aria-selected="false">草稿<span class="hy-tab__count">3</span></button><button class="hy-tab" role="tab" aria-selected="false">已送出<span class="hy-tab__count">5</span></button><button class="hy-tab" role="tab" aria-selected="false">已成交<span class="hy-tab__count">12</span></button><button class="hy-tab" role="tab" aria-selected="false">未成交<span class="hy-tab__count">2</span></button><button class="hy-tab" role="tab" aria-selected="false">封存<span class="hy-tab__count">8</span></button></div>
+        </div>
+        <div class="spec"><b>數量</b>　膠囊高 20（sm 18）、文字 12：預設 bg/subtle、滑過 bg/surface、選取黑底白字、停用 action/disabled。<b>可捲動</b>　加 <code>hy-tabs--slide</code>，右側淡出提示還有分頁，捲到底時消失；底線用 0.3 秒 ease-out 滑到選中的分頁。</div>
+        <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
     </section>
 
     <!-- Table -->
@@ -254,7 +263,7 @@
     <section class="section" id="badge">
       <div class="eyebrow">Components</div>
       <h2>Badge 狀態</h2>
-      <p class="lead">顯示狀態，不能點。底色用 status/*/bg-strong，圓點用亮色 status/*/icon，不加邊框。</p>
+      <p class="lead">顯示狀態，不能點。底色用 status/*/bg-strong，圓點用亮色 status/*/icon，不加邊框。md 高 34（內距 8／12、文字 14）；sm 高 24（內距 4／8、文字 12）。</p>
       <div class="demo">
         <span class="hy-badge">草稿</span>
         <span class="hy-badge hy-badge--info">已送出</span>
@@ -312,7 +321,7 @@
     <section class="section" id="field">
       <div class="eyebrow">Components</div>
       <h2>輸入欄位</h2>
-      <p class="lead">Input、Select、Textarea、Search 共用同一種外框：高 54、內距上下 14 左右 20、radius/md。預設無底色＋1px border/subtle；Hover 白底、框加深；Focus 只用 1.5px 黑框，不加外圈；填寫後（Finish）維持白底細框。標題、欄位、提示文字間距 8，標題與提示文字左右內縮 8。</p>
+      <p class="lead">Input、Select、Textarea、Search 共用同一種外框：高 54、內距上下 14 左右 20、radius/md。預設 Input 半透明白 bg/glass（Search、Textarea 無底色）＋1px border/subtle；Hover 白底、框加深；Focus 只用 1.5px 黑框，不加外圈；填寫後（Finish）維持白底細框。標題、欄位、提示文字間距 8，標題與提示文字左右內縮 8。</p>
       <div class="demo" style="align-items:flex-start;gap:24px">
         <div class="hy-field"><label class="hy-field__label">客戶名稱 <small>必填</small></label><input class="hy-input" placeholder="例如：好日子咖啡"><div class="hy-field__hint">會顯示在報價單抬頭</div></div>
         <div class="hy-field"><label class="hy-field__label">專案類型</label><select class="hy-select"><option>品牌識別設計</option><option>網站設計</option><option>影像製作</option></select><div class="hy-field__hint">&nbsp;</div></div>
@@ -333,6 +342,32 @@
         <div class="hy-quantity" data-quantity data-min="0" data-max="10"><button aria-label="減少" data-icon="minus"></button><output>1</output><button aria-label="增加" data-icon="plus"></button></div>
       </div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Date Picker -->
+    <section class="section" id="datepicker">
+      <div class="eyebrow">Components</div>
+      <h2>Date Picker 日期選擇</h2>
+      <p class="lead">Single 選單一日期（交件日、報價日）；Range 選開始到結束的區間（專案期間）。點欄位後在下方展開日曆：白底細框、不加陰影；選取日期是黑圓加陰影，今天用木質金字加小圓點，區間用淡木質金色帶連起來。</p>
+      <div class="comp-block">
+        <div class="demo dp-states"><div class="dp-state"><span class="hy-day" aria-hidden="true"><span>19</span></span><small>預設</small></div><div class="dp-state"><span class="hy-day is-hover-demo" aria-hidden="true"><span>19</span></span><small>滑過</small></div><div class="dp-state"><span class="hy-day is-today" aria-hidden="true"><span>19</span></span><small>今天</small></div><div class="dp-state"><span class="hy-day is-selected" aria-hidden="true"><span>19</span></span><small>已選</small></div><div class="dp-state"><span class="hy-day is-range-start" aria-hidden="true"><span>19</span></span><small>區間開始</small></div><div class="dp-state"><span class="hy-day is-range-mid" aria-hidden="true"><span>19</span></span><small>區間中</small></div><div class="dp-state"><span class="hy-day is-range-end" aria-hidden="true"><span>19</span></span><small>區間結束</small></div><div class="dp-state"><span class="hy-day is-outside" aria-hidden="true"><span>19</span></span><small>非本月</small></div></div>
+        <div class="spec"><b>日期格</b>　40×40，圓 36。滑過 bg/accent-subtle；今天 text/highlight＋4px 圓點；已選 action/primary＋白字；區間色帶 bg/range；非本月 text/disabled。</div>
+      </div>
+      <div class="comp-block">
+        <div class="demo on-subtle" style="align-items:flex-start;min-height:520px;gap:24px">
+          <div class="hy-datefield" data-datepicker="single" data-open>
+            <label class="hy-field__label">交件日期</label>
+            <button type="button" class="hy-input hy-datefield__trigger" aria-haspopup="dialog"><span data-dp-value>選擇日期</span><span data-icon="chevron-down"></span></button>
+            <div class="hy-calendar" hidden></div>
+          </div>
+          <div class="hy-datefield" data-datepicker="range">
+            <label class="hy-field__label">專案期間</label>
+            <button type="button" class="hy-input hy-datefield__trigger" aria-haspopup="dialog"><span data-dp-value>選擇日期區間</span><span data-icon="chevron-down"></span></button>
+            <div class="hy-calendar" hidden></div>
+          </div>
+        </div>
+        <div class="spec"><b>互動</b>　點欄位展開、再點一次收合，點外面也會收合。Single 點日期就完成；Range 先點開始、再點結束，下方顯示天數，按「套用」才寫回欄位。</div>
+      </div>
     </section>
 
     <!-- Step -->
@@ -410,7 +445,7 @@
       <h2>Accordion 展開與收合</h2>
       <p class="lead">卡片式（大）：白色圓角卡片，適合常見問題、設定分組；收合時 Hover 換淺灰。行內式（小）：沒有底色、以細線分隔，適合放在卡片或側欄裡；Hover 時標題列換淺灰。展開時箭頭朝上。用原生 &lt;details&gt;，不需要 JS。</p>
       <div class="comp-block">
-        <div class="demo" style="display:block;background:var(--hy-bg-page)">
+        <div class="demo" style="display:block">
         <div class="hy-accordion-group" style="max-width:640px">
           <details class="hy-accordion"><summary class="hy-accordion__head">可以只做 Logo 嗎？<span class="hy-accordion__icon" data-icon="chevron-down"></span></summary><div class="hy-accordion__body">可以，Logo 可以單獨委託，之後需要再延伸名片、包裝等應用。</div></details>
           <details class="hy-accordion" open><summary class="hy-accordion__head">製作流程需要多久？<span class="hy-accordion__icon" data-icon="chevron-down"></span></summary><div class="hy-accordion__body">一般品牌識別約 4–6 週，會依提案輪數與修改次數調整，開始前會先和你確認時程。</div></details>
@@ -485,7 +520,7 @@
       <div class="collage is-tidy" id="collage">
         <div class="collage-stage">
           <div class="cl cl-dark cl--tall" style="--x:24px;--y:32px;--r:-5deg;width:280px;height:280px">
-            <div class="cl-type">Aa</div>
+            <div class="cl-type">HYDS</div>
             <div class="cl-type-sub">Sora ＋ Noto Sans TC</div>
             <div class="cl-type-name">半年設計 HYDS</div>
           </div>
@@ -506,8 +541,8 @@
           </div>
           <div class="cl cl--wide" style="--x:690px;--y:180px;--r:2.5deg;padding:12px">
             <div class="cl-row" data-toggle-group>
-              <button class="hy-chip-card" aria-pressed="true"><span data-icon="pen-tool"></span><span><div class="hy-chip-card__title">品牌識別</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
-              <button class="hy-chip-card" aria-pressed="false"><span data-icon="video"></span><span><div class="hy-chip-card__title">形象影片</div><div class="hy-chip-card__meta">影像製作</div></span></button>
+              <button class="hy-chip-card" aria-pressed="true"><span class="hy-chip-card__text"><div class="hy-chip-card__title">品牌識別</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
+              <button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><div class="hy-chip-card__title">形象影片</div><div class="hy-chip-card__meta">影像製作</div></span></button>
             </div>
           </div>
           <div class="cl cl--tall" style="--x:1070px;--y:170px;--r:-6deg">

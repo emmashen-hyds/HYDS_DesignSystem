@@ -279,3 +279,99 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
     go(0);
   });
 })();
+
+/* Date Picker */
+(function () {
+  var WD = ['日', '一', '二', '三', '四', '五', '六'];
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function same(a, b) { return a && b && a.getTime() === b.getTime(); }
+  function fmt(d) { return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; }
+  function short(d) { return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-datepicker]'), function (field) {
+    var range = field.dataset.datepicker === 'range';
+    var trigger = field.querySelector('.hy-datefield__trigger');
+    var out = field.querySelector('[data-dp-value]');
+    var cal = field.querySelector('.hy-calendar');
+    var view = new Date(today.getFullYear(), today.getMonth(), 1);
+    var sel = null, start = null, end = null, saved = [null, null];
+
+    function render() {
+      var y = view.getFullYear(), m = view.getMonth();
+      var first = new Date(y, m, 1), gridStart = new Date(y, m, 1 - first.getDay());
+      var lastDay = new Date(y, m + 1, 0);
+      var cells = Math.ceil((first.getDay() + lastDay.getDate()) / 7) * 7;
+      var h = '<div class="hy-calendar__head"><button type="button" class="hy-icon-btn hy-icon-btn--sm" data-nav="-1" aria-label="上個月">' + hydsIcon('chevron-left', 20) + '</button>' +
+        '<div class="hy-calendar__month">' + y + ' 年 ' + (m + 1) + ' 月</div>' +
+        '<button type="button" class="hy-icon-btn hy-icon-btn--sm" data-nav="1" aria-label="下個月">' + hydsIcon('chevron-right', 20) + '</button></div>';
+      h += '<div class="hy-calendar__weekdays">' + WD.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="hy-calendar__grid">';
+      for (var i = 0; i < cells; i++) {
+        var d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i), c = 'hy-day';
+        if (d.getMonth() !== m) c += ' is-outside';
+        else {
+          if (same(d, today)) c += ' is-today';
+          if (!range && same(d, sel)) c += ' is-selected';
+          if (range && start) {
+            if (same(d, start)) c += ' is-range-start';
+            if (same(d, end) || (!end && same(d, start))) c += ' is-range-end';
+            if (end && d > start && d < end) c += ' is-range-mid';
+          }
+        }
+        h += '<button type="button" class="' + c + '" data-t="' + d.getTime() + '"><span>' + d.getDate() + '</span></button>';
+      }
+      h += '</div>';
+      if (range) {
+        var sum = start && end ? short(start) + ' – ' + short(end) + '・共 ' + (Math.round((end - start) / 864e5) + 1) + ' 天' : (start ? '請選擇結束日期' : '請選擇開始日期');
+        h += '<div class="hy-calendar__summary">' + sum + '</div><div class="hy-calendar__actions"><button type="button" class="hy-btn hy-btn--secondary hy-btn--sm" data-act="cancel">取消</button><button type="button" class="hy-btn hy-btn--primary hy-btn--sm" data-act="apply"' + (start && end ? '' : ' disabled') + '>套用</button></div>';
+      }
+      cal.innerHTML = h;
+    }
+    function open(v) {
+      cal.hidden = !v; field.classList.toggle('is-open', v); trigger.setAttribute('aria-expanded', String(v));
+      if (v) { saved = [start, end]; var base = range ? start : sel; if (base) view = new Date(base.getFullYear(), base.getMonth(), 1); render(); }
+    }
+    trigger.addEventListener('click', function () { open(cal.hidden); });
+    if (field.hasAttribute('data-open')) open(true);
+    cal.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var nav = e.target.closest('[data-nav]'), day = e.target.closest('.hy-day'), act = e.target.closest('[data-act]');
+      if (nav) { view = new Date(view.getFullYear(), view.getMonth() + Number(nav.dataset.nav), 1); render(); return; }
+      if (day) {
+        var d = new Date(Number(day.dataset.t));
+        if (!range) { sel = d; out.textContent = fmt(d); open(false); return; }
+        if (!start || end) { start = d; end = null; } else if (d < start) { start = d; } else { end = d; }
+        render(); return;
+      }
+      if (act) {
+        if (act.dataset.act === 'apply') { out.textContent = start.getFullYear() + '/' + (start.getMonth() + 1) + '/' + start.getDate() + ' – ' + (end.getMonth() + 1) + '/' + end.getDate(); }
+        else { start = saved[0]; end = saved[1]; }
+        open(false);
+      }
+    });
+    document.addEventListener('click', function (e) { if (!cal.hidden && !field.contains(e.target)) { if (range) { start = saved[0]; end = saved[1]; } open(false); } });
+  });
+})();
+
+/* 可捲動 Tab：底線滑動＋右側淡出 */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.hy-tabs--slide'), function (bar) {
+    var ind = document.createElement('span'); ind.className = 'hy-tabs__indicator'; bar.appendChild(ind);
+    function place() {
+      var t = bar.querySelector('.hy-tab[aria-selected="true"]'); if (!t) return;
+      ind.style.left = t.offsetLeft + 'px'; ind.style.width = t.offsetWidth + 'px';
+    }
+    function edge() { bar.classList.toggle('is-end', bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 2); }
+    bar.addEventListener('click', function (e) {
+      var t = e.target.closest('.hy-tab'); if (!t || t.disabled) return;
+      window.requestAnimationFrame(function () {
+        place();
+        var l = t.offsetLeft, r = l + t.offsetWidth;
+        if (l < bar.scrollLeft) bar.scrollLeft = l - 24;
+        else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 48;
+      });
+    });
+    bar.addEventListener('scroll', edge);
+    window.addEventListener('resize', function () { place(); edge(); });
+    ind.style.transition = 'none'; place(); edge(); ind.offsetWidth; ind.style.transition = '';
+  });
+})();

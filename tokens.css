@@ -114,12 +114,14 @@
   --hy-text-accent: var(--hy-wood-700);
   --hy-text-highlight: var(--hy-wood-500);
   --hy-bg-page: var(--hy-gray-50);
+  --hy-bg-card: var(--hy-gray-50);
   --hy-bg-surface: var(--hy-white);
   --hy-bg-subtle: var(--hy-gray-100);
   --hy-bg-inverse: var(--hy-black);
   --hy-bg-accent: var(--hy-wood-200);
   --hy-bg-accent-subtle: var(--hy-wood-100);
   --hy-bg-range: #eadabb8c;
+  --hy-bg-glass: #ffffff66;
   --hy-border-subtle: var(--hy-gray-100);
   --hy-border-default: var(--hy-gray-200);
   --hy-border-strong: var(--hy-gray-300);
@@ -192,8 +194,6 @@
   --hy-shadow-button-primary: 0 8px 32px rgba(0,0,0,.16);
   --hy-shadow-button-secondary: 0 8px 32px rgba(0,0,0,.06);
   --hy-shadow-selected: 0 4px 24px rgba(0,0,0,.32);
-  --hy-shadow-range-edge: 0 4px 12px rgba(198,131,65,.2);
-  --hy-shadow-highlight-glow: 0 4px 8px rgba(157,135,102,.4);
   --hy-shadow-knob: 0 2px 6px rgba(0,0,0,.16);
   --hy-shadow-overlay: 0 12px 64px var(--hy-shadow-default);
 
