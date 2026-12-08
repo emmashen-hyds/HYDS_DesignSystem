@@ -128,6 +128,7 @@
   --hy-icon-default: var(--hy-gray-700);
   --hy-icon-on-inverse: var(--hy-wood-300);
   --hy-icon-disabled: var(--hy-gray-400);
+  --hy-shadow-default: #504d480f;
   --hy-action-primary: var(--hy-black);
   --hy-action-primary-hover: var(--hy-gray-800);
   --hy-action-secondary: var(--hy-white);
@@ -165,6 +166,7 @@
   --hy-spacing-2xs: 4px;
   --hy-spacing-xs: 8px;
   --hy-spacing-sm: 12px;
+  --hy-spacing-sm-plus: 14px;
   --hy-spacing-md: 16px;
   --hy-spacing-lg: 20px;
   --hy-spacing-xl: 24px;
@@ -187,11 +189,12 @@
 
   /* 陰影 Shadow */
   --hy-shadow-button-primary: 0 8px 32px rgba(0,0,0,.16);
-  --hy-shadow-button-secondary: 0 8px 40px rgba(0,0,0,.04);
+  --hy-shadow-button-secondary: 0 8px 32px rgba(0,0,0,.06);
   --hy-shadow-selected: 0 4px 24px rgba(0,0,0,.32);
   --hy-shadow-range-edge: 0 4px 12px rgba(198,131,65,.2);
   --hy-shadow-highlight-glow: 0 4px 8px rgba(157,135,102,.4);
   --hy-shadow-knob: 0 2px 6px rgba(0,0,0,.16);
+  --hy-shadow-overlay: 0 12px 64px var(--hy-shadow-default);
 
   /* 字體 Font */
   --hy-font-primary: 'Sora', 'Noto Sans TC', system-ui, sans-serif;

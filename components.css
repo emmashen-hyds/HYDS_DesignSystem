@@ -6,19 +6,21 @@
 /* ---------- Button ---------- */
 .hy-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--hy-spacing-xs);
-  height: 44px; padding: 0 var(--hy-spacing-lg); border: 0; border-radius: var(--hy-radius-md);
-  font: 600 14px/18px var(--hy-font-primary); letter-spacing: .04em; cursor: pointer;
+  height: 48px; padding: 0 var(--hy-spacing-lg); border: 0; border-radius: var(--hy-radius-md);
+  font: 600 16px/20px var(--hy-font-primary); letter-spacing: .06em; cursor: pointer;
   transition: background-color .15s, box-shadow .15s, color .15s; white-space: nowrap; text-decoration: none;
 }
 .hy-btn--primary { background: var(--hy-action-primary); color: var(--hy-text-inverse); box-shadow: var(--hy-shadow-button-primary); }
 .hy-btn--primary .hy-icon { color: var(--hy-icon-on-inverse); }
-.hy-btn--primary:hover { background: var(--hy-action-primary-hover); box-shadow: none; }
+.hy-btn--primary:hover { background: var(--hy-bg-accent); color: var(--hy-text-primary); box-shadow: none; }
+.hy-btn--primary:hover .hy-icon { color: var(--hy-icon-default); }
 .hy-btn--secondary { background: var(--hy-action-secondary); color: var(--hy-text-primary); box-shadow: var(--hy-shadow-button-secondary), inset 0 0 0 1px var(--hy-border-subtle); }
 .hy-btn--secondary .hy-icon { color: var(--hy-icon-default); }
 .hy-btn--secondary:hover { background: var(--hy-bg-accent); box-shadow: none; }
 .hy-btn:disabled, .hy-btn[aria-disabled="true"] { background: var(--hy-action-disabled); color: var(--hy-text-disabled); box-shadow: none; cursor: not-allowed; }
 .hy-btn:disabled .hy-icon { color: var(--hy-icon-disabled); }
-.hy-btn--sm { height: 34px; padding: 0 var(--hy-spacing-md); gap: var(--hy-spacing-2xs); border-radius: var(--hy-radius-sm); }
+.hy-btn--sm { height: 34px; padding: 0 var(--hy-spacing-md); gap: var(--hy-spacing-2xs); border-radius: var(--hy-radius-sm); font-size: 14px; line-height: 18px; letter-spacing: .04em; }
+.hy-btn--sm .hy-icon { width: 16px; height: 16px; }
 /* 有圖示那一側內距少 4px */
 .hy-btn--icon-left { padding-left: var(--hy-spacing-md); }
 .hy-btn--icon-right { padding-right: var(--hy-spacing-md); }
@@ -27,12 +29,13 @@
 
 /* Text Button */
 .hy-text-btn {
-  display: inline-flex; align-items: center; gap: var(--hy-spacing-2xs); padding: 4px 8px; border: 0; background: none;
-  border-radius: var(--hy-radius-sm); color: var(--hy-text-primary); font: 600 14px/20px var(--hy-font-primary); letter-spacing: .04em; cursor: pointer;
+  display: inline-flex; align-items: center; gap: var(--hy-spacing-2xs); padding: var(--hy-spacing-xs); border: 0; background: none;
+  border-radius: var(--hy-radius-sm); color: var(--hy-text-primary); font: 600 16px/20px var(--hy-font-primary); letter-spacing: .06em; cursor: pointer;
 }
-.hy-text-btn:hover { background: var(--hy-bg-accent-subtle); }
+.hy-text-btn:hover { background: var(--hy-bg-subtle); }
 .hy-text-btn:disabled { color: var(--hy-text-disabled); background: none; cursor: not-allowed; }
-.hy-text-btn--sm { padding: 2px 6px; font-size: 12px; line-height: 18px; }
+.hy-text-btn--sm { padding: var(--hy-spacing-2xs) 6px; font-size: 14px; line-height: 18px; letter-spacing: .04em; }
+.hy-text-btn--sm .hy-icon { width: 16px; height: 16px; }
 
 /* Icon Button */
 .hy-icon-btn {
@@ -57,18 +60,21 @@
 .hy-chip:disabled { background: var(--hy-action-disabled); color: var(--hy-text-disabled); box-shadow: none; cursor: not-allowed; }
 .hy-chip--sm { height: 34px; padding: 0 var(--hy-spacing-md); gap: var(--hy-spacing-2xs); font-size: 14px; line-height: 18px; letter-spacing: .04em; }
 
-/* Chip Card */
+/* Chip Card：圖示在左、文字在右 */
 .hy-chip-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: var(--hy-spacing-sm); width: 180px; padding: var(--hy-spacing-md) var(--hy-spacing-lg);
+  display: flex; flex-direction: row; align-items: center; gap: var(--hy-spacing-sm); width: 180px; padding: var(--hy-spacing-md) var(--hy-spacing-lg);
   border: 0; border-radius: var(--hy-radius-lg); background: transparent; box-shadow: inset 0 0 0 1px var(--hy-border-default);
-  color: var(--hy-text-primary); text-align: left; font-family: var(--hy-font-primary); cursor: pointer; transition: box-shadow .15s, background-color .15s;
+  color: var(--hy-text-secondary); text-align: left; font-family: var(--hy-font-primary); cursor: pointer; transition: box-shadow .15s, background-color .15s, color .15s;
 }
-.hy-chip-card:hover { box-shadow: inset 0 0 0 1px var(--hy-border-hover); }
-.hy-chip-card[aria-pressed="true"] { background: var(--hy-bg-surface); box-shadow: inset 0 0 0 2px var(--hy-action-primary); }
+.hy-chip-card:hover { color: var(--hy-text-primary); box-shadow: inset 0 0 0 1px var(--hy-border-hover); }
+.hy-chip-card[aria-pressed="true"] { color: var(--hy-text-primary); background: var(--hy-bg-surface); box-shadow: inset 0 0 0 2px var(--hy-action-primary); }
+.hy-chip-card .hy-icon { flex: none; color: var(--hy-icon-default); }
+.hy-chip-card[aria-pressed="true"] .hy-icon { color: var(--hy-wood-400); }
 .hy-chip-card:disabled { background: var(--hy-action-disabled); box-shadow: none; color: var(--hy-text-disabled); cursor: not-allowed; }
-.hy-chip-card .hy-icon { color: var(--hy-icon-default); }
-.hy-chip-card__title { font: 600 14px/18px var(--hy-font-primary); letter-spacing: .04em; }
-.hy-chip-card__meta { font: 400 12px/16px var(--hy-font-primary); letter-spacing: .04em; color: var(--hy-text-tertiary); }
+.hy-chip-card:disabled .hy-icon { color: var(--hy-icon-disabled); }
+.hy-chip-card:disabled .hy-chip-card__meta { color: var(--hy-text-disabled); }
+.hy-chip-card__title { font: 600 16px/20px var(--hy-font-primary); letter-spacing: .06em; }
+.hy-chip-card__meta { font: 600 12px/18px var(--hy-font-primary); letter-spacing: .04em; color: var(--hy-text-tertiary); }
 
 /* ---------- Badge ---------- */
 .hy-badge {
@@ -96,7 +102,10 @@
   background: var(--hy-bg-surface); box-shadow: inset 0 0 0 1px var(--hy-border-strong); border-radius: 6px; cursor: pointer; transition: background-color .15s; }
 .hy-check:hover input:not(:checked) { box-shadow: inset 0 0 0 2px var(--hy-border-hover); }
 .hy-check input[type="checkbox"]:checked { background: var(--hy-action-primary); box-shadow: none; }
-.hy-check input[type="checkbox"]:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid var(--hy-white); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.hy-check:not(.hy-toggle) input[type="checkbox"]:checked::after { content: ""; width: 16px; height: 16px; background: var(--hy-icon-on-inverse);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5L8 14.5L16 6' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10.5L8 14.5L16 6' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hy-check:not(.hy-toggle) input[type="checkbox"]:disabled:checked::after { background: var(--hy-icon-disabled); }
 .hy-check input[type="radio"] { border-radius: 50%; }
 .hy-check input[type="radio"]:checked { background: var(--hy-action-primary); box-shadow: none; }
 .hy-check input[type="radio"]:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hy-wood-300); }
@@ -105,34 +114,39 @@
 .hy-check input:disabled:checked { background: var(--hy-gray-300); }
 
 .hy-toggle input { width: 40px; height: 24px; border-radius: 999px; background: var(--hy-gray-200); box-shadow: none; position: relative; place-items: initial; display: block; }
-.hy-toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--hy-white); box-shadow: var(--hy-shadow-knob); transition: transform .2s; }
+.hy-toggle input::after { -webkit-mask: none; mask: none; content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--hy-white); box-shadow: var(--hy-shadow-knob); transition: transform .2s; }
 .hy-toggle input:checked { background: var(--hy-action-primary); }
 .hy-toggle input:checked::after { transform: translateX(16px); background: var(--hy-wood-200); }
 .hy-toggle:hover input:not(:checked) { box-shadow: none; background: var(--hy-gray-300); }
 
 /* ---------- Field：Input / Select / Textarea / Search ---------- */
-.hy-field { display: flex; flex-direction: column; gap: var(--hy-spacing-2xs); width: 100%; max-width: 320px; font-family: var(--hy-font-primary); }
+.hy-field { display: flex; flex-direction: column; gap: var(--hy-spacing-xs); width: 100%; max-width: 320px; font-family: var(--hy-font-primary); }
 .hy-field__label { padding: 0 var(--hy-spacing-xs); font: 600 14px/18px var(--hy-font-primary); letter-spacing: .04em; color: var(--hy-text-primary); display: flex; justify-content: space-between; }
 .hy-field__label small { font-weight: 400; color: var(--hy-text-tertiary); font-size: 12px; }
-.hy-field__hint { padding: 0 var(--hy-spacing-xs); font: 400 12px/18px var(--hy-font-primary); letter-spacing: .04em; color: var(--hy-text-tertiary); }
+.hy-field__hint { padding: 0 var(--hy-spacing-xs); font: 400 12px/18px var(--hy-font-primary); letter-spacing: .04em; color: var(--hy-text-secondary); display: flex; justify-content: space-between; gap: var(--hy-spacing-sm); }
+/* 預設：無底色＋細框；Hover：白底＋框加深；Focus：黑框；填寫完成（Finish）：白底細框 */
 .hy-input, .hy-select, .hy-textarea {
-  width: 100%; height: 52px; padding: 0 var(--hy-spacing-md); border: 0; border-radius: var(--hy-radius-md);
-  background: var(--hy-bg-surface); box-shadow: inset 0 0 0 1.5px var(--hy-border-default); outline: none;
-  font: 400 16px/24px var(--hy-font-primary); letter-spacing: .06em; color: var(--hy-text-primary); transition: box-shadow .15s;
+  width: 100%; height: 54px; padding: var(--hy-spacing-sm-plus) var(--hy-spacing-lg); border: 0; border-radius: var(--hy-radius-md);
+  background-color: transparent; box-shadow: inset 0 0 0 1px var(--hy-border-subtle); outline: none;
+  font: 400 16px/24px var(--hy-font-primary); letter-spacing: .06em; color: var(--hy-text-primary); transition: box-shadow .15s, background-color .15s;
 }
-.hy-input::placeholder, .hy-textarea::placeholder { color: var(--hy-text-disabled); }
-.hy-input:hover, .hy-select:hover, .hy-textarea:hover { box-shadow: inset 0 0 0 1.5px var(--hy-border-strong); }
-.hy-input:focus, .hy-select:focus, .hy-textarea:focus { box-shadow: inset 0 0 0 1.5px var(--hy-action-primary); }
-.hy-field--error .hy-input, .hy-field--error .hy-select, .hy-field--error .hy-textarea { box-shadow: inset 0 0 0 1.5px var(--hy-red-500); }
+.hy-input::placeholder, .hy-textarea::placeholder { color: var(--hy-text-tertiary); }
+.hy-select, .hy-input:not(:placeholder-shown), .hy-textarea:not(:placeholder-shown) { background-color: var(--hy-bg-surface); }
+.hy-input:hover, .hy-select:hover, .hy-textarea:hover { background-color: var(--hy-bg-surface); box-shadow: inset 0 0 0 1px var(--hy-border-default); }
+.hy-input:focus, .hy-select:focus, .hy-textarea:focus { background-color: var(--hy-bg-surface); box-shadow: inset 0 0 0 1.5px var(--hy-action-primary); }
+.hy-field--error .hy-input, .hy-field--error .hy-select, .hy-field--error .hy-textarea { background-color: var(--hy-status-danger-bg); box-shadow: inset 0 0 0 1.5px var(--hy-status-danger-icon); }
 .hy-field--error .hy-field__hint { color: var(--hy-status-danger-text); }
-.hy-input:disabled, .hy-select:disabled, .hy-textarea:disabled { background: var(--hy-action-disabled); color: var(--hy-text-disabled); cursor: not-allowed; box-shadow: inset 0 0 0 1.5px var(--hy-border-default); }
-.hy-select { appearance: none; cursor: pointer; padding-right: 44px;
+.hy-input:disabled, .hy-select:disabled, .hy-textarea:disabled { background-color: var(--hy-action-disabled); color: var(--hy-text-disabled); cursor: not-allowed; box-shadow: inset 0 0 0 1.5px var(--hy-border-default); }
+.hy-input:disabled::placeholder, .hy-textarea:disabled::placeholder { color: var(--hy-text-disabled); }
+.hy-field:has(:disabled) .hy-field__label, .hy-field:has(:disabled) .hy-field__hint { color: var(--hy-text-disabled); }
+.hy-select { appearance: none; cursor: pointer; padding-right: 48px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23484848' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 16px center; }
-.hy-textarea { height: 120px; padding: var(--hy-spacing-sm) var(--hy-spacing-md); resize: vertical; }
+  background-repeat: no-repeat; background-position: right 20px center; }
+.hy-textarea { height: 120px; resize: vertical; }
 .hy-search { position: relative; display: flex; align-items: center; max-width: 320px; }
-.hy-search .hy-icon { position: absolute; left: 16px; color: var(--hy-icon-default); pointer-events: none; }
-.hy-search .hy-input { padding-left: 44px; }
+.hy-search .hy-icon { position: absolute; left: 20px; top: 50%; margin-top: -10px; color: var(--hy-icon-default); pointer-events: none; }
+.hy-search .hy-input { padding-left: 48px; }
+.hy-search:has(:disabled) .hy-icon { color: var(--hy-icon-disabled); }
 
 /* Quantity */
 .hy-quantity { display: inline-flex; align-items: center; padding: 8px; gap: 0; border-radius: var(--hy-radius-md); background: var(--hy-bg-surface); box-shadow: inset 0 0 0 1.5px var(--hy-border-default); }
@@ -142,14 +156,15 @@
 .hy-quantity output { min-width: 48px; text-align: center; font: 600 16px/24px var(--hy-font-number); letter-spacing: .06em; }
 
 /* ---------- Step ---------- */
-.hy-step-indicator { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; font: 600 12px/16px var(--hy-font-number); }
+.hy-step-indicator { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; font: 600 12px/16px var(--hy-font-number); }
 .hy-step-indicator--done { background: var(--hy-bg-accent); color: var(--hy-text-primary); }
 .hy-step-indicator--current { background: var(--hy-action-primary); color: var(--hy-text-inverse); }
-.hy-step-indicator--upcoming { background: var(--hy-bg-surface); color: var(--hy-text-disabled); box-shadow: inset 0 0 0 1.5px var(--hy-border-default); }
-.hy-step-segment { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--hy-bg-surface); }
+.hy-step-indicator--upcoming { background: var(--hy-bg-subtle); color: var(--hy-text-tertiary); }
+.hy-step-segment { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--hy-bg-subtle); }
 .hy-step-segment > div { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--hy-spacing-xs); height: 40px; padding: 0 16px; border-radius: 999px;
-  font: 600 14px/18px var(--hy-font-primary); letter-spacing: .04em; color: var(--hy-text-disabled); }
-.hy-step-segment .is-done { background: var(--hy-bg-accent-subtle); color: var(--hy-text-primary); }
+  font: 600 14px/18px var(--hy-font-primary); letter-spacing: .04em; color: var(--hy-text-tertiary); }
+.hy-step-segment .is-done { background: var(--hy-bg-surface); color: var(--hy-text-primary); }
+.hy-step-segment .is-done .hy-icon { width: 16px; height: 16px; color: var(--hy-icon-default); }
 .hy-step-segment .is-current { background: var(--hy-action-primary); color: var(--hy-text-inverse); }
 .hy-step-segment .is-current b { color: var(--hy-wood-300); }
 

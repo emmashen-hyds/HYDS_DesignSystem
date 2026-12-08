@@ -28,6 +28,7 @@ SEMANTIC = [
  ("border/subtle","gray/100","最淺的邊框，白底小元件（Chip 預設）"),("border/default","gray/200","一般邊框、分隔線"),
  ("border/strong","gray/300","較明顯的邊框、輸入框"),("border/hover","gray/500","滑過時加深的邊框"),("border/accent","wood/300","金色系邊框、選取外框"),
  ("icon/default","gray/700","一般圖示（白底、淺色底）"),("icon/on-inverse","wood/300","黑底上的圖示，木質金"),("icon/disabled","gray/400","停用圖示"),
+ ("shadow/default","#504d480f","預設陰影色（暖灰 #504D48、6%），用在 shadow/overlay"),
  ("action/primary","black","主要按鈕"),("action/primary-hover","gray/800","主要按鈕 Hover"),
  ("action/secondary","white","次要按鈕"),("action/secondary-hover","gray/100","次要按鈕 Hover"),("action/disabled","gray/100","停用按鈕、選項底色"),
 ]
@@ -41,7 +42,7 @@ for k,(label,bg,bgs,bd,ic,tx) in STATUS.items():
                  (f"status/{k}/border",bd,f"{label} 邊框（特別設計時才用）"),(f"status/{k}/icon",ic,f"{label} 圖示、狀態圓點"),
                  (f"status/{k}/text",tx,f"{label} 文字")]
 
-SPACING = {"none":0,"3xs":2,"2xs":4,"xs":8,"sm":12,"md":16,"lg":20,"xl":24,"2xl":32,"3xl":40,"4xl":48,"5xl":64,"6xl":80}
+SPACING = {"none":0,"3xs":2,"2xs":4,"xs":8,"sm":12,"sm-plus":14,"md":16,"lg":20,"xl":24,"2xl":32,"3xl":40,"4xl":48,"5xl":64,"6xl":80}
 RADIUS = {"none":0,"xs":4,"sm":8,"md":12,"lg":16,"xl":24,"2xl":32,"3xl":40,"full":999}
 
 # 文字樣式：(名稱, 字重, 字級, 行高, 字距%, 用途)
@@ -60,11 +61,12 @@ TEXT += [("number/xl",600,32,44,6,"總金額"),("number/lg",600,24,34,6,"重點�
 
 SHADOW = {
  "button-primary":("0 8px 32px rgba(0,0,0,.16)","主要按鈕預設狀態"),
- "button-secondary":("0 8px 40px rgba(0,0,0,.04)","次要按鈕預設狀態"),
+ "button-secondary":("0 8px 32px rgba(0,0,0,.06)","次要按鈕預設狀態"),
  "selected":("0 4px 24px rgba(0,0,0,.32)","選取的黑色圓點（日曆）"),
  "range-edge":("0 4px 12px rgba(198,131,65,.2)","日期區間起訖暖色陰影"),
  "highlight-glow":("0 4px 8px rgba(157,135,102,.4)","木質金小點光暈（今天）"),
  "knob":("0 2px 6px rgba(0,0,0,.16)","Toggle 圓鈕"),
+ "overlay":("0 12px 64px var(--hy-shadow-default)","浮層、需要浮起的卡片（例如文件預覽）"),
 }
 BREAKPOINTS = [("mobile",0,767,4,20,16,None),("tablet",768,1023,8,40,20,None),("laptop",1024,1279,12,40,24,None),("desktop",1280,None,12,80,24,1280)]
 

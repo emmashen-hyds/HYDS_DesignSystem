@@ -17,6 +17,10 @@
       <div class="brand-mark">HY</div>
       <div><div class="brand-name">HYDS</div><div class="brand-sub">Design System v0.1</div></div>
     </a>
+    <div class="page-switch" role="tablist" aria-label="切換頁面">
+      <a href="#intro" role="tab" data-page="docs" aria-selected="true">設計規範</a>
+      <a href="#showcase" role="tab" data-page="showcase" aria-selected="false">元件展示</a>
+    </div>
     <nav class="nav">
       <div class="nav-group"><div class="nav-title">開始</div>
         <a href="#intro">介紹</a><a href="#start">如何使用</a><a href="#principles">設計原則</a></div>
@@ -35,9 +39,6 @@
   <main id="top">
     <!-- 介紹 -->
     <section class="hero" id="intro">
-      <div class="blob" style="width:420px;height:420px;right:-80px;top:-140px;background:var(--hy-wood-200)"></div>
-      <div class="blob" style="width:300px;height:300px;right:240px;bottom:-180px;background:var(--hy-wood-300);opacity:.6"></div>
-      <div class="blob" style="width:260px;height:260px;right:-40px;bottom:-120px;background:var(--hy-wood-100)"></div>
       <span class="hy-badge hy-badge--warning tag-draft">初版規劃中</span>
       <h1>HYDS Design System</h1>
       <p>半年設計的設計語言：黑色主色、木質金點綴、寬鬆留白。這裡整理了品牌色彩、文字、間距、圖示與 UI 元件，讓大家做網頁或小工具時，都能用同一套樣子。</p>
@@ -69,7 +70,7 @@
     <section class="section" id="principles">
       <div class="eyebrow">Principles</div>
       <h2>設計原則</h2>
-      <p class="lead">這些是做 HYDS 畫面時最常用到的判斷依據。</p>
+      <p class="lead">做畫面時記住這五件事。細節規則寫在 DESIGN.md。</p>
       <div class="rule-list" id="rules"></div>
     </section>
 
@@ -114,7 +115,7 @@
     <section class="section" id="shadow">
       <div class="eyebrow">Foundations</div>
       <h2>陰影 Shadow</h2>
-      <p class="lead">陰影只用在需要「浮起來」的元件。卡片、浮層（下拉選單、日曆）不加陰影，用白底區分就好。</p>
+      <p class="lead">陰影只用在需要「浮起來」的元件。浮層和文件預覽這類浮起的卡片用 overlay（很淡的暖灰）；一般卡片不加陰影，用白底區分就好。</p>
       <div class="grid grid-3" id="shadowList"></div>
     </section>
 
@@ -151,7 +152,7 @@
     <section class="section" id="button">
       <div class="eyebrow">Components</div>
       <h2>Button 按鈕</h2>
-      <p class="lead">Primary 黑底用在頁面最主要的一個動作；Secondary 白底用在其他動作。預設有陰影，滑過時陰影消失、Secondary 換成木質金底。</p>
+      <p class="lead">Primary 黑底用在頁面最主要的一個動作；Secondary 白底用在其他動作。預設有陰影；滑過時陰影消失，兩種都換成木質金底、黑字。md 高 48、sm 高 34。</p>
       <div class="comp-block">
         <div class="demo">
           <div class="demo-label">md（高 44）</div>
@@ -257,13 +258,13 @@
     <section class="section" id="field">
       <div class="eyebrow">Components</div>
       <h2>輸入欄位</h2>
-      <p class="lead">Input、Select、Textarea、Search 共用同一種外框：白底、1.5px border/default、radius/md。Focus 只用黑框，不加外圈。標題與提示文字左右內縮 8，對齊圓角內側。</p>
+      <p class="lead">Input、Select、Textarea、Search 共用同一種外框：高 54、內距上下 14 左右 20、radius/md。預設無底色＋1px border/subtle；Hover 白底、框加深；Focus 只用 1.5px 黑框，不加外圈；填寫後（Finish）維持白底細框。標題、欄位、提示文字間距 8，標題與提示文字左右內縮 8。</p>
       <div class="demo" style="align-items:flex-start;gap:24px">
         <div class="hy-field"><label class="hy-field__label">客戶名稱 <small>必填</small></label><input class="hy-input" placeholder="例如：好日子咖啡"><div class="hy-field__hint">會顯示在報價單抬頭</div></div>
         <div class="hy-field"><label class="hy-field__label">專案類型</label><select class="hy-select"><option>品牌識別設計</option><option>網站設計</option><option>影像製作</option></select><div class="hy-field__hint">&nbsp;</div></div>
         <div class="hy-field hy-field--error"><label class="hy-field__label">Email</label><input class="hy-input" value="hello@" aria-invalid="true"><div class="hy-field__hint">Email 格式不正確</div></div>
-        <div class="hy-field"><label class="hy-field__label">停用</label><input class="hy-input" value="無法編輯" disabled></div>
-        <div class="hy-field"><label class="hy-field__label">備註 <small>選填</small></label><textarea class="hy-textarea" placeholder="付款條件、交期等"></textarea></div>
+        <div class="hy-field"><label class="hy-field__label">停用</label><input class="hy-input" value="無法編輯" disabled><div class="hy-field__hint">此欄位由系統帶入</div></div>
+        <div class="hy-field"><label class="hy-field__label">備註 <small>選填</small></label><textarea class="hy-textarea" placeholder="付款條件、交期等" maxlength="200" data-count></textarea><div class="hy-field__hint"><span>給客戶看的補充說明</span><span data-count-out>0 / 200</span></div></div>
         <div class="hy-field"><label class="hy-field__label">Search</label><div class="hy-search"><span data-icon="search"></span><input class="hy-input" placeholder="搜尋項目"></div></div>
       </div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
@@ -284,7 +285,7 @@
     <section class="section" id="step">
       <div class="eyebrow">Components</div>
       <h2>Step 步驟</h2>
-      <p class="lead">顯示流程進度。Done 木質金底＋勾、Current 黑底、Upcoming 白底灰框。桌機用卡片式手風琴，平板與手機用橫式 Step Segment。</p>
+      <p class="lead">顯示流程進度。Done 木質金底＋勾、Current 黑底、Upcoming 淺灰底。桌機用卡片式手風琴，平板與手機用橫式 Step Segment。</p>
       <div class="demo col">
         <div class="demo-label">Step Indicator</div>
         <div style="display:flex;gap:12px"><span class="hy-step-indicator hy-step-indicator--done" data-icon-small="check"></span><span class="hy-step-indicator hy-step-indicator--current">2</span><span class="hy-step-indicator hy-step-indicator--upcoming">3</span></div>
@@ -333,6 +334,92 @@
         <div class="panel"><span data-icon="sliders"></span><h4>tokens.json</h4><p>結構化的 Token 資料，方便轉成 Tailwind、Figma 或其他工具的格式。</p><p style="margin-top:16px"><a class="hy-text-btn" href="tokens.json" data-icon="external">開啟</a></p></div>
       </div>
       <footer>HYDS Design System v0.1・初版規劃中，內容會持續更新。來源：Figma「設計工具發散地」。</footer>
+    </section>
+  </main>
+
+  <!-- 元件展示（拼貼） -->
+  <main id="showcase" class="showcase" hidden>
+    <section class="section showcase-section">
+      <div class="eyebrow">Showcase</div>
+      <h2>元件展示</h2>
+      <p class="lead">把 HYDS 的元件疊在一起看整體感。每一塊都是真的元件，可以直接點來試。切到「拼貼」可以看疊在一起的樣子。</p>
+      <div class="collage-switch" role="group" aria-label="排列方式">
+        <button class="hy-chip hy-chip--sm" aria-pressed="true" data-mode="tidy">整齊</button>
+        <button class="hy-chip hy-chip--sm" aria-pressed="false" data-mode="collage">拼貼</button>
+      </div>
+      <div class="collage is-tidy" id="collage">
+        <div class="collage-stage">
+          <div class="cl cl-dark cl--tall" style="--x:24px;--y:32px;--r:-5deg;width:280px;height:280px">
+            <div class="cl-type">Aa</div>
+            <div class="cl-type-sub">Sora ＋ Noto Sans TC</div>
+            <div class="cl-type-name">半年設計 HYDS</div>
+          </div>
+          <div class="cl" style="--x:340px;--y:24px;--r:3deg">
+            <div class="cl-label">Button</div>
+            <div class="cl-row"><button class="hy-btn hy-btn--primary" data-icon="send">送出</button><button class="hy-btn hy-btn--secondary">取消</button></div>
+          </div>
+          <div class="cl cl--wide" style="--x:660px;--y:56px;--r:-2deg">
+            <div class="cl-label">Chip</div>
+            <div class="cl-row" data-toggle-group><button class="hy-chip" aria-pressed="true">品牌識別</button><button class="hy-chip" aria-pressed="false">網站設計</button><button class="hy-chip" aria-pressed="false">影像製作</button></div>
+          </div>
+          <div class="cl" style="--x:1010px;--y:20px;--r:7deg">
+            <div class="cl-label">Avatar</div>
+            <div class="cl-row cl-avatars"><span class="hy-avatar hy-avatar--lg">HY</span><span class="hy-avatar">EM</span><span class="hy-avatar hy-avatar--sm">AL</span></div>
+          </div>
+          <div class="cl" style="--x:330px;--y:150px;--r:-3deg;width:360px">
+            <div class="hy-field"><label class="hy-field__label">客戶名稱 <small>必填</small></label><input class="hy-input" value="好日子咖啡"><div class="hy-field__hint">會顯示在文件抬頭</div></div>
+          </div>
+          <div class="cl cl--wide" style="--x:690px;--y:180px;--r:2.5deg;padding:12px">
+            <div class="cl-row" data-toggle-group>
+              <button class="hy-chip-card" aria-pressed="true"><span data-icon="pen-tool"></span><span><div class="hy-chip-card__title">品牌識別</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
+              <button class="hy-chip-card" aria-pressed="false"><span data-icon="video"></span><span><div class="hy-chip-card__title">形象影片</div><div class="hy-chip-card__meta">影像製作</div></span></button>
+            </div>
+          </div>
+          <div class="cl cl--tall" style="--x:1070px;--y:170px;--r:-6deg">
+            <div class="cl-label">Badge</div>
+            <div class="cl-col"><span class="hy-badge">草稿</span><span class="hy-badge hy-badge--info">已送出</span><span class="hy-badge hy-badge--warning">待確認</span><span class="hy-badge hy-badge--success">已成交</span></div>
+          </div>
+          <div class="cl cl-swatches" style="--x:40px;--y:350px;--r:3deg">
+            <span style="background:var(--hy-black)"></span><span style="background:var(--hy-wood-500)"></span><span style="background:var(--hy-wood-300)"></span><span style="background:var(--hy-wood-100)"></span><span style="background:var(--hy-bg-subtle)"></span>
+          </div>
+          <div class="cl cl--wide" style="--x:310px;--y:330px;--r:-1.5deg;width:520px">
+            <div class="cl-label">Step</div>
+            <div class="hy-step-segment"><div class="is-done" data-icon-small="check">選擇項目</div><div class="is-current"><b>2</b>填寫資料</div><div><b>3</b>確認送出</div></div>
+          </div>
+          <div class="cl" style="--x:880px;--y:360px;--r:4deg">
+            <div class="cl-col cl-checks">
+              <label class="hy-check"><input type="checkbox" checked>開立發票</label>
+              <label class="hy-check"><input type="radio" name="clpay" checked>一次付清</label>
+              <label class="hy-check hy-toggle"><input type="checkbox" role="switch" checked>自動儲存</label>
+            </div>
+          </div>
+          <div class="cl cl-dark cl-icons" style="--x:60px;--y:540px;--r:-6deg">
+            <span data-icon="search"></span><span data-icon="calendar"></span><span data-icon="sparkles"></span><span data-icon="megaphone"></span><span data-icon="brush"></span><span data-icon="app"></span>
+          </div>
+          <div class="cl cl-bare cl--wide" style="--x:360px;--y:500px;--r:2deg">
+            <div class="hy-toast">已儲存草稿 <button>復原</button></div>
+          </div>
+          <div class="cl cl--wide" style="--x:330px;--y:590px;--r:-3deg;padding:12px">
+            <div class="hy-search" style="width:300px"><span data-icon="search"></span><input class="hy-input" placeholder="搜尋客戶或專案"></div>
+          </div>
+          <div class="cl" style="--x:740px;--y:520px;--r:-4deg">
+            <div class="cl-label">Quantity</div>
+            <div class="hy-quantity" data-quantity data-min="0" data-max="10"><button aria-label="減少" data-icon="minus"></button><output>2</output><button aria-label="增加" data-icon="plus"></button></div>
+          </div>
+          <div class="cl cl-bare" style="--x:1000px;--y:560px;--r:5deg">
+            <div class="cl-col" style="align-items:flex-start;gap:12px">
+              <div class="hy-tooltip">複製連結</div>
+              <button class="hy-icon-btn hy-icon-btn--secondary" aria-label="複製" data-icon="copy"></button>
+            </div>
+          </div>
+          <div class="cl" style="--x:960px;--y:680px;--r:-2deg">
+            <div class="cl-row"><span class="hy-step-indicator hy-step-indicator--done" data-icon-small="check"></span><span class="hy-step-indicator hy-step-indicator--current">2</span><span class="hy-step-indicator hy-step-indicator--upcoming">3</span></div>
+          </div>
+          <div class="cl" style="--x:620px;--y:690px;--r:3deg">
+            <div class="cl-row"><button class="hy-btn hy-btn--primary hy-btn--sm">儲存</button><button class="hy-text-btn" data-icon-right="arrow-right">查看全部</button></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 </div>

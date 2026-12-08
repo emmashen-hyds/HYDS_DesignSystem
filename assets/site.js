@@ -58,15 +58,11 @@
 
   /* ---------- 原則 ---------- */
   var rules = [
-    ['主色是黑色', '主要按鈕、選取狀態用黑色 action/primary；木質金（wood）只當點綴：Hover、黑底上的圖示、強調文字。'],
-    ['不用玻璃感', '卡片白底、無邊框、無陰影；浮層（下拉選單、日曆）白底加 border/subtle 細框，不加陰影。'],
-    ['有底色就不加近色邊框', '有底色的元件（Badge、提示框、面板）不加同色系的邊框。只有白底小元件用 border/subtle。'],
-    ['標題內縮 8px 對齊圓角', '標題下方緊接著有圓角的區塊時，標題左右內縮 8px（spacing/xs），讓文字對齊圓角內側。'],
-    ['Hover 用木質金', '次要按鈕、Chip 滑過時換成 bg/accent；透明的按鈕滑過用淡木質金 bg/accent-subtle 顯示觸動範圍。'],
-    ['可點的文字用 Medium', '按鈕、Chip、表單標籤用 Label 標籤/*/medium；閱讀用的段落用 Body 內文。'],
-    ['內距寬鬆', '元件內距寧可大一點：按鈕左右 20、Chip 左右 20、卡片 24。'],
-    ['Focus 只用黑框', '輸入欄位 Focus 時邊框變黑（action/primary），不加外圈或陰影。'],
-    ['圖示用 icon/* 顏色', '白底 icon/default、黑底 icon/on-inverse、停用 icon/disabled，不要用文字色當圖示色。']
+    ['黑色為主，木質金點綴', '主要動作用黑色；木質金只用在 Hover 和強調。'],
+    ['乾淨扁平', '卡片白底，不加邊框、陰影或漸層。'],
+    ['有底色就不加框', 'Badge、提示框這類有底色的元件，不另外加邊框。'],
+    ['留白寬鬆', '內距寧可大一點，畫面不要擠。'],
+    ['只用 Token', '顏色、字級、間距都用變數，不寫死數值。']
   ];
   $('#rules').innerHTML = rules.map(function (r) {
     return '<div class="rule">' + hydsIcon('check-circle') + '<div><b>' + r[0] + '</b><br>' + r[1] + '</div></div>';
@@ -171,4 +167,43 @@
     });
   }, { rootMargin: '-30% 0px -60% 0px' });
   secs.forEach(function (s) { if (s) io.observe(s); });
+})();
+
+/* Textarea 字數 */
+document.querySelectorAll('textarea[data-count]').forEach(function (t) {
+  var out = t.parentNode.querySelector('[data-count-out]'); if (!out) return;
+  var max = t.getAttribute('maxlength') || 200;
+  function u() { out.textContent = t.value.length + ' / ' + max; }
+  t.addEventListener('input', u); u();
+});
+
+/* 頁面切換：設計規範 / 元件展示 */
+(function () {
+  var docs = document.getElementById('top'), show = document.getElementById('showcase');
+  var tabs = document.querySelectorAll('.page-switch a');
+  var stage = document.querySelector('.collage-stage'), box = document.getElementById('collage');
+  function fit() {
+    if (!stage || show.hidden) return;
+    if (window.innerWidth < 768 || box.classList.contains('is-tidy')) { box.style.height = ''; stage.style.transform = ''; return; }
+    var s = Math.min(1, box.clientWidth / 1200);
+    stage.style.transform = 'scale(' + s + ')'; box.style.height = (800 * s) + 'px';
+  }
+  function route() {
+    var isShow = location.hash === '#showcase';
+    docs.hidden = isShow; show.hidden = !isShow;
+    document.body.classList.toggle('is-showcase', isShow);
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String((t.dataset.page === 'showcase') === isShow)); });
+    if (isShow) { window.scrollTo(0, 0); fit(); }
+    else if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+    var sb = document.getElementById('sidebar'); if (sb) sb.classList.remove('open');
+  }
+  document.querySelectorAll('.collage-switch [data-mode]').forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      box.classList.toggle('is-tidy', b.dataset.mode === 'tidy'); fit();
+    });
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('resize', fit);
+  route();
 })();

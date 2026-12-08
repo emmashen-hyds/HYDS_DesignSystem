@@ -21,7 +21,7 @@
 - **木質金是點綴**（wood 色系）：Hover 底色、黑底上的圖示、強調文字。不要大面積使用。
 - **乾淨、寬鬆、扁平**：卡片白底、**無邊框、無陰影**。不要用玻璃感（半透明＋模糊）、不要漸層按鈕。
 - **有底色的元素不加同色系邊框**（Badge、提示框、面板）。只有白底小元件用 `--hy-border-subtle` 細框。
-- 浮層（下拉選單、日曆）：白底＋`--hy-border-subtle` 細框，**不加陰影**。
+- 浮層（下拉選單、日曆）：白底＋`--hy-border-subtle` 細框，可加 `--hy-shadow-overlay`（很淡的暖灰陰影）。
 - 背景層次：頁面 `--hy-bg-subtle` → 大卡片 `--hy-bg-page` → 卡片內次區塊 `--hy-bg-subtle` → 白色元件 `--hy-bg-surface`。
 - 裝飾背景（選用）：`--hy-bg-subtle` 底加幾顆大型模糊圓（wood/100–300，`filter: blur(60px)`）。
 
@@ -35,7 +35,7 @@
 | 頁面底 / 卡片 / 次區塊 / 深色區塊 | `--hy-bg-page` / `--hy-bg-surface` / `--hy-bg-subtle` / `--hy-bg-inverse` |
 | Hover、選取底色（木質金） | `--hy-bg-accent`、淡色 `--hy-bg-accent-subtle` |
 | 邊框（由淺到深） | `--hy-border-subtle` / `--hy-border-default` / `--hy-border-strong` / `--hy-border-hover` |
-| 主要按鈕 / Hover | `--hy-action-primary` / `--hy-action-primary-hover` |
+| 主要按鈕 / Hover | `--hy-action-primary` / `--hy-bg-accent`（Hover 時文字換成 `--hy-text-primary`） |
 | 次要按鈕 / 停用 | `--hy-action-secondary` / `--hy-action-disabled` |
 | 圖示 | `--hy-icon-default`（白底）、`--hy-icon-on-inverse`（黑底，木質金）、`--hy-icon-disabled` |
 | 狀態 | `--hy-status-{neutral,info,success,warning,danger}-{bg,bg-strong,icon,text}` |
@@ -70,9 +70,9 @@
 
 ## 4. 間距、圓角、陰影
 
-- 間距：`--hy-spacing-` `3xs 2`、`2xs 4`、`xs 8`、`sm 12`、`md 16`、`lg 20`、`xl 24`、`2xl 32`、`3xl 40`、`4xl 48`、`5xl 64`、`6xl 80`（px）。
+- 間距：`--hy-spacing-` `3xs 2`、`2xs 4`、`xs 8`、`sm 12`、`sm-plus 14`（輸入欄位上下內距）、`md 16`、`lg 20`、`xl 24`、`2xl 32`、`3xl 40`、`4xl 48`、`5xl 64`、`6xl 80`（px）。
 - 圓角：`--hy-radius-` `xs 4`、`sm 8`（小元件）、`md 12`（按鈕、輸入框）、`lg 16`（卡片）、`xl 24`（大區塊）、`full`（Chip、Badge、頭像）。
-- 陰影：**只有按鈕預設狀態有陰影**（`--hy-shadow-button-primary`、`--hy-shadow-button-secondary`），Hover 時移除。卡片與浮層不加陰影。
+- 陰影：按鈕預設狀態用 `--hy-shadow-button-primary`、`--hy-shadow-button-secondary`，Hover 時移除。浮層、需要浮起的卡片（例如文件預覽）用 `--hy-shadow-overlay`（陰影色 `--hy-shadow-default`）。一般卡片不加陰影。
 - **標題內縮 8px**：標題下方緊接圓角區塊時，標題左右 `padding: 0 var(--hy-spacing-xs)`，對齊圓角內側。表單欄位的標籤與提示文字也一樣。
 
 ## 5. 版面
@@ -117,6 +117,7 @@
 </div>
 <select class="hy-select">…</select>
 <textarea class="hy-textarea"></textarea>
+<div class="hy-search"><svg class="hy-icon">…search…</svg><input class="hy-input" placeholder="搜尋"></div>
 
 <!-- 其他 -->
 <span class="hy-avatar">HY</span>
@@ -125,10 +126,11 @@
 ```
 
 元件狀態規則：
-- Hover：白底元件換成 `--hy-bg-accent`（木質金）；透明元件換成 `--hy-bg-accent-subtle`。
+- Hover：按鈕（Primary、Secondary）和白底元件換成 `--hy-bg-accent`（木質金），Primary 文字與圖示改成黑色；透明元件換成 `--hy-bg-accent-subtle`，Text Button 換成 `--hy-bg-subtle`。
+- 按鈕尺寸：md 高 48、文字 16；sm 高 34、文字 14。
 - Selected：黑底 `--hy-action-primary`＋白字。
 - Disabled：`--hy-action-disabled` 底＋`--hy-text-disabled` 字，不加邊框。
-- Focus（輸入欄位）：只把邊框換成黑色，不加外圈或陰影。
+- 輸入欄位（Input／Select／Textarea／Search）：高 54、內距 `sm-plus 14`／`lg 20`。預設無底色＋1px `--hy-border-subtle`；Hover 白底＋1px `--hy-border-default`；Focus 只把邊框換成 1.5px 黑色，不加外圈或陰影；填寫後白底細框；錯誤 `--hy-status-danger-bg` 底＋1.5px `--hy-status-danger-icon` 框。標題、欄位、提示文字間距 8。
 
 ## 7. 圖示
 
@@ -139,7 +141,7 @@
 ## 8. 不要做
 
 - ❌ 寫死色碼、用 Tailwind 預設色（blue-500 等）或其他品牌色
-- ❌ 卡片加陰影或邊框、玻璃感、漸層
+- ❌ 一般卡片加陰影或邊框、玻璃感、漸層；自己調陰影顏色或模糊值
 - ❌ 有底色的元素加同色系邊框
 - ❌ 一個畫面放多個黑色 Primary 按鈕
 - ❌ Focus 加藍色外圈
