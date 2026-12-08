@@ -207,3 +207,75 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
   window.addEventListener('resize', fit);
   route();
 })();
+
+/* Tab、Tag、Carousel 互動 */
+(function () {
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  $$('[data-tabs]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var t = e.target.closest('.hy-tab');
+      if (!t || t.disabled) return;
+      $$('.hy-tab', g).forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+    });
+  });
+
+  $$('[data-tag-group]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var r = e.target.closest('.hy-tag__remove');
+      if (r) r.parentNode.parentNode.removeChild(r.parentNode);
+    });
+  });
+
+  function dots(box, n, go) {
+    box.innerHTML = '';
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'hy-dot';
+      d.setAttribute('aria-label', '第 ' + (i + 1) + ' 張');
+      (function (k) { d.onclick = function () { go(k); }; })(i);
+      box.appendChild(d);
+    }
+    return $$('.hy-dot', box);
+  }
+
+  $$('[data-carousel]').forEach(function (c) {
+    var track = c.querySelector('.hy-carousel__track'), cards = $$('.hy-carousel__card', c);
+    var prev = c.querySelector('[data-prev]'), next = c.querySelector('[data-next]');
+    function step() { return cards[0].offsetWidth + 16; }
+    function go(i) { track.scrollLeft = i * step(); }
+    var ds = dots(c.querySelector('.hy-dots'), cards.length, go);
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      var i = track.scrollLeft >= max ? cards.length - 1 : Math.round(track.scrollLeft / step());
+      ds.forEach(function (d, k) { d.classList.toggle('is-active', k === Math.min(i, cards.length - 1)); });
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.onclick = function () { track.scrollLeft -= step(); };
+    next.onclick = function () { track.scrollLeft += step(); };
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  $$('[data-carousel-image]').forEach(function (c) {
+    var imgs = $$('.hy-carousel-image__stage img', c), cur = 0;
+    var prev = c.querySelector('.hy-carousel-image__prev'), next = c.querySelector('.hy-carousel-image__next');
+    var count = c.querySelector('.hy-carousel-image__count'), cap = c.querySelector('.hy-carousel-image__caption');
+    var ds = dots(c.querySelector('.hy-dots'), imgs.length, go);
+    function go(i) {
+      cur = Math.max(0, Math.min(imgs.length - 1, i));
+      imgs.forEach(function (im, k) { im.classList.toggle('is-active', k === cur); });
+      ds.forEach(function (d, k) { d.classList.toggle('is-active', k === cur); });
+      count.textContent = (cur + 1) + ' / ' + imgs.length;
+      cap.textContent = imgs[cur].dataset.caption || '';
+      prev.disabled = cur === 0;
+      next.disabled = cur === imgs.length - 1;
+    }
+    prev.onclick = function () { go(cur - 1); };
+    next.onclick = function () { go(cur + 1); };
+    go(0);
+  });
+})();

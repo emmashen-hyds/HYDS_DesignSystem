@@ -125,6 +125,7 @@
   --hy-border-strong: var(--hy-gray-300);
   --hy-border-hover: var(--hy-gray-500);
   --hy-border-accent: var(--hy-wood-300);
+  --hy-border-primary: var(--hy-black);
   --hy-icon-default: var(--hy-gray-700);
   --hy-icon-on-inverse: var(--hy-wood-300);
   --hy-icon-disabled: var(--hy-gray-400);
