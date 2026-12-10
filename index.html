@@ -26,7 +26,7 @@
         <a href="#intro">介紹</a><a href="#start">如何使用</a><a href="#principles">設計原則</a></div>
       <div class="nav-group"><div class="nav-title">Foundations 基礎</div>
         <a href="#color">色彩 Color</a><a href="#typography">文字 Typography</a><a href="#spacing">間距 Spacing</a>
-        <a href="#radius">圓角 Radius</a><a href="#shadow">陰影 Shadow</a><a href="#layout">版面 Layout</a><a href="#icons">圖示 Icons</a></div>
+        <a href="#radius">圓角 Radius</a><a href="#shadow">陰影 Shadow</a><a href="#motion">動態 Motion</a><a href="#layout">版面 Layout</a><a href="#icons">圖示 Icons</a></div>
       <div class="nav-group"><div class="nav-title">Components 元件</div>
         <a href="#button">Button 按鈕</a><a href="#chip">Chip 選項</a><a href="#tab">Tab 分頁</a><a href="#table">Table 表格</a><a href="#badge">Badge 狀態</a><a href="#tag">Tag 標籤</a>
         <a href="#selection">Checkbox・Radio・Toggle</a><a href="#field">輸入欄位</a><a href="#quantity">Quantity 數量</a><a href="#datepicker">Date Picker 日期</a>
@@ -55,7 +55,7 @@
       <div class="grid grid-3">
         <div class="panel"><span data-icon="pen-tool"></span><h4>設計師</h4><p>在 Figma 使用 HYDS 元件庫與變數。元件都已綁定 Token，改主檔就會全部同步。</p></div>
         <div class="panel"><span data-icon="monitor"></span><h4>工程師</h4><p>在網頁載入 <code>tokens.css</code> 和 <code>components.css</code>，用 <code>var(--hy-…)</code> 變數與 <code>hy-</code> 開頭的 class。</p></div>
-        <div class="panel"><span data-icon="sparkles"></span><h4>用 AI 做小工具</h4><p>把 <code>DESIGN.md</code> 的網址或內容貼給 AI（Claude、Cursor、v0…），請它照這份規範做畫面。</p></div>
+        <div class="panel"><span data-icon="sparkles"></span><h4>用 AI 做小工具</h4><p>把 <code>HYDS_DesignFoundation.md</code> 的網址或內容貼給 AI（Claude、Cursor、v0…），請它照這份規範做畫面。</p></div>
       </div>
       <h3 style="margin-top:32px">最快的開始方式</h3>
       <p class="note">在 HTML 的 &lt;head&gt; 放這兩行，就能使用全部的顏色、文字與元件樣式。</p>
@@ -69,7 +69,7 @@
     <section class="section" id="principles">
       <div class="eyebrow">Principles</div>
       <h2>設計原則</h2>
-      <p class="lead">做畫面時記住這五件事。細節規則寫在 DESIGN.md。</p>
+      <p class="lead">做畫面時記住這五件事。細節規則寫在 HYDS_DesignFoundation.md。</p>
       <div class="rule-list" id="rules"></div>
     </section>
 
@@ -119,6 +119,19 @@
     </section>
 
     <!-- 版面 -->
+    <section class="section" id="motion">
+      <div class="eyebrow">Foundations</div>
+      <h2>動態 Motion</h2>
+      <p class="lead">全站只有兩種速度，搭配同一條緩動曲線（結尾帶一點回彈）。Hover、Toggle、展開用 normal；位移與切換（Tab 底線、輪播）用 slow。不要超過 0.4 秒。</p>
+      <div class="demo motion-demo">
+        <div class="motion-row"><div class="motion-meta"><div class="token-label copy" data-copy="var(--hy-duration-normal)">duration/normal</div><div class="token-value">0.2s・Hover、Toggle、展開</div></div><div class="motion-track"><span class="motion-ball" style="transition-duration:var(--hy-duration-normal)"></span></div></div>
+        <div class="motion-row"><div class="motion-meta"><div class="token-label copy" data-copy="var(--hy-duration-slow)">duration/slow</div><div class="token-value">0.4s・Tab 底線、輪播</div></div><div class="motion-track"><span class="motion-ball" style="transition-duration:var(--hy-duration-slow)"></span></div></div>
+        <div class="motion-row"><div class="motion-meta"><div class="token-label copy" data-copy="var(--hy-easing-default)">easing/default</div><div class="token-value">cubic-bezier(0.59, 0.25, 0.12, 1.17)</div></div>
+          <svg class="motion-curve" viewBox="-10 -30 120 150" aria-hidden="true"><path d="M0 100 L100 100 M0 0 L0 100" stroke="var(--hy-border-default)" fill="none"/><path d="M0 100 C59 75 12 -17 100 0" stroke="var(--hy-text-primary)" stroke-width="2.5" fill="none"/></svg></div>
+        <button class="hy-btn hy-btn--secondary hy-btn--sm" id="motionPlay" data-icon="play-circle">播放</button>
+      </div>
+    </section>
+
     <section class="section" id="layout">
       <div class="eyebrow">Foundations</div>
       <h2>版面 Layout</h2>
@@ -281,7 +294,7 @@
     <section class="section" id="tag">
       <div class="eyebrow">Components</div>
       <h2>Tag 標籤</h2>
-      <p class="lead">描述東西的特徵（例如材質、尺寸、加工），跟用來「選擇」的 Chip 不同：Tag 是灰底小圓角，不會被選取，只能新增或移除。新增用虛線框。滑過時底色加深成 gray/200；新增鈕滑過換淺灰底。</p>
+      <p class="lead">描述東西的特徵（例如材質、尺寸、加工），跟用來「選擇」的 Chip 不同：Tag 是灰底小圓角，不會被選取，只能新增或移除。新增用虛線框，點下去原地變成輸入框（白底黑框），Enter 新增、Esc 或留空離開。滑過時底色加深成 gray/200；新增鈕滑過換淺灰底。</p>
       <div class="demo" data-tag-group>
         <span class="hy-tag">A4 尺寸<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span>
         <span class="hy-tag">燙金<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span>
@@ -390,13 +403,13 @@
     <section class="section" id="timeline">
       <div class="eyebrow">Components</div>
       <h2>Timeline 時間軸</h2>
-      <p class="lead">依時間列出紀錄，例如版本與狀態變更。左側一條細線串起每一筆：最新一筆是黑線，過去的是淺灰線。</p>
+      <p class="lead">依時間列出專案進度。左側一條細線串起每一步：已完成（Past）淺灰線；目前這一步（Current）黑線；還沒到的步驟（Upcoming）淺灰線、內容 50% 透明度。</p>
       <div class="demo">
         <ol class="hy-timeline" style="max-width:420px">
-          <li class="hy-timeline__item is-current"><div class="hy-timeline__body"><div class="hy-timeline__title">客戶確認，已成交</div><div class="hy-timeline__meta">2026/12/08 10:05・好日子咖啡</div></div></li>
-          <li class="hy-timeline__item"><div class="hy-timeline__body"><div class="hy-timeline__title">寄出第 3 版</div><div class="hy-timeline__meta">2026/12/06 16:40・Emma</div><div class="hy-timeline__desc">依客戶回覆刪除一項加購。</div></div></li>
-          <li class="hy-timeline__item"><div class="hy-timeline__body"><div class="hy-timeline__title">寄出第 2 版</div><div class="hy-timeline__meta">2026/12/05 14:20・Emma</div><div class="hy-timeline__desc">調整品項與交期後重新寄出。</div></div></li>
-          <li class="hy-timeline__item"><div class="hy-timeline__body"><div class="hy-timeline__title">建立草稿</div><div class="hy-timeline__meta">2026/12/02 09:30・Emma</div></div></li>
+          <li class="hy-timeline__item is-past"><div class="hy-timeline__body"><div class="hy-timeline__title">提案</div><div class="hy-timeline__meta">2026/12/01・Emma</div></div></li>
+          <li class="hy-timeline__item is-current"><div class="hy-timeline__body"><div class="hy-timeline__title">設計中</div><div class="hy-timeline__meta">2026/12/08・Emma</div><div class="hy-timeline__desc">主視覺確認中，預計週五給第一版。</div></div></li>
+          <li class="hy-timeline__item"><div class="hy-timeline__body"><div class="hy-timeline__title">校稿</div><div class="hy-timeline__meta">預計 2026/12/15</div></div></li>
+          <li class="hy-timeline__item"><div class="hy-timeline__body"><div class="hy-timeline__title">交件</div><div class="hy-timeline__meta">預計 2026/12/20</div></div></li>
         </ol>
       </div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
@@ -498,7 +511,7 @@
       <h2>下載與 AI 使用</h2>
       <p class="lead">這些檔案都可以直接下載或用網址引用。</p>
       <div class="grid grid-2">
-        <div class="panel"><span data-icon="file-text"></span><h4>DESIGN.md</h4><p>給 AI 讀的設計規範：顏色、文字、元件規則與禁止事項，一份就夠。</p><p style="margin-top:16px"><a class="hy-text-btn" href="DESIGN.md" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="file-text"></span><h4>HYDS_DesignFoundation.md</h4><p>給 AI 讀的設計規範：顏色、文字、元件規則與禁止事項，一份就夠。</p><p style="margin-top:16px"><a class="hy-text-btn" href="HYDS_DesignFoundation.md" data-icon="external">開啟</a></p></div>
         <div class="panel"><span data-icon="layers"></span><h4>tokens.css</h4><p>所有 Token 的 CSS 變數，以及 .hy-text-* 文字樣式 class。</p><p style="margin-top:16px"><a class="hy-text-btn" href="tokens.css" data-icon="external">開啟</a></p></div>
         <div class="panel"><span data-icon="grid"></span><h4>components.css</h4><p>Button、Chip、Badge、表單欄位等元件樣式（需搭配 tokens.css）。</p><p style="margin-top:16px"><a class="hy-text-btn" href="components.css" data-icon="external">開啟</a></p></div>
         <div class="panel"><span data-icon="sliders"></span><h4>tokens.json</h4><p>結構化的 Token 資料，方便轉成 Tailwind、Figma 或其他工具的格式。</p><p style="margin-top:16px"><a class="hy-text-btn" href="tokens.json" data-icon="external">開啟</a></p></div>

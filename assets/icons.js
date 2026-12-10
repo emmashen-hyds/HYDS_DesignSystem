@@ -111,5 +111,5 @@ window.hydsIcon = function (name, size) {
   var d = window.HYDS_ICONS[name]; if (!d) return '';
   var vb = window.HYDS_ICON_VIEWBOX[name] || '0 0 20 20';
   var s = size || 20;
-  return '<svg class="hy-icon" width="' + s + '" height="' + s + '" viewBox="' + vb + '" fill="none" aria-hidden="true"><path d="' + d + '" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg class="hy-icon hy-icon--' + name + '" width="' + s + '" height="' + s + '" viewBox="' + vb + '" fill="none" aria-hidden="true"><path d="' + d + '" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 };

@@ -53,7 +53,7 @@
   /* ---------- 片段 ---------- */
   var base = location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '');
   $('#snippetLink').textContent = '<link rel="stylesheet" href="' + base + 'tokens.css">\n<link rel="stylesheet" href="' + base + 'components.css">';
-  $('#snippetPrompt').textContent = '請依照 HYDS Design System 製作畫面。設計規範在：' + base + 'DESIGN.md\n' +
+  $('#snippetPrompt').textContent = '請依照 HYDS Design System 製作畫面。設計規範在：' + base + 'HYDS_DesignFoundation.md\n' +
     '請載入 ' + base + 'tokens.css 與 ' + base + 'components.css，\n只使用裡面的 CSS 變數（--hy-*）與元件 class（hy-*），不要自己發明顏色、字級或圓角。';
 
   /* ---------- 原則 ---------- */
@@ -86,8 +86,9 @@
   var prim = T.color.primitive;
   $('#scales').innerHTML = Object.keys(prim).filter(function (k) { return typeof prim[k] === 'object'; }).map(function (s) {
     return '<div class="scale"><div class="scale-name">' + s + '</div>' + Object.keys(prim[s]).map(function (step) {
-      var hex = prim[s][step], dark = parseInt(step, 10) >= 500;
-      return '<div class="swatch" style="background:' + hex + ';color:' + (dark ? '#fff' : '#1a1a1a') + '" data-copy="' + hex + '" title="' + s + '/' + step + ' ' + hex + '"><span>' + hex + '</span></div>';
+      var hex = prim[s][step], alpha = s === 'black-alpha', dark = alpha ? parseInt(step, 10) >= 40 : parseInt(step, 10) >= 500;
+      var label = alpha ? step + '%' : hex, copy = alpha ? 'var(--hy-black-alpha-' + step + ')' : hex;
+      return '<div class="swatch' + (alpha ? ' swatch--alpha' : '') + '" style="background:' + (alpha ? 'linear-gradient(' + hex + ',' + hex + '),#fff' : hex) + ';color:' + (dark ? '#fff' : '#1a1a1a') + '" data-copy="' + copy + '" title="' + s + '/' + step + ' ' + label + '"><span>' + label + '</span></div>';
     }).join('') + '</div>';
   }).join('');
 
@@ -223,9 +224,52 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
   $$('[data-tag-group]').forEach(function (g) {
     g.addEventListener('click', function (e) {
       var r = e.target.closest('.hy-tag__remove');
-      if (r) r.parentNode.parentNode.removeChild(r.parentNode);
+      if (r) { r.parentNode.parentNode.removeChild(r.parentNode); return; }
+      var add = e.target.closest('.hy-tag--add');
+      if (add) startTagInput(add);
     });
   });
+
+  /* 新增標籤：原地變輸入框，Enter 新增、Esc 或留空離開 */
+  function startTagInput(btn) {
+    var sm = btn.classList.contains('hy-tag--sm');
+    var input = document.createElement('input');
+    input.className = 'hy-tag hy-tag--input' + (sm ? ' hy-tag--sm' : '');
+    input.placeholder = '輸入標籤';
+    input.setAttribute('aria-label', '輸入新標籤');
+    btn.style.display = 'none';
+    btn.parentNode.insertBefore(input, btn);
+    input.focus();
+    var done = false;
+    function names() {
+      return [].map.call(btn.parentNode.querySelectorAll('.hy-tag:not(.hy-tag--add):not(.hy-tag--input)'), function (t) { return t.textContent.trim(); });
+    }
+    function commit() {
+      var v = input.value.trim();
+      if (done || !v || names().indexOf(v) > -1) { input.value = ''; return false; }
+      var t = document.createElement('span');
+      t.className = 'hy-tag' + (sm ? ' hy-tag--sm' : '');
+      t.textContent = v;
+      var rm = document.createElement('button');
+      rm.className = 'hy-tag__remove'; rm.setAttribute('aria-label', '移除');
+      rm.innerHTML = hydsIcon('close', 20);
+      t.appendChild(rm);
+      btn.parentNode.insertBefore(t, input);
+      input.value = '';
+      return true;
+    }
+    function close() {
+      if (done) return; done = true;
+      input.parentNode && input.parentNode.removeChild(input);
+      btn.style.display = '';
+    }
+    input.addEventListener('keydown', function (e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter') { e.preventDefault(); commit(); }
+      else if (e.key === 'Escape') { input.value = ''; close(); btn.focus(); }
+    });
+    input.addEventListener('blur', function () { if (!done) commit(); close(); });
+  }
 
   function dots(box, n, go) {
     box.innerHTML = '';
@@ -373,5 +417,29 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
     bar.addEventListener('scroll', edge);
     window.addEventListener('resize', function () { place(); edge(); });
     ind.style.transition = 'none'; place(); edge(); ind.offsetWidth; ind.style.transition = '';
+  });
+})();
+
+/* Motion 示範：來回播放 */
+(function () {
+  var b = document.getElementById('motionPlay'); if (!b) return;
+  b.addEventListener('click', function () { b.parentNode.classList.toggle('is-on'); });
+})();
+
+/* 按鈕 Hover 圓形從滑鼠進入的位置擴散：記下進入點 */
+(function () {
+  document.addEventListener('pointerover', function (e) {
+    var b = e.target.closest && e.target.closest('.hy-btn--secondary, .hy-text-btn, .hy-icon-btn');
+    if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--hy-hover-x', (e.clientX - r.left) + 'px');
+    b.style.setProperty('--hy-hover-y', (e.clientY - r.top) + 'px');
+  });
+  document.addEventListener('pointerout', function (e) {
+    var b = e.target.closest && e.target.closest('.hy-btn--secondary, .hy-text-btn, .hy-icon-btn');
+    if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--hy-hover-x', (e.clientX - r.left) + 'px');
+    b.style.setProperty('--hy-hover-y', (e.clientY - r.top) + 'px');
   });
 })();

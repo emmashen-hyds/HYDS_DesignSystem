@@ -17,6 +17,9 @@ SCALES = {
  "red": {"50":"#fff4f2","100":"#ffe6e3","200":"#ffd4ce","300":"#ffa398","400":"#fd776b","500":"#f0534a","600":"#ca3d37","700":"#a12e29","800":"#78221e","900":"#521613"},
 }
 
+# 黑色透明度：疊在任何底色上都會深一階（沒有底色元件的 Hover／按下、遮罩）
+BLACK_ALPHA = {"4":"#0000000a","8":"#00000014","12":"#0000001f","20":"#00000033","30":"#0000004d","40":"#00000066","50":"#00000080","60":"#00000099","70":"#000000b3","80":"#000000cc"}
+
 # 語意色：(名稱, 對應的原色 或 直接色碼, 說明)
 SEMANTIC = [
  ("text/primary","gray/900","主要文字"),("text/secondary","gray/700","次要文字"),("text/tertiary","gray/600","輔助說明"),
@@ -42,8 +45,8 @@ for k,(label,bg,bgs,bd,ic,tx) in STATUS.items():
                  (f"status/{k}/border",bd,f"{label} 邊框（特別設計時才用）"),(f"status/{k}/icon",ic,f"{label} 圖示、狀態圓點"),
                  (f"status/{k}/text",tx,f"{label} 文字")]
 
-SPACING = {"none":0,"3xs":2,"2xs":4,"xs":8,"sm":12,"sm-plus":14,"md":16,"lg":20,"xl":24,"2xl":32,"3xl":40,"4xl":48,"5xl":64,"6xl":80}
-RADIUS = {"none":0,"xs":4,"sm":8,"md":12,"lg":16,"xl":24,"2xl":32,"3xl":40,"full":999}
+SPACING = {"none":0,"3xs":2,"2xs":4,"2xs-plus":6,"xs":8,"sm":12,"sm-plus":14,"md":16,"lg":20,"xl":24,"2xl":32,"3xl":40,"4xl":48,"5xl":64,"6xl":80}
+RADIUS = {"none":0,"xs":4,"xs-plus":6,"sm":8,"md":12,"lg":16,"xl":24,"2xl":32,"3xl":40,"full":999}
 
 # 文字樣式：(名稱, 字重, 字級, 行高, 字距%, 用途)
 TEXT = [
@@ -66,6 +69,11 @@ SHADOW = {
  "knob":("0 2px 6px rgba(0,0,0,.16)","Toggle 圓鈕"),
  "overlay":("0 12px 64px var(--hy-shadow-default)","浮層、需要浮起的卡片（例如文件預覽）"),
 }
+MOTION = {
+ "duration/normal":("0.2s","一般互動：Hover 換色、Toggle、展開箭頭"),
+ "duration/slow":("0.4s","位移與切換：Tab 底線滑動、輪播淡入淡出"),
+ "easing/default":("cubic-bezier(0.59, 0.25, 0.12, 1.17)","全站共用緩動，結尾帶一點回彈"),
+}
 BREAKPOINTS = [("mobile",0,767,4,20,16,None),("tablet",768,1023,8,40,20,None),("laptop",1024,1279,12,40,24,None),("desktop",1280,None,12,80,24,1280)]
 
 def css_name(n): return n.replace("/","-").replace(" ","-").lower()
@@ -86,6 +94,8 @@ css = ["/* HYDS Design Tokens — 由 scripts/build_tokens.py 產生，請勿手
        ":root {", "  /* 原色 Primitives */", "  --hy-white: #ffffff;", "  --hy-black: #000000;"]
 for s,steps in SCALES.items():
     for k,v in steps.items(): css.append(f"  --hy-{s}-{k}: {v};")
+css.append("\n  /* 黑色透明度 Black alpha */")
+for k,v in BLACK_ALPHA.items(): css.append(f"  --hy-black-alpha-{k}: {v};")
 css.append("\n  /* 語意色 Semantic — 做畫面時用這一層 */")
 for n,ref,_ in SEMANTIC: css.append(f"  --hy-{css_name(n)}: {ref_var(ref)};")
 css.append("\n  /* 間距 Spacing */")
@@ -94,6 +104,8 @@ css.append("\n  /* 圓角 Radius */")
 for k,v in RADIUS.items(): css.append(f"  --hy-radius-{k}: {v}px;")
 css.append("\n  /* 陰影 Shadow */")
 for k,(v,_) in SHADOW.items(): css.append(f"  --hy-shadow-{k}: {v};")
+css.append("\n  /* 動態 Motion */")
+for k,(v,_) in MOTION.items(): css.append(f"  --hy-{k.replace('/','-')}: {v};")
 css += ["\n  /* 字體 Font */",
         "  --hy-font-primary: 'Sora', 'Noto Sans TC', system-ui, sans-serif;",
         "  --hy-font-number: 'Sora', system-ui, sans-serif;",
@@ -107,12 +119,13 @@ open(os.path.join(ROOT,"tokens.css"),"w").write("\n".join(css)+"\n")
 data = {
  "$description": "HYDS Design Tokens（半年設計 Design System）。顏色請優先使用 semantic，primitive 只在特殊情況使用。",
  "color": {
-   "primitive": {"white":"#ffffff","black":"#000000", **{s:steps for s,steps in SCALES.items()}},
+   "primitive": {"white":"#ffffff","black":"#000000", **{s:steps for s,steps in SCALES.items()}, "black-alpha": BLACK_ALPHA},
    "semantic": {n:{"value":resolve(ref),"ref":ref,"css":f"var(--hy-{css_name(n)})","description":d} for n,ref,d in SEMANTIC},
  },
  "spacing": {k:{"value":f"{v}px","css":f"var(--hy-spacing-{k})"} for k,v in SPACING.items()},
  "radius": {k:{"value":f"{v}px","css":f"var(--hy-radius-{k})"} for k,v in RADIUS.items()},
  "shadow": {k:{"value":v,"css":f"var(--hy-shadow-{k})","description":d} for k,(v,d) in SHADOW.items()},
+ "motion": {k:{"value":v,"css":f"var(--hy-{k.replace('/','-')})","description":d} for k,(v,d) in MOTION.items()},
  "typography": {
    "fontFamily": {"primary":"Sora（英數）＋ Noto Sans TC（中文）","number":"Sora"},
    "letterSpacingRule": "16px 以上 6%，16px 以下 4%",
