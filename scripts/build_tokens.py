@@ -28,10 +28,12 @@ SEMANTIC = [
  ("bg/page","gray/50","淺灰底色；資訊卡片請用 bg/card"),("bg/card","gray/50","資訊卡片底色，裡面的白色元件才看得清楚"),("bg/surface","white","白色元件底色：按鈕、Chip、輸入欄位、浮層、日曆"),("bg/subtle","gray/100","次要區塊底色"),
  ("bg/inverse","black","深色區塊"),("bg/accent","wood/200","品牌強調、選取、Hover"),("bg/accent-subtle","wood/100","淺金底色"),
  ("bg/range","#eadabb8c","日期區間色帶（wood/200 55%）"),("bg/glass","#ffffff66","半透明白（白 40%），輸入欄位預設底色"),
+ ("bg/hover","black-alpha/8","滑過：疊 8% 黑，任何底色都會深一階"),("bg/hover-subtle","black-alpha/4","較輕的滑過：Checkbox、Radio、下拉選項"),
+ ("bg/pressed","black-alpha/12","按下"),("bg/scrim","black-alpha/40","彈窗後面的遮罩"),
  ("border/subtle","gray/100","最淺的邊框，白底小元件（Chip 預設）"),("border/default","gray/200","一般邊框、分隔線"),
  ("border/strong","gray/300","較明顯的邊框、輸入框"),("border/hover","gray/500","滑過時加深的邊框"),("border/accent","wood/300","金色系邊框、選取外框"),("border/primary","black","全黑邊框：選取、Focus 外框"),
  ("icon/default","gray/700","一般圖示（白底、淺色底）"),("icon/on-inverse","wood/300","黑底上的圖示，木質金"),("icon/disabled","gray/400","停用圖示"),
- ("shadow/default","#504d480f","預設陰影色（暖灰 #504D48、6%），用在 shadow/overlay"),
+ ("shadow/default","#504d480f","預設陰影色（暖灰 #504D48、6%），用在 shadow/overlay"),("shadow/dropdown-color","#514d491f","下拉選單陰影色（暖灰、12%）；Figma 變數名稱是 shadow/dropdown"),
  ("action/primary","black","主要按鈕"),("action/primary-hover","gray/800","主要按鈕 Hover"),
  ("action/secondary","white","次要按鈕"),("action/secondary-hover","gray/100","次要按鈕 Hover"),("action/disabled","gray/100","停用按鈕、選項底色"),
 ]
@@ -45,8 +47,8 @@ for k,(label,bg,bgs,bd,ic,tx) in STATUS.items():
                  (f"status/{k}/border",bd,f"{label} 邊框（特別設計時才用）"),(f"status/{k}/icon",ic,f"{label} 圖示、狀態圓點"),
                  (f"status/{k}/text",tx,f"{label} 文字")]
 
-SPACING = {"none":0,"3xs":2,"2xs":4,"2xs-plus":6,"xs":8,"sm":12,"sm-plus":14,"md":16,"lg":20,"xl":24,"2xl":32,"3xl":40,"4xl":48,"5xl":64,"6xl":80}
-RADIUS = {"none":0,"xs":4,"xs-plus":6,"sm":8,"md":12,"lg":16,"xl":24,"2xl":32,"3xl":40,"full":999}
+SPACING = {"none":0,"3xs":2,"2xs":4,"2xs-plus":6,"xs":8,"xs-plus":10,"sm":12,"sm-plus":14,"md":16,"md-plus":18,"lg":20,"xl":24,"2xl":32,"3xl":40,"4xl":48,"5xl":64,"6xl":80}
+RADIUS = {"none":0,"xs":4,"xs-plus":6,"sm":8,"sm-plus":10,"md":12,"md-plus":14,"lg":16,"lg-plus":20,"xl":24,"2xl":32,"3xl":40,"full":999}
 
 # 文字樣式：(名稱, 字重, 字級, 行高, 字距%, 用途)
 TEXT = [
@@ -67,7 +69,10 @@ SHADOW = {
  "button-secondary":("0 8px 32px rgba(0,0,0,.06)","次要按鈕預設狀態"),
  "selected":("0 4px 24px rgba(0,0,0,.32)","選取的黑色圓點（日曆）"),
  "knob":("0 2px 6px rgba(0,0,0,.16)","Toggle 圓鈕"),
- "overlay":("0 12px 64px var(--hy-shadow-default)","浮層、需要浮起的卡片（例如文件預覽）"),
+ "slider-knob":("2px 0 10px rgba(0,0,0,.24)","Slider 圓鈕"),
+ "tab-indicator":("0 6px 10px rgba(0,0,0,.24)","Tab 選中的底線"),
+ "dropdown":("0 12px 64px var(--hy-shadow-dropdown-color)","下拉選單、日曆、搜尋結果"),
+ "overlay":("0 12px 64px var(--hy-shadow-default)","彈窗、抽屜、需要浮起的卡片（例如文件預覽）"),
 }
 MOTION = {
  "duration/normal":("0.2s","一般互動：Hover 換色、Toggle、展開箭頭"),
@@ -83,7 +88,7 @@ def resolve(ref):
     if ref.startswith("#"): return ref
     if ref == "white": return "#ffffff"
     if ref == "black": return "#000000"
-    s,step = ref.split("/"); return SCALES[s][step]
+    s,step = ref.split("/"); return BLACK_ALPHA[step] if s == "black-alpha" else SCALES[s][step]
 def ref_var(ref):
     if ref.startswith("#"): return ref
     if ref in ("white","black"): return f"var(--hy-{ref})"

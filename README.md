@@ -9,7 +9,7 @@
 | `index.html` | 說明網站 |
 | `tokens.css` | 所有 Token 的 CSS 變數與文字樣式 class（自動產生） |
 | `tokens.json` | 結構化的 Token 資料（自動產生） |
-| `components.css` | 元件樣式（Button、Chip、Badge、表單…） |
+| `components.css` | 元件樣式（Button、Chip、Badge、表單、Select Menu、Slider、Scroll Bar、Dialog…） |
 | `HYDS_DesignFoundation.md` | 給 AI 工具讀的設計規範 |
 | `assets/icons.js` | 96 個圖示（從 Figma 匯出） |
 | `scripts/build_tokens.py` | 產生 tokens.css / tokens.json 的腳本 |

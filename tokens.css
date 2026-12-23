@@ -134,6 +134,10 @@
   --hy-bg-accent-subtle: var(--hy-wood-100);
   --hy-bg-range: #eadabb8c;
   --hy-bg-glass: #ffffff66;
+  --hy-bg-hover: var(--hy-black-alpha-8);
+  --hy-bg-hover-subtle: var(--hy-black-alpha-4);
+  --hy-bg-pressed: var(--hy-black-alpha-12);
+  --hy-bg-scrim: var(--hy-black-alpha-40);
   --hy-border-subtle: var(--hy-gray-100);
   --hy-border-default: var(--hy-gray-200);
   --hy-border-strong: var(--hy-gray-300);
@@ -144,6 +148,7 @@
   --hy-icon-on-inverse: var(--hy-wood-300);
   --hy-icon-disabled: var(--hy-gray-400);
   --hy-shadow-default: #504d480f;
+  --hy-shadow-dropdown-color: #514d491f;
   --hy-action-primary: var(--hy-black);
   --hy-action-primary-hover: var(--hy-gray-800);
   --hy-action-secondary: var(--hy-white);
@@ -181,9 +186,11 @@
   --hy-spacing-2xs: 4px;
   --hy-spacing-2xs-plus: 6px;
   --hy-spacing-xs: 8px;
+  --hy-spacing-xs-plus: 10px;
   --hy-spacing-sm: 12px;
   --hy-spacing-sm-plus: 14px;
   --hy-spacing-md: 16px;
+  --hy-spacing-md-plus: 18px;
   --hy-spacing-lg: 20px;
   --hy-spacing-xl: 24px;
   --hy-spacing-2xl: 32px;
@@ -197,8 +204,11 @@
   --hy-radius-xs: 4px;
   --hy-radius-xs-plus: 6px;
   --hy-radius-sm: 8px;
+  --hy-radius-sm-plus: 10px;
   --hy-radius-md: 12px;
+  --hy-radius-md-plus: 14px;
   --hy-radius-lg: 16px;
+  --hy-radius-lg-plus: 20px;
   --hy-radius-xl: 24px;
   --hy-radius-2xl: 32px;
   --hy-radius-3xl: 40px;
@@ -209,6 +219,9 @@
   --hy-shadow-button-secondary: 0 8px 32px rgba(0,0,0,.06);
   --hy-shadow-selected: 0 4px 24px rgba(0,0,0,.32);
   --hy-shadow-knob: 0 2px 6px rgba(0,0,0,.16);
+  --hy-shadow-slider-knob: 2px 0 10px rgba(0,0,0,.24);
+  --hy-shadow-tab-indicator: 0 6px 10px rgba(0,0,0,.24);
+  --hy-shadow-dropdown: 0 12px 64px var(--hy-shadow-dropdown-color);
   --hy-shadow-overlay: 0 12px 64px var(--hy-shadow-default);
 
   /* 動態 Motion */

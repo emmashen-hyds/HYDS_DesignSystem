@@ -58,8 +58,8 @@
 
   /* ---------- 原則 ---------- */
   var rules = [
-    ['黑色為主，木質金點綴', '主要動作用黑色；木質金只用在 Hover 和強調。'],
-    ['乾淨扁平', '卡片白底，不加邊框、陰影或漸層。'],
+    ['黑色為主，木質金點綴', '主要動作用黑色；木質金只用在少數想被看見的重點，不用在 Hover。'],
+    ['乾淨扁平', '一般卡片用淺灰底，不加邊框、陰影或漸層。'],
     ['有底色就不加框', 'Badge、提示框這類有底色的元件，不另外加邊框。'],
     ['留白寬鬆', '內距寧可大一點，畫面不要擠。'],
     ['只用 Token', '顏色、字級、間距都用變數，不寫死數值。']
@@ -71,7 +71,7 @@
   /* ---------- 色彩 ---------- */
   var sem = T.color.semantic, groups = {};
   Object.keys(sem).forEach(function (k) { var g = k.split('/')[0]; (groups[g] = groups[g] || []).push(k); });
-  var groupNames = { text: '文字 text', bg: '背景 bg', border: '邊框 border', icon: '圖示 icon', action: '操作 action', status: '狀態 status' };
+  var groupNames = { text: '文字 text', bg: '背景 bg', border: '邊框 border', icon: '圖示 icon', action: '操作 action', status: '狀態 status', shadow: '陰影色 shadow' };
   $('#semanticTables').innerHTML = Object.keys(groups).map(function (g) {
     return '<p class="note" style="margin-top:20px"><b style="color:var(--hy-text-primary)">' + (groupNames[g] || g) + '</b></p>' +
       '<table class="token-table"><thead><tr><th style="width:52px"></th><th>名稱</th><th>對應原色</th><th>CSS 變數</th><th>用途</th></tr></thead><tbody>' +
@@ -182,30 +182,21 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
 (function () {
   var docs = document.getElementById('top'), show = document.getElementById('showcase');
   var tabs = document.querySelectorAll('.page-switch a');
-  var stage = document.querySelector('.collage-stage'), box = document.getElementById('collage');
-  function fit() {
-    if (!stage || show.hidden) return;
-    if (window.innerWidth < 768 || box.classList.contains('is-tidy')) { box.style.height = ''; stage.style.transform = ''; return; }
-    var s = Math.min(1, box.clientWidth / 1200);
-    stage.style.transform = 'scale(' + s + ')'; box.style.height = (800 * s) + 'px';
-  }
+  var box = document.getElementById('collage');
   function route() {
     var isShow = location.hash === '#showcase';
     docs.hidden = isShow; show.hidden = !isShow;
     document.body.classList.toggle('is-showcase', isShow);
     tabs.forEach(function (t) { t.setAttribute('aria-selected', String((t.dataset.page === 'showcase') === isShow)); });
-    if (isShow) { window.scrollTo(0, 0); fit(); }
+    if (isShow) { window.requestAnimationFrame(function () { window.scrollTo({ top: 0, behavior: 'instant' }); }); }
     else if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+    window.dispatchEvent(new Event('resize'));   /* 剛顯示的頁面重新量 Tab 底線、輪播 */
     var sb = document.getElementById('sidebar'); if (sb) sb.classList.remove('open');
   }
-  document.querySelectorAll('.collage-switch [data-mode]').forEach(function (b, i, all) {
-    b.addEventListener('click', function () {
-      all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      box.classList.toggle('is-tidy', b.dataset.mode === 'tidy'); fit();
-    });
+  document.querySelectorAll('#scMode [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { box.classList.toggle('is-collage', b.dataset.mode === 'collage'); });
   });
   window.addEventListener('hashchange', route);
-  window.addEventListener('resize', fit);
   route();
 })();
 
@@ -338,7 +329,14 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
     var out = field.querySelector('[data-dp-value]');
     var cal = field.querySelector('.hy-calendar');
     var view = new Date(today.getFullYear(), today.getMonth(), 1);
+    var inline = field.hasAttribute('data-inline');   /* 固定展開，不收合 */
     var sel = null, start = null, end = null, saved = [null, null];
+    function rangeText() { return start.getFullYear() + '/' + (start.getMonth() + 1) + '/' + start.getDate() + ' – ' + (end.getMonth() + 1) + '/' + end.getDate(); }
+    if (field.dataset.preset) {
+      var ds = field.dataset.preset.split(',');
+      start = new Date(today.getFullYear(), today.getMonth(), +ds[0]); end = new Date(today.getFullYear(), today.getMonth(), +ds[1]);
+      out.textContent = rangeText();
+    }
 
     function render() {
       var y = view.getFullYear(), m = view.getMonth();
@@ -371,11 +369,12 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
       cal.innerHTML = h;
     }
     function open(v) {
+      if (inline) v = true;
       cal.hidden = !v; field.classList.toggle('is-open', v); trigger.setAttribute('aria-expanded', String(v));
       if (v) { saved = [start, end]; var base = range ? start : sel; if (base) view = new Date(base.getFullYear(), base.getMonth(), 1); render(); }
     }
     trigger.addEventListener('click', function () { open(cal.hidden); });
-    if (field.hasAttribute('data-open')) open(true);
+    if (inline || field.hasAttribute('data-open')) open(true);
     cal.addEventListener('click', function (e) {
       e.stopPropagation();
       var nav = e.target.closest('[data-nav]'), day = e.target.closest('.hy-day'), act = e.target.closest('[data-act]');
@@ -387,12 +386,12 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
         render(); return;
       }
       if (act) {
-        if (act.dataset.act === 'apply') { out.textContent = start.getFullYear() + '/' + (start.getMonth() + 1) + '/' + start.getDate() + ' – ' + (end.getMonth() + 1) + '/' + end.getDate(); }
+        if (act.dataset.act === 'apply') { out.textContent = rangeText(); }
         else { start = saved[0]; end = saved[1]; }
         open(false);
       }
     });
-    document.addEventListener('click', function (e) { if (!cal.hidden && !field.contains(e.target)) { if (range) { start = saved[0]; end = saved[1]; } open(false); } });
+    document.addEventListener('click', function (e) { if (!inline && !cal.hidden && !field.contains(e.target)) { if (range) { start = saved[0]; end = saved[1]; } open(false); } });
   });
 })();
 
@@ -429,17 +428,87 @@ document.querySelectorAll('textarea[data-count]').forEach(function (t) {
 /* 按鈕 Hover 圓形從滑鼠進入的位置擴散：記下進入點 */
 (function () {
   document.addEventListener('pointerover', function (e) {
-    var b = e.target.closest && e.target.closest('.hy-btn--secondary, .hy-text-btn, .hy-icon-btn');
+    var b = e.target.closest && e.target.closest('.hy-btn--secondary, .hy-btn--tertiary, .hy-text-btn, .hy-icon-btn');
     if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
     var r = b.getBoundingClientRect();
     b.style.setProperty('--hy-hover-x', (e.clientX - r.left) + 'px');
     b.style.setProperty('--hy-hover-y', (e.clientY - r.top) + 'px');
   });
   document.addEventListener('pointerout', function (e) {
-    var b = e.target.closest && e.target.closest('.hy-btn--secondary, .hy-text-btn, .hy-icon-btn');
+    var b = e.target.closest && e.target.closest('.hy-btn--secondary, .hy-btn--tertiary, .hy-text-btn, .hy-icon-btn');
     if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
     var r = b.getBoundingClientRect();
     b.style.setProperty('--hy-hover-x', (e.clientX - r.left) + 'px');
     b.style.setProperty('--hy-hover-y', (e.clientY - r.top) + 'px');
+  });
+})();
+
+/* Slider、Segmented、下拉選單、清單篩選、圖片編輯、Toast */
+(function () {
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  $$('[data-slider]').forEach(function (s) {
+    var i = s.querySelector('input'), o = s.querySelector('output');
+    function sync() {
+      s.style.setProperty('--hy-slider-value', (i.value - i.min) / (i.max - i.min));
+      o.textContent = i.value + (s.dataset.unit || '');
+    }
+    i.addEventListener('input', sync); sync();
+  });
+
+  $$('[data-segmented]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('.hy-segmented__item'); if (!b) return;
+      $$('.hy-segmented__item', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  $$('[data-menu]').forEach(function (m) {
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('.hy-menu__option'); if (!b) return;
+      $$('.hy-menu__option', m).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      var v = m.parentNode.querySelector('[data-menu-value]'); if (v) v.textContent = b.textContent.trim();
+    });
+  });
+
+  $$('[data-table-filter]').forEach(function (box) {
+    var input = box.querySelector('input'), rows = $$('tbody tr[data-status]', box), empty = box.querySelector('.sc-empty'), status = 'all';
+    function run() {
+      var q = input.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) {
+        var ok = (status === 'all' || r.dataset.status === status) && r.textContent.toLowerCase().indexOf(q) > -1;
+        r.hidden = !ok; if (ok) n++;
+      });
+      empty.hidden = n > 0;
+    }
+    input.addEventListener('input', run);
+    $$('[data-filter]', box).forEach(function (t) { t.addEventListener('click', function () { status = t.dataset.filter; run(); }); });
+  });
+
+  $$('[data-editor]').forEach(function (ed) {
+    var stage = ed.querySelector('.sc-editor__stage'), img = stage.querySelector('img'), range = ed.querySelector('input[type="range"]');
+    var x = 0, y = 0, from = null;
+    function draw() {
+      var z = range.value / 100, mx = stage.clientWidth * (z - 1) / 2, my = stage.clientHeight * (z - 1) / 2;
+      x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+      img.style.setProperty('--zoom', z); img.style.setProperty('--px', x + 'px'); img.style.setProperty('--py', y + 'px');
+    }
+    range.addEventListener('input', draw);
+    var radius = ed.querySelector('[data-edit="radius"]'), bright = ed.querySelector('[data-edit="bright"]');
+    radius.addEventListener('input', function () { stage.style.borderRadius = radius.value + 'px'; });
+    bright.addEventListener('input', function () { img.style.filter = 'brightness(' + bright.value + '%)'; });
+    stage.addEventListener('pointerdown', function (e) { from = [e.clientX - x, e.clientY - y]; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', function (e) { if (from) { x = e.clientX - from[0]; y = e.clientY - from[1]; draw(); } });
+    ['pointerup', 'pointercancel'].forEach(function (n) { stage.addEventListener(n, function () { from = null; }); });
+    $$('.hy-segmented__item', ed).forEach(function (b) { b.addEventListener('click', function () { stage.style.aspectRatio = b.dataset.ratio; draw(); }); });
+    ed.querySelector('[data-reset]').addEventListener('click', function () { x = y = 0; [range, radius, bright].forEach(function (i) { i.value = i.defaultValue; i.dispatchEvent(new Event('input')); }); });
+    window.addEventListener('resize', draw);
+  });
+
+  var timer, toast = document.getElementById('copiedToast');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-toast]'); if (!b) return;
+    toast.textContent = b.dataset.toast; toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
   });
 })();

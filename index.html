@@ -28,9 +28,9 @@
         <a href="#color">色彩 Color</a><a href="#typography">文字 Typography</a><a href="#spacing">間距 Spacing</a>
         <a href="#radius">圓角 Radius</a><a href="#shadow">陰影 Shadow</a><a href="#motion">動態 Motion</a><a href="#layout">版面 Layout</a><a href="#icons">圖示 Icons</a></div>
       <div class="nav-group"><div class="nav-title">Components 元件</div>
-        <a href="#button">Button 按鈕</a><a href="#chip">Chip 選項</a><a href="#tab">Tab 分頁</a><a href="#table">Table 表格</a><a href="#badge">Badge 狀態</a><a href="#tag">Tag 標籤</a>
-        <a href="#selection">Checkbox・Radio・Toggle</a><a href="#field">輸入欄位</a><a href="#quantity">Quantity 數量</a><a href="#datepicker">Date Picker 日期</a>
-        <a href="#step">Step 步驟</a><a href="#timeline">Timeline 時間軸</a><a href="#carousel">Carousel 輪播</a><a href="#accordion">Accordion 展開收合</a><a href="#avatar">Avatar 頭像</a><a href="#feedback">Toast・Tooltip</a></div>
+        <a href="#button">Button 按鈕</a><a href="#chip">Chip 選項</a><a href="#tab">Tab・Segmented 分頁</a><a href="#table">Table 表格</a><a href="#badge">Badge 狀態</a><a href="#tag">Tag 標籤</a>
+        <a href="#selection">Checkbox・Radio・Toggle</a><a href="#field">輸入欄位</a><a href="#menu">Select Menu 下拉選單</a><a href="#quantity">Quantity 數量</a><a href="#slider">Slider 滑桿</a><a href="#scrollbar">Scroll Bar 捲軸</a><a href="#datepicker">Date Picker 日期</a>
+        <a href="#step">Step 步驟</a><a href="#timeline">Timeline 時間軸</a><a href="#carousel">Carousel 輪播</a><a href="#accordion">Accordion 展開收合</a><a href="#avatar">Avatar 頭像</a><a href="#feedback">Toast・Tooltip・Dialog</a></div>
       <div class="nav-group"><div class="nav-title">資源</div>
         <a href="#resources">下載與 AI 使用</a></div>
     </nav>
@@ -106,7 +106,7 @@
     <section class="section" id="radius">
       <div class="eyebrow">Foundations</div>
       <h2>圓角 Radius</h2>
-      <p class="lead">小元件用 sm（8），按鈕與輸入框用 md（12），卡片用 lg（16），大區塊用 xl（24）；Chip、Badge、頭像用 full。</p>
+      <p class="lead">小元件用 sm（8），按鈕與輸入框用 md（12），卡片用 lg（16），大區塊用 xl（24）；小按鈕用 sm-plus（10）、Chip 用 lg-plus（20）；Badge、頭像用 full。</p>
       <div class="grid grid-3" id="radiusList"></div>
     </section>
 
@@ -114,7 +114,7 @@
     <section class="section" id="shadow">
       <div class="eyebrow">Foundations</div>
       <h2>陰影 Shadow</h2>
-      <p class="lead">陰影只用在需要「浮起來」的元件。浮層和文件預覽這類浮起的卡片用 overlay（很淡的暖灰）；一般卡片不加陰影，用白底區分就好。</p>
+      <p class="lead">陰影只用在需要「浮起來」的元件。下拉選單、日曆、搜尋結果用 dropdown；彈窗、抽屜和文件預覽這類浮起的卡片用 overlay（更淡的暖灰）；一般卡片不加陰影。</p>
       <div class="grid grid-3" id="shadowList"></div>
     </section>
 
@@ -128,7 +128,7 @@
         <div class="motion-row"><div class="motion-meta"><div class="token-label copy" data-copy="var(--hy-duration-slow)">duration/slow</div><div class="token-value">0.4s・Tab 底線、輪播</div></div><div class="motion-track"><span class="motion-ball" style="transition-duration:var(--hy-duration-slow)"></span></div></div>
         <div class="motion-row"><div class="motion-meta"><div class="token-label copy" data-copy="var(--hy-easing-default)">easing/default</div><div class="token-value">cubic-bezier(0.59, 0.25, 0.12, 1.17)</div></div>
           <svg class="motion-curve" viewBox="-10 -30 120 150" aria-hidden="true"><path d="M0 100 L100 100 M0 0 L0 100" stroke="var(--hy-border-default)" fill="none"/><path d="M0 100 C59 75 12 -17 100 0" stroke="var(--hy-text-primary)" stroke-width="2.5" fill="none"/></svg></div>
-        <button class="hy-btn hy-btn--secondary hy-btn--sm" id="motionPlay" data-icon="play-circle">播放</button>
+        <button class="hy-btn hy-btn--secondary hy-btn--sm hy-btn--icon-left" id="motionPlay" data-icon="play-circle">播放</button>
       </div>
     </section>
 
@@ -164,36 +164,64 @@
     <section class="section" id="button">
       <div class="eyebrow">Components</div>
       <h2>Button 按鈕</h2>
-      <p class="lead">Primary 黑底用在頁面最主要的一個動作；Secondary 白底用在其他動作。預設有陰影。兩種滑過時陰影都會消失：Primary 維持黑底、文字變 80% 透明；Secondary 換成淺灰底 bg/subtle。Secondary 不加邊框。md 高 48、sm 高 34。</p>
+      <p class="lead">三個層級：Primary 黑底，一個畫面只放一個；Secondary 白底，用在其他動作；Tertiary 是 4% 透明黑底、沒有陰影，放在各種淺色底上都會跟著深一階，用在更次要的動作。三種尺寸：lg 高 56、md 高 48、sm 高 38。</p>
       <div class="comp-block">
         <div class="demo">
+          <div class="demo-label">lg（高 56）</div>
+          <button class="hy-btn hy-btn--primary hy-btn--lg">開始合作</button>
+          <button class="hy-btn hy-btn--secondary hy-btn--lg hy-btn--icon-right" data-icon-right="arrow-right">看作品</button>
+          <button class="hy-btn hy-btn--tertiary hy-btn--lg">稍後再說</button>
           <div class="demo-label">md（高 48）</div>
-          <button class="hy-btn hy-btn--primary">送出報價</button>
+          <button class="hy-btn hy-btn--primary">送出</button>
           <button class="hy-btn hy-btn--secondary">儲存草稿</button>
+          <button class="hy-btn hy-btn--tertiary">取消</button>
           <button class="hy-btn hy-btn--primary hy-btn--icon-left" data-icon="plus">新增項目</button>
-          <button class="hy-btn hy-btn--secondary hy-btn--icon-right" data-icon-right="arrow-right">下一步</button>
+          <button class="hy-btn hy-btn--tertiary hy-btn--icon-right" data-icon-right="arrow-right">下一步</button>
           <button class="hy-btn hy-btn--primary" disabled>停用</button>
-          <div class="demo-label">sm（高 34）</div>
+          <div class="demo-label">sm（高 38）</div>
           <button class="hy-btn hy-btn--primary hy-btn--sm">確認</button>
           <button class="hy-btn hy-btn--secondary hy-btn--sm">取消</button>
+          <button class="hy-btn hy-btn--tertiary hy-btn--sm">重設</button>
           <button class="hy-btn hy-btn--secondary hy-btn--sm hy-btn--icon-left" data-icon="download">下載</button>
         </div>
-        <div class="spec"><b>規格</b>　md：內距左右 20、radius/md；sm：內距左右 16、radius/sm。有圖示那一側內距少 4。文字 Label 標籤/14/medium。</div>
+        <div class="spec"><b>內距</b>　lg 左右 24、md 左右 18、sm 左右 12；有圖示時，圖示那一側少 4（lg 20、md 14、sm 10）。<b>圓角</b>　lg 16、md 12、sm 10。<br><b>滑過</b>　Primary 變 gray/800、文字 80% 透明、陰影消失；Secondary 疊 8% 黑、陰影消失；Tertiary 從 4% 變 8%。<b>停用</b>　三個層級都是 action/disabled。</div>
         <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
       </div>
       <div class="comp-block">
-        <h3>Text Button 文字按鈕・Icon Button 圖示按鈕</h3>
+        <h3>放在不同底色上</h3>
+        <div class="tone-row">
+          <div style="background:var(--hy-bg-surface)"><button class="hy-btn hy-btn--tertiary hy-btn--sm">重設</button></div>
+          <div style="background:var(--hy-bg-subtle)"><button class="hy-btn hy-btn--tertiary hy-btn--sm">重設</button></div>
+          <div style="background:var(--hy-bg-accent-subtle)"><button class="hy-btn hy-btn--tertiary hy-btn--sm">重設</button></div>
+          <div style="background:var(--hy-status-info-bg-strong)"><button class="hy-btn hy-btn--tertiary hy-btn--sm">重設</button></div>
+        </div>
+        <div class="spec"><b>Tertiary</b>　底色是透明黑，會跟著後面的底色變深一階，不用為每種背景另外配色。</div>
+      </div>
+      <div class="comp-block">
+        <h3>Text Button 文字按鈕</h3>
         <div class="demo">
-          <button class="hy-text-btn">查看全部</button>
-          <button class="hy-text-btn" data-icon="edit">編輯</button>
-          <button class="hy-text-btn hy-text-btn--sm">取消</button>
-          <span style="width:24px"></span>
+          <div class="demo-label">md（高 40）</div>
+          <button class="hy-text-btn">取消</button>
+          <button class="hy-text-btn hy-text-btn--icon-left" data-icon="plus">新增項目</button>
+          <button class="hy-text-btn hy-text-btn--icon-right" data-icon-right="arrow-right">查看全部</button>
+          <button class="hy-text-btn" disabled>停用</button>
+          <div class="demo-label">sm（高 34）</div>
+          <button class="hy-text-btn hy-text-btn--sm">編輯</button>
+          <button class="hy-text-btn hy-text-btn--sm hy-text-btn--icon-left" data-icon="plus">新增</button>
+          <button class="hy-text-btn hy-text-btn--sm hy-text-btn--icon-right" data-icon-right="arrow-right">查看</button>
+        </div>
+        <div class="spec"><b>內距</b>　純文字左右等寬（md 14、sm 12）；有圖示時，圖示那一側少 4（md 10、sm 8）。<b>用法</b>　低強調的操作：查看全部、編輯、取消。</div>
+        <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
+      <div class="comp-block">
+        <h3>Icon Button 圖示按鈕</h3>
+        <div class="demo">
           <button class="hy-icon-btn" aria-label="關閉" data-icon="close"></button>
           <button class="hy-icon-btn hy-icon-btn--secondary" aria-label="更多" data-icon="more-horizontal"></button>
           <button class="hy-icon-btn hy-icon-btn--sm" aria-label="上一個月" data-icon="chevron-left"></button>
           <button class="hy-icon-btn" aria-label="停用" data-icon="trash" disabled></button>
         </div>
-        <div class="spec"><b>用法</b>　文字按鈕用在低強調的操作（查看全部、編輯、取消）；只有圖示的按鈕一定要加 aria-label。滑過都是淺灰底 bg/subtle。</div>
+        <div class="spec"><b>用法</b>　只有圖示的按鈕一定要加 aria-label。滑過時疊 8% 黑 bg/hover。</div>
         <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
       </div>
     </section>
@@ -202,7 +230,7 @@
     <section class="section" id="chip">
       <div class="eyebrow">Components</div>
       <h2>Chip 選項</h2>
-      <p class="lead">可點選的膠囊選項，選取後變黑底。Chip Card 是卡片版，用在需要補充說明的選擇（標題＋一行說明）。</p>
+      <p class="lead">可點選的選項。預設是細框、沒有底色；選取後換成白底加淡陰影，所以請放在淺灰底上。Chip Card 是卡片版，用在需要補充說明的選擇（標題＋一行說明）。</p>
       <div class="comp-block">
         <div class="demo" data-toggle-group>
           <button class="hy-chip" aria-pressed="true">品牌識別</button>
@@ -213,7 +241,7 @@
           <button class="hy-chip hy-chip--sm" aria-pressed="false">急件</button>
           <button class="hy-chip hy-chip--sm" aria-pressed="true">含稅</button>
         </div>
-        <div class="spec"><b>狀態</b>　Default 白底無框、Hover 淺灰 bg/subtle、Selected 黑底 action/primary＋陰影、Disabled bg/subtle。</div>
+        <div class="spec"><b>狀態</b>　Default 1px border/default；Hover 框加深成 border/strong；Selected 白底＋shadow/button-secondary、沒有框；Disabled action/disabled。<b>尺寸</b>　md 高 44、圓角 20；sm 高 34、圓角 14。</div>
         <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
       </div>
       <div class="comp-block">
@@ -230,12 +258,12 @@
     <!-- Tab -->
     <section class="section" id="tab">
       <div class="eyebrow">Components</div>
-      <h2>Tab 分頁</h2>
-      <p class="lead">切換同一頁裡的不同內容。選中的分頁用 2px 黑色底線 border/primary，滑過時淺灰底 bg/subtle。lg 高 48 用在頁面主分頁；sm 高 36 用在卡片或面板裡。</p>
+      <h2>Tab・Segmented 分頁</h2>
+      <p class="lead">切換同一頁裡的不同內容。選中的分頁用黑色底線（lg 3px、sm 2px）加一點陰影，滑過時疊 8% 黑 bg/hover。預設帶數量，不需要時可以拿掉。lg 高 48 用在頁面主分頁；sm 高 36 用在卡片或面板裡。</p>
       <div class="comp-block">
       <div class="demo col">
         <div class="demo-label">lg</div>
-        <div class="hy-tabs" role="tablist" data-tabs style="width:100%"><button class="hy-tab" role="tab" aria-selected="true">全部</button><button class="hy-tab" role="tab" aria-selected="false">草稿</button><button class="hy-tab" role="tab" aria-selected="false">已送出</button><button class="hy-tab" role="tab" aria-selected="false">已成交</button><button class="hy-tab" role="tab" aria-selected="false" disabled>已封存</button></div>
+        <div class="hy-tabs" role="tablist" data-tabs style="width:100%"><button class="hy-tab" role="tab" aria-selected="true">全部<span class="hy-tab__count">20</span></button><button class="hy-tab" role="tab" aria-selected="false">草稿<span class="hy-tab__count">3</span></button><button class="hy-tab" role="tab" aria-selected="false">已送出<span class="hy-tab__count">5</span></button><button class="hy-tab" role="tab" aria-selected="false">已成交<span class="hy-tab__count">12</span></button><button class="hy-tab" role="tab" aria-selected="false" disabled>已封存<span class="hy-tab__count">8</span></button></div>
         <div class="demo-label">sm</div>
         <div class="hy-tabs hy-tabs--sm" role="tablist" data-tabs style="width:100%"><button class="hy-tab" role="tab" aria-selected="true">基本資料</button><button class="hy-tab" role="tab" aria-selected="false">品項</button><button class="hy-tab" role="tab" aria-selected="false">紀錄</button></div>
       </div>
@@ -246,7 +274,20 @@
           <div class="demo-label">可捲動＋數量（放不下時左右滑，切換時底線滑過去）</div>
           <div class="hy-tabs hy-tabs--slide" role="tablist" data-tabs style="width:100%;max-width:480px"><button class="hy-tab" role="tab" aria-selected="true">全部<span class="hy-tab__count">30</span></button><button class="hy-tab" role="tab" aria-selected="false">草稿<span class="hy-tab__count">3</span></button><button class="hy-tab" role="tab" aria-selected="false">已送出<span class="hy-tab__count">5</span></button><button class="hy-tab" role="tab" aria-selected="false">已成交<span class="hy-tab__count">12</span></button><button class="hy-tab" role="tab" aria-selected="false">未成交<span class="hy-tab__count">2</span></button><button class="hy-tab" role="tab" aria-selected="false">封存<span class="hy-tab__count">8</span></button></div>
         </div>
-        <div class="spec"><b>數量</b>　膠囊高 20（sm 18）、文字 12：預設 bg/subtle、滑過 bg/surface、選取黑底白字、停用 action/disabled。<b>可捲動</b>　加 <code>hy-tabs--slide</code>，右側淡出提示還有分頁，捲到底時消失；底線用 0.3 秒 ease-out 滑到選中的分頁。</div>
+        <div class="spec"><b>數量</b>　膠囊高 24（sm 20）、文字 12：預設 bg/subtle、滑過 bg/surface、選取黑底白字、停用 action/disabled。<b>可捲動</b>　加 <code>hy-tabs--slide</code>，右側淡出提示還有分頁，捲到底時消失；底線用 duration/slow 滑到選中的分頁。</div>
+        <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+      </div>
+      <div class="comp-block">
+        <h3>Segmented Control 分段切換</h3>
+        <div class="demo">
+          <div class="hy-segmented" role="group" aria-label="條款類型" data-segmented>
+            <button class="hy-segmented__item" aria-pressed="false">通用條款<span class="hy-segmented__count">6</span></button>
+            <button class="hy-segmented__item" aria-pressed="true">網頁<span class="hy-segmented__count">2</span></button>
+            <button class="hy-segmented__item" aria-pressed="false">影像<span class="hy-segmented__count">4</span></button>
+            <button class="hy-segmented__item" aria-pressed="false">視覺<span class="hy-segmented__count">3</span></button>
+          </div>
+        </div>
+        <div class="spec"><b>用法</b>　在 2–5 個檢視方式之間切換，一次只能選一個。選中是黑底白字，數字用木質金底。</div>
         <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
       </div>
     </section>
@@ -276,7 +317,7 @@
     <section class="section" id="badge">
       <div class="eyebrow">Components</div>
       <h2>Badge 狀態</h2>
-      <p class="lead">顯示狀態，不能點。底色用 status/*/bg-strong，圓點用亮色 status/*/icon，不加邊框。md 高 34（內距 8／12、文字 14）；sm 高 24（內距 4／8、文字 12）。</p>
+      <p class="lead">顯示狀態，不能點。底色用 status/*/bg-strong，圓點用亮色 status/*/icon，不加邊框。md 高 34（內距 8／12、文字 14）；sm 高 28（內距 6／10、文字 12）。</p>
       <div class="demo">
         <span class="hy-badge">草稿</span>
         <span class="hy-badge hy-badge--info">已送出</span>
@@ -294,7 +335,7 @@
     <section class="section" id="tag">
       <div class="eyebrow">Components</div>
       <h2>Tag 標籤</h2>
-      <p class="lead">描述東西的特徵（例如材質、尺寸、加工），跟用來「選擇」的 Chip 不同：Tag 是灰底小圓角，不會被選取，只能新增或移除。新增用虛線框，點下去原地變成輸入框（白底黑框），Enter 新增、Esc 或留空離開。滑過時底色加深成 gray/200；新增鈕滑過換淺灰底。</p>
+      <p class="lead">描述東西的特徵（例如材質、尺寸、加工），跟用來「選擇」的 Chip 不同：Tag 是灰底小圓角，不會被選取，只能新增或移除。新增用虛線框，點下去原地變成輸入框（白底黑框），Enter 新增、Esc 或留空離開。滑過時疊 8% 黑 bg/hover。</p>
       <div class="demo" data-tag-group>
         <span class="hy-tag">A4 尺寸<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span>
         <span class="hy-tag">燙金<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span>
@@ -313,7 +354,7 @@
     <section class="section" id="selection">
       <div class="eyebrow">Components</div>
       <h2>Checkbox・Radio・Toggle</h2>
-      <p class="lead">整列都可以點，滑過時整塊出現 bg/subtle 底。勾選後是黑底；Radio 中間是木質金圓點。Toggle 用在「立刻生效」的設定。</p>
+      <p class="lead">整列都可以點，滑過時整塊出現很淡的底色。勾選後是黑底；Radio 中間是木質金圓點。Toggle 用在「立刻生效」的設定。</p>
       <div class="grid grid-3">
         <div class="demo col"><div class="demo-label">Checkbox 可複選</div>
           <label class="hy-check"><input type="checkbox" checked>開立發票</label>
@@ -334,7 +375,7 @@
     <section class="section" id="field">
       <div class="eyebrow">Components</div>
       <h2>輸入欄位</h2>
-      <p class="lead">Input、Select、Textarea、Search 共用同一種外框：高 54、內距上下 14 左右 20、radius/md。預設 Input 半透明白 bg/glass（Search、Textarea 無底色）＋1px border/subtle；Hover 白底、框加深；Focus 只用 1.5px 黑框，不加外圈；填寫後（Finish）維持白底細框。標題、欄位、提示文字間距 8，標題與提示文字左右內縮 8。</p>
+      <p class="lead">Input、Select、Textarea、Search 共用同一種外框：高 54、內距上下 14 左右 20、radius/md。預設 Input 半透明白 bg/glass、Search 用 bg/card、Textarea 無底色＋1px border/subtle；Hover 白底、框加深；Focus 只用 1.5px 黑框，不加外圈；填寫後（Finish）維持白底細框。標題、欄位、提示文字間距 8，標題與提示文字左右內縮 8。Select 和 Search 另有 sm：高 44、文字 14，用在工具列或表格上方。</p>
       <div class="demo" style="align-items:flex-start;gap:24px">
         <div class="hy-field"><label class="hy-field__label">客戶名稱 <small>必填</small></label><input class="hy-input" placeholder="例如：好日子咖啡"><div class="hy-field__hint">會顯示在報價單抬頭</div></div>
         <div class="hy-field"><label class="hy-field__label">專案類型</label><select class="hy-select"><option>品牌識別設計</option><option>網站設計</option><option>影像製作</option></select><div class="hy-field__hint">&nbsp;</div></div>
@@ -342,6 +383,20 @@
         <div class="hy-field"><label class="hy-field__label">停用</label><input class="hy-input" value="無法編輯" disabled><div class="hy-field__hint">此欄位由系統帶入</div></div>
         <div class="hy-field"><label class="hy-field__label">備註 <small>選填</small></label><textarea class="hy-textarea" placeholder="付款條件、交期等" maxlength="200" data-count></textarea><div class="hy-field__hint"><span>給客戶看的補充說明</span><span data-count-out>0 / 200</span></div></div>
         <div class="hy-field"><label class="hy-field__label">Search</label><div class="hy-search"><span data-icon="search"></span><input class="hy-input" placeholder="搜尋項目"></div></div>
+        <div class="hy-field" style="max-width:240px"><label class="hy-field__label">Select sm</label><select class="hy-select hy-select--sm"><option>最近更新</option><option>建立時間</option><option>名稱</option></select></div>
+        <div class="hy-field" style="max-width:240px"><label class="hy-field__label">Search sm</label><div class="hy-search hy-search--sm"><span data-icon="search"></span><input class="hy-input" placeholder="搜尋項目"></div></div>
+      </div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Select Menu -->
+    <section class="section" id="menu">
+      <div class="eyebrow">Components</div>
+      <h2>Select Menu 下拉選單</h2>
+      <p class="lead">點 Select 後展開的選項清單，搜尋結果也用同一個。白底、不加框，用 shadow/dropdown 浮起來；選中的項目換 bg/page 底加勾勾。選項太多時限制高度，加上捲軸。</p>
+      <div class="demo on-subtle" style="align-items:flex-start;gap:24px">
+        <div class="hy-menu" role="listbox" aria-label="付款方式" data-menu><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">一次付清</button><button class="hy-menu__option" role="option" aria-selected="true" data-icon-right="check">分兩期</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">分三期</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">依里程碑付款</button></div>
+        <div class="hy-menu hy-menu--scroll hy-scroll" role="listbox" aria-label="設計類型" data-menu><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">品牌識別</button><button class="hy-menu__option" role="option" aria-selected="true" data-icon-right="check">網站設計</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">產品包裝</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">展覽活動</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">插畫繪製</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">形象影片</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">平面攝影</button></div>
       </div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
     </section>
@@ -350,18 +405,52 @@
     <section class="section" id="quantity">
       <div class="eyebrow">Components</div>
       <h2>Quantity 數量</h2>
-      <p class="lead">加減數量。到最小值時減號停用，到最大值時加號停用。數字用 Sora。</p>
+      <p class="lead">加減數量。到最小值時減號停用，到最大值時加號停用。數字用 Sora，後面可以加單位。md 高 48、sm 高 44。</p>
       <div class="demo">
         <div class="hy-quantity" data-quantity data-min="0" data-max="10"><button aria-label="減少" data-icon="minus"></button><output>1</output><button aria-label="增加" data-icon="plus"></button></div>
+        <div class="hy-quantity" data-quantity data-min="1" data-max="10"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>2</output><small>次</small></span><button aria-label="增加" data-icon="plus"></button></div>
+        <div class="hy-quantity hy-quantity--sm" data-quantity data-min="1" data-max="10"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>2</output><small>次</small></span><button aria-label="增加" data-icon="plus"></button></div>
       </div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Slider -->
+    <section class="section" id="slider">
+      <div class="eyebrow">Components</div>
+      <h2>Slider 滑桿</h2>
+      <p class="lead">拖曳調整一個大概的數值，例如縮放、透明度、圓角，右邊即時顯示結果。需要精準數字時，改用輸入欄位或 Quantity。鍵盤左右鍵也能調整。</p>
+      <div class="demo col">
+        <label class="hy-slider" data-slider data-unit="%"><span class="hy-slider__label">縮放</span><span class="hy-slider__track"><input class="hy-slider__input" type="range" min="100" max="300" value="195"></span><output class="hy-slider__value">195%</output></label>
+        <label class="hy-slider" data-slider data-unit="px"><span class="hy-slider__label">圓角</span><span class="hy-slider__track"><input class="hy-slider__input" type="range" min="0" max="40" value="16"></span><output class="hy-slider__value">16px</output></label>
+        <label class="hy-slider" data-slider data-unit="%"><span class="hy-slider__label">停用</span><span class="hy-slider__track"><input class="hy-slider__input" type="range" min="0" max="100" value="60" disabled></span><output class="hy-slider__value">60%</output></label>
+      </div>
+      <div class="spec"><b>規格</b>　軌道 6px bg/hover；進度 10px 黑；圓鈕 24×20 黑色膠囊，中間兩條線，陰影 shadow/slider-knob。<b>滑過</b>　圓鈕的線條變白。<b>停用</b>　進度與圓鈕變灰、沒有陰影。</div>
+      <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
+    </section>
+
+    <!-- Scroll Bar -->
+    <section class="section" id="scrollbar">
+      <div class="eyebrow">Components</div>
+      <h2>Scroll Bar 捲軸</h2>
+      <p class="lead">內容放不下時出現。平常細而淺，不搶內容；滑過變粗變深，比較好抓；拖曳時最深。在會捲動的容器加上 <code>hy-scroll</code> 就有。</p>
+      <div class="demo" style="align-items:stretch;gap:24px">
+        <div class="hy-scroll scroll-demo" tabindex="0" aria-label="直向捲動範例"><b>直向</b><p>一般品牌識別約 4–6 週，會依提案輪數與修改次數調整。</p><p>開始前會先和你確認時程，每個階段包含兩次修改。</p><p>完稿提供 AI、PDF、PNG 三種格式，印刷檔另附出血設定。</p><p>完稿後提供商用授權，可用於各種宣傳媒材。</p></div>
+        <div class="hy-scroll scroll-demo scroll-demo--x" tabindex="0" aria-label="橫向捲動範例"><img src="assets/images/logo.jpg" alt="品牌識別"><img src="assets/images/office-1.jpg" alt="辦公室"><img src="assets/images/cat.jpg" alt="形象主視覺"><img src="assets/images/office-2.jpg" alt="辦公座位"></div>
+      </div>
+      <div class="scroll-states" aria-hidden="true">
+        <div><span class="scroll-spec"><i style="width:6px;background:var(--hy-black-alpha-20)"></i></span><small>Default</small><small class="muted">6px・黑 20%</small></div>
+        <div><span class="scroll-spec" style="background:var(--hy-black-alpha-4)"><i style="width:8px;background:var(--hy-black-alpha-40)"></i></span><small>Hover</small><small class="muted">8px・黑 40%</small></div>
+        <div><span class="scroll-spec" style="background:var(--hy-black-alpha-4)"><i style="width:8px;background:var(--hy-black-alpha-60)"></i></span><small>Dragging</small><small class="muted">8px・黑 60%</small></div>
+      </div>
+      <div class="spec"><b>規格</b>　整條寬 12、膠囊形；滑過時軌道出現黑 4%；滑塊最短 32。Firefox 只支援系統的細捲軸，顏色一樣、滑過不會變粗。</div>
+      <details class="code"><summary>程式碼</summary><pre>&lt;div class="hy-scroll" style="max-height:200px;overflow-y:auto"&gt;…&lt;/div&gt;</pre></details>
     </section>
 
     <!-- Date Picker -->
     <section class="section" id="datepicker">
       <div class="eyebrow">Components</div>
       <h2>Date Picker 日期選擇</h2>
-      <p class="lead">Single 選單一日期（交件日、報價日）；Range 選開始到結束的區間（專案期間）。點欄位後在下方展開日曆：白底細框、不加陰影；選取日期是黑圓加陰影，今天用木質金字加小圓點，區間用淡木質金色帶連起來。</p>
+      <p class="lead">Single 選單一日期（交件日、報價日）；Range 選開始到結束的區間（專案期間）。點欄位後在下方展開日曆：白底加 shadow/dropdown、不加框；選取日期是黑圓加陰影，今天用木質金字加小圓點，區間用淡木質金色帶連起來。</p>
       <div class="comp-block">
         <div class="demo dp-states"><div class="dp-state"><span class="hy-day" aria-hidden="true"><span>19</span></span><small>預設</small></div><div class="dp-state"><span class="hy-day is-hover-demo" aria-hidden="true"><span>19</span></span><small>滑過</small></div><div class="dp-state"><span class="hy-day is-today" aria-hidden="true"><span>19</span></span><small>今天</small></div><div class="dp-state"><span class="hy-day is-selected" aria-hidden="true"><span>19</span></span><small>已選</small></div><div class="dp-state"><span class="hy-day is-range-start" aria-hidden="true"><span>19</span></span><small>區間開始</small></div><div class="dp-state"><span class="hy-day is-range-mid" aria-hidden="true"><span>19</span></span><small>區間中</small></div><div class="dp-state"><span class="hy-day is-range-end" aria-hidden="true"><span>19</span></span><small>區間結束</small></div><div class="dp-state"><span class="hy-day is-outside" aria-hidden="true"><span>19</span></span><small>非本月</small></div></div>
         <div class="spec"><b>日期格</b>　40×40，圓 36。滑過 bg/accent-subtle；今天 text/highlight＋4px 圓點；已選 action/primary＋白字；區間色帶 bg/range；非本月 text/disabled。</div>
@@ -484,9 +573,10 @@
     <section class="section" id="avatar">
       <div class="eyebrow">Components</div>
       <h2>Avatar 頭像</h2>
-      <p class="lead">沒有照片時顯示姓名縮寫，木質金底。尺寸 lg 48、md 40、sm 32、xs 24。</p>
+      <p class="lead">沒有照片時顯示姓名縮寫，木質金底。尺寸 lg 48、md 40、sm 32、xs 24。多人時疊在一起，放不下的用黑底數字。</p>
       <div class="demo">
-        <span class="hy-avatar hy-avatar--lg">HY</span><span class="hy-avatar">EM</span><span class="hy-avatar hy-avatar--sm">AL</span><span class="hy-avatar hy-avatar--xs">J</span>
+        <span class="hy-avatar hy-avatar--lg">HY</span><span class="hy-avatar">EM</span><span class="hy-avatar hy-avatar--sm">A</span><span class="hy-avatar hy-avatar--xs">J</span>
+        <span class="hy-avatar-group"><span class="hy-avatar hy-avatar--sm">E</span><span class="hy-avatar hy-avatar--sm">J</span><span class="hy-avatar hy-avatar--sm">A</span><span class="hy-avatar hy-avatar--sm hy-avatar--more">+2</span></span>
       </div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
     </section>
@@ -494,14 +584,15 @@
     <!-- Feedback -->
     <section class="section" id="feedback">
       <div class="eyebrow">Components</div>
-      <h2>Toast・Tooltip</h2>
-      <p class="lead">Toast 是短暫通知，黑底白字、左側狀態色小點，動作文字用木質金，顯示約 4 秒。Tooltip 是滑過時的簡短說明。</p>
+      <h2>Toast・Tooltip・Dialog</h2>
+      <p class="lead">Toast 是短暫通知，黑底白字、左側狀態色小點，顯示約 4 秒。Tooltip 是滑過時的簡短說明。Dialog 用在需要確認的重要動作，後面加 bg/scrim 遮罩。</p>
       <div class="demo" style="gap:24px">
         <div class="hy-toast">已儲存草稿 <button>復原</button></div>
         <div class="hy-toast hy-toast--info">報價單已寄出</div>
         <div class="hy-toast hy-toast--danger">送出失敗，請再試一次</div>
         <div class="hy-tooltip">複製連結</div>
       </div>
+      <div class="demo scrim-demo" style="margin-top:8px"><div class="hy-dialog" role="group" aria-label="確認送出"><svg class="hy-dialog__illustration" viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="22" fill="#EADABB" fill-opacity=".3"/><circle cx="40" cy="40" r="14" fill="#000"/><path d="M32.5 40.5L36 37L39.5 40.5L46 34L49.5 37.5L39.5 47.5L32.5 40.5Z" fill="#D8C59F"/><circle cx="62" cy="20" r="3" fill="#BAA57E"/><circle cx="17" cy="58" r="2" fill="#D8C59F"/></svg><div class="hy-dialog__text"><h4 class="hy-dialog__title">確定送出提案？</h4><p class="hy-dialog__desc">送出後客戶會收到 Email，內容將無法再修改。</p></div><div class="hy-dialog__actions"><button class="hy-btn hy-btn--secondary">再檢查一下</button><button class="hy-btn hy-btn--primary">確定送出</button></div></div></div>
       <details class="code"><summary>程式碼</summary><pre data-code-from="prev-demo"></pre></details>
     </section>
 
@@ -511,10 +602,10 @@
       <h2>下載與 AI 使用</h2>
       <p class="lead">這些檔案都可以直接下載或用網址引用。</p>
       <div class="grid grid-2">
-        <div class="panel"><span data-icon="file-text"></span><h4>HYDS_DesignFoundation.md</h4><p>給 AI 讀的設計規範：顏色、文字、元件規則與禁止事項，一份就夠。</p><p style="margin-top:16px"><a class="hy-text-btn" href="HYDS_DesignFoundation.md" data-icon="external">開啟</a></p></div>
-        <div class="panel"><span data-icon="layers"></span><h4>tokens.css</h4><p>所有 Token 的 CSS 變數，以及 .hy-text-* 文字樣式 class。</p><p style="margin-top:16px"><a class="hy-text-btn" href="tokens.css" data-icon="external">開啟</a></p></div>
-        <div class="panel"><span data-icon="grid"></span><h4>components.css</h4><p>Button、Chip、Badge、表單欄位等元件樣式（需搭配 tokens.css）。</p><p style="margin-top:16px"><a class="hy-text-btn" href="components.css" data-icon="external">開啟</a></p></div>
-        <div class="panel"><span data-icon="sliders"></span><h4>tokens.json</h4><p>結構化的 Token 資料，方便轉成 Tailwind、Figma 或其他工具的格式。</p><p style="margin-top:16px"><a class="hy-text-btn" href="tokens.json" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="file-text"></span><h4>HYDS_DesignFoundation.md</h4><p>給 AI 讀的設計規範：顏色、文字、元件規則與禁止事項，一份就夠。</p><p style="margin-top:16px"><a class="hy-text-btn hy-text-btn--icon-left" href="HYDS_DesignFoundation.md" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="layers"></span><h4>tokens.css</h4><p>所有 Token 的 CSS 變數，以及 .hy-text-* 文字樣式 class。</p><p style="margin-top:16px"><a class="hy-text-btn hy-text-btn--icon-left" href="tokens.css" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="grid"></span><h4>components.css</h4><p>Button、Chip、Badge、表單欄位等元件樣式（需搭配 tokens.css）。</p><p style="margin-top:16px"><a class="hy-text-btn hy-text-btn--icon-left" href="components.css" data-icon="external">開啟</a></p></div>
+        <div class="panel"><span data-icon="sliders"></span><h4>tokens.json</h4><p>結構化的 Token 資料，方便轉成 Tailwind、Figma 或其他工具的格式。</p><p style="margin-top:16px"><a class="hy-text-btn hy-text-btn--icon-left" href="tokens.json" data-icon="external">開啟</a></p></div>
       </div>
       <footer>HYDS Design System v0.1・初版規劃中，內容會持續更新。來源：Figma「設計工具發散地」。</footer>
     </section>
@@ -525,82 +616,155 @@
     <section class="section showcase-section">
       <div class="eyebrow">Showcase</div>
       <h2>元件展示</h2>
-      <p class="lead">把 HYDS 的元件疊在一起看整體感。每一塊都是真的元件，可以直接點來試。切到「拼貼」可以看疊在一起的樣子。</p>
-      <div class="collage-switch" role="group" aria-label="排列方式">
-        <button class="hy-chip hy-chip--sm" aria-pressed="true" data-mode="tidy">整齊</button>
-        <button class="hy-chip hy-chip--sm" aria-pressed="false" data-mode="collage">拼貼</button>
+      <p class="lead">把元件組成平常會做的畫面，看看放在一起的樣子。每一塊都是真的元件，可以直接點、拖曳、輸入。</p>
+      <div class="sc-toolbar">
+        <div class="hy-segmented" role="group" aria-label="排列方式" data-segmented id="scMode">
+          <button class="hy-segmented__item" aria-pressed="true" data-mode="tidy">整齊</button>
+          <button class="hy-segmented__item" aria-pressed="false" data-mode="collage">拼貼</button>
+        </div>
       </div>
-      <div class="collage is-tidy" id="collage">
-        <div class="collage-stage">
-          <div class="cl cl-dark cl--tall" style="--x:24px;--y:32px;--r:-5deg;width:280px;height:280px">
-            <div class="cl-type">HYDS</div>
-            <div class="cl-type-sub">Sora ＋ Noto Sans TC</div>
-            <div class="cl-type-name">半年設計 HYDS</div>
+
+      <div class="sc" id="collage">
+        <!-- 1 小元件：按鈕、數字、選項、狀態、圖示、通知 -->
+        <div class="sc-row">
+          <div class="sc-col" style="--w:4">
+            <div class="sc-tile sc-dark sc-brand" style="--r:-3deg;--dx:4px;--dy:2px">
+            <div class="sc-brand__type">HYDS</div>
+            <div><div class="sc-brand__name">半年設計</div><div class="sc-brand__sub">Sora ＋ Noto Sans TC</div></div>
+            <div class="sc-swatches"><span style="background:var(--hy-wood-500)"></span><span style="background:var(--hy-wood-300)"></span><span style="background:var(--hy-wood-100)"></span><span style="background:var(--hy-gray-500)"></span><span style="background:var(--hy-white)"></span></div>
           </div>
-          <div class="cl" style="--x:340px;--y:24px;--r:3deg">
-            <div class="cl-label">Button</div>
-            <div class="cl-row"><button class="hy-btn hy-btn--primary" data-icon="send">送出</button><button class="hy-btn hy-btn--secondary">取消</button></div>
+            <div class="sc-tile is-grow" style="--r:2deg;--dx:-2px;--dy:-6px"><div class="sc-wrap"><button class="hy-btn hy-btn--primary hy-btn--sm hy-btn--icon-left" data-icon="plus" data-toast="已新增">新增</button><button class="hy-btn hy-btn--secondary hy-btn--sm" data-toast="已儲存草稿">存草稿</button><button class="hy-btn hy-btn--tertiary hy-btn--sm">取消</button></div><div class="sc-between"><button class="hy-text-btn hy-text-btn--sm hy-text-btn--icon-right" data-icon-right="arrow-right">查看全部</button><span class="sc-wrap"><button class="hy-icon-btn hy-icon-btn--sm" aria-label="下載" data-icon="download"></button><button class="hy-icon-btn hy-icon-btn--sm" aria-label="分享" data-icon="share"></button><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></span></div><label class="hy-slider" data-slider data-unit="%"><span class="hy-slider__label">進度</span><span class="hy-slider__track"><input class="hy-slider__input" type="range" min="0" max="100" value="60"></span><output class="hy-slider__value">60%</output></label></div>
           </div>
-          <div class="cl cl--wide" style="--x:660px;--y:56px;--r:-2deg">
-            <div class="cl-label">Chip</div>
-            <div class="cl-row" data-toggle-group><button class="hy-chip" aria-pressed="true">品牌識別</button><button class="hy-chip" aria-pressed="false">網站設計</button><button class="hy-chip" aria-pressed="false">影像製作</button></div>
-          </div>
-          <div class="cl" style="--x:1010px;--y:20px;--r:7deg">
-            <div class="cl-label">Avatar</div>
-            <div class="cl-row cl-avatars"><span class="hy-avatar hy-avatar--lg">HY</span><span class="hy-avatar">EM</span><span class="hy-avatar hy-avatar--sm">AL</span></div>
-          </div>
-          <div class="cl" style="--x:330px;--y:150px;--r:-3deg;width:360px">
-            <div class="hy-field"><label class="hy-field__label">客戶名稱 <small>必填</small></label><input class="hy-input" value="好日子咖啡"><div class="hy-field__hint">會顯示在文件抬頭</div></div>
-          </div>
-          <div class="cl cl--wide" style="--x:690px;--y:180px;--r:2.5deg;padding:12px">
-            <div class="cl-row" data-toggle-group>
-              <button class="hy-chip-card" aria-pressed="true"><span class="hy-chip-card__text"><div class="hy-chip-card__title">品牌識別</div><div class="hy-chip-card__meta">視覺設計</div></span></button>
-              <button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><div class="hy-chip-card__title">形象影片</div><div class="hy-chip-card__meta">影像製作</div></span></button>
+          <div class="sc-col" style="--w:4">
+            <div class="sc-tile sc-stats" style="--r:2deg;--dx:0px;--dy:4px"><div><b class="hy-text-number-xl">12</b><span>進行中</span></div><div><b class="hy-text-number-xl">8</b><span>本月完成</span></div><div><b class="hy-text-number-xl">3</b><span>待確認</span></div></div>
+            <div class="sc-tile sc-soft" style="--r:-2deg;--dx:-2px;--dy:0px">
+              <h4>這次要做什麼？</h4>
+              <div class="sc-wrap" data-toggle-group><button class="hy-chip hy-chip--sm" aria-pressed="true">Logo</button><button class="hy-chip hy-chip--sm" aria-pressed="true">名片</button><button class="hy-chip hy-chip--sm" aria-pressed="false">包裝</button><button class="hy-chip hy-chip--sm" aria-pressed="false">海報</button><button class="hy-chip hy-chip--sm" aria-pressed="false">社群貼文</button></div>
             </div>
+            <div class="sc-tile is-grow" style="--r:-1.5deg;--dx:4px;--dy:-6px"><h4>狀態與標籤</h4><div class="sc-wrap"><span class="hy-badge hy-badge--sm hy-badge--info">進行中</span><span class="hy-badge hy-badge--sm hy-badge--warning">待確認</span><span class="hy-badge hy-badge--sm hy-badge--success">已完成</span><span class="hy-badge hy-badge--sm">草稿</span></div><div class="sc-wrap" data-tag-group><span class="hy-tag hy-tag--sm">急件<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span><span class="hy-tag hy-tag--sm">印刷<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span></div></div>
           </div>
-          <div class="cl cl--tall" style="--x:1070px;--y:170px;--r:-6deg">
-            <div class="cl-label">Badge</div>
-            <div class="cl-col"><span class="hy-badge">草稿</span><span class="hy-badge hy-badge--info">已送出</span><span class="hy-badge hy-badge--warning">待確認</span><span class="hy-badge hy-badge--success">已成交</span></div>
+          <div class="sc-col" style="--w:4">
+            <div class="sc-tile sc-dark sc-icons" style="--r:3deg;--dx:-6px;--dy:2px"><span data-icon="search"></span><span data-icon="calendar"></span><span data-icon="sparkles"></span><span data-icon="megaphone"></span><span data-icon="brush"></span><span data-icon="app"></span><span data-icon="palette"></span><span data-icon="camera"></span><span data-icon="clapperboard"></span><span data-icon="globe"></span><span data-icon="pen-tool"></span><span data-icon="package"></span></div>
+            <div class="sc-tile sc-bare is-grow" style="--r:-2deg;--dx:-6px;--dy:-4px"><div class="hy-toast">已儲存草稿 <button data-toast="已復原">復原</button></div><div class="hy-toast hy-toast--info">第二版已寄給客戶</div><div class="hy-toast hy-toast--danger">上傳失敗，請再試一次</div></div>
           </div>
-          <div class="cl cl-swatches" style="--x:40px;--y:350px;--r:3deg">
-            <span style="background:var(--hy-black)"></span><span style="background:var(--hy-wood-500)"></span><span style="background:var(--hy-wood-300)"></span><span style="background:var(--hy-wood-100)"></span><span style="background:var(--hy-bg-subtle)"></span>
+        </div>
+
+        <!-- 2 動態、選單、設定 -->
+        <div class="sc-row">
+          <div class="sc-tile" style="--w:4;--r:1.5deg;--dx:6px;--dy:-4px"><div class="sc-between"><h4>最新動態</h4><button class="hy-text-btn hy-text-btn--sm">全部已讀</button></div>
+              <ul class="sc-feed"><li><span class="hy-avatar hy-avatar--sm">JL</span><div><b>JL 上傳了第二版</b><span>官網改版</span></div><time>剛剛</time></li><li><span class="hy-avatar hy-avatar--sm">AL</span><div><b>AL 留了一則意見</b><span>開幕活動佈置</span></div><time>2 小時前</time></li><li><span class="hy-avatar hy-avatar--sm">EM</span><div><b>EM 完成了交件</b><span>品牌識別手冊</span></div><time>昨天</time></li><li><span class="hy-avatar hy-avatar--sm">JL</span><div><b>JL 更新了交件日</b><span>禮盒包裝</span></div><time>週一</time></li></ul></div>
+          <div class="sc-tile sc-soft sc-menu" style="--w:4;--r:2deg;--dx:-4px;--dy:6px">
+            <div class="hy-field"><span class="hy-field__label">設計類型</span><button class="hy-select" type="button" data-menu-value>網站設計</button></div>
+            <div class="hy-menu hy-menu--scroll hy-scroll" role="listbox" aria-label="設計類型" data-menu><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">品牌識別</button><button class="hy-menu__option" role="option" aria-selected="true" data-icon-right="check">網站設計</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">產品包裝</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">展覽活動</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">插畫繪製</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">形象影片</button><button class="hy-menu__option" role="option" aria-selected="false" data-icon-right="check">平面攝影</button></div>
           </div>
-          <div class="cl cl--wide" style="--x:310px;--y:330px;--r:-1.5deg;width:520px">
-            <div class="cl-label">Step</div>
-            <div class="hy-step-segment"><div class="is-done" data-icon-small="check">選擇項目</div><div class="is-current"><b>2</b>填寫資料</div><div><b>3</b>確認送出</div></div>
-          </div>
-          <div class="cl" style="--x:880px;--y:360px;--r:4deg">
-            <div class="cl-col cl-checks">
-              <label class="hy-check"><input type="checkbox" checked>開立發票</label>
-              <label class="hy-check"><input type="radio" name="clpay" checked>一次付清</label>
+          <div class="sc-tile" style="--w:4;--r:-2.5deg;--dx:-8px;--dy:-6px">
+            <h4>專案設定</h4>
+            <div class="sc-checks">
               <label class="hy-check hy-toggle"><input type="checkbox" role="switch" checked>自動儲存</label>
+              <label class="hy-check hy-toggle"><input type="checkbox" role="switch">通知客戶</label>
+              <hr>
+              <label class="hy-check"><input type="radio" name="scview" checked>只有團隊看得到</label>
+              <label class="hy-check"><input type="radio" name="scview">有連結的人都能看</label>
+              <hr>
+              <label class="hy-check"><input type="checkbox" checked>印刷監製</label>
+              <label class="hy-check"><input type="checkbox">提供原始檔</label>
             </div>
           </div>
-          <div class="cl cl-dark cl-icons" style="--x:60px;--y:540px;--r:-6deg">
-            <span data-icon="search"></span><span data-icon="calendar"></span><span data-icon="sparkles"></span><span data-icon="megaphone"></span><span data-icon="brush"></span><span data-icon="app"></span>
+        </div>
+
+        <!-- 3 品項、專案 -->
+        <div class="sc-row">
+          <div class="sc-tile" style="--w:4;--r:-2deg;--dx:6px;--dy:0px"><h4>印刷品項</h4><ul class="sc-items"><li><div><b>名片</b><span class="hy-tag hy-tag--sm">霧面</span></div><div class="hy-quantity hy-quantity--sm" data-quantity data-min="1" data-max="20"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>2</output><small>盒</small></span><button aria-label="增加" data-icon="plus"></button></div></li><li><div><b>海報 A2</b><span class="hy-tag hy-tag--sm">燙金</span></div><div class="hy-quantity hy-quantity--sm" data-quantity data-min="1" data-max="20"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>5</output><small>張</small></span><button aria-label="增加" data-icon="plus"></button></div></li><li><div><b>資料夾</b><span class="hy-tag hy-tag--sm">雪銅紙</span></div><div class="hy-quantity hy-quantity--sm" data-quantity data-min="1" data-max="20"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>3</output><small>組</small></span><button aria-label="增加" data-icon="plus"></button></div></li><li><div><b>信封</b><span class="hy-tag hy-tag--sm">道林紙</span></div><div class="hy-quantity hy-quantity--sm" data-quantity data-min="1" data-max="20"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>1</output><small>包</small></span><button aria-label="增加" data-icon="plus"></button></div></li><li><div><b>貼紙</b><span class="hy-tag hy-tag--sm">防水</span></div><div class="hy-quantity hy-quantity--sm" data-quantity data-min="1" data-max="20"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>4</output><small>張</small></span><button aria-label="增加" data-icon="plus"></button></div></li></ul></div>
+          <article class="sc-tile sc-project" style="--w:8;--r:1.2deg;--dx:-6px;--dy:-4px">
+            <img src="assets/images/office-1.jpg" alt="半年設計辦公室">
+            <div class="sc-project__body">
+              <div class="sc-between"><span class="hy-badge hy-badge--info">進行中</span><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></div>
+              <h3>春季主視覺</h3>
+              <ol class="hy-timeline">
+                <li class="hy-timeline__item is-past"><div class="hy-timeline__body"><div class="hy-timeline__title">提案</div><div class="hy-timeline__meta">12/10</div></div></li>
+                <li class="hy-timeline__item is-current"><div class="hy-timeline__body"><div class="hy-timeline__title">設計中</div><div class="hy-timeline__meta">12/22・第一版確認中</div></div></li>
+                <li class="hy-timeline__item"><div class="hy-timeline__body"><div class="hy-timeline__title">交件</div><div class="hy-timeline__meta">預計 1/9</div></div></li>
+              </ol>
+              <div class="sc-between"><span class="hy-avatar-group"><span class="hy-avatar hy-avatar--sm">E</span><span class="hy-avatar hy-avatar--sm">J</span><span class="hy-avatar hy-avatar--sm">A</span><span class="hy-avatar hy-avatar--sm hy-avatar--more">+2</span></span><button class="hy-text-btn hy-text-btn--sm hy-text-btn--icon-right" data-icon-right="arrow-right">查看專案</button></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4 編輯圖片、新增專案、日期 -->
+        <div class="sc-row">
+          <div class="sc-tile sc-editor" data-editor style="--w:4;--r:2deg;--dx:6px;--dy:-4px">
+              <div class="sc-editor__stage"><img src="assets/images/cat.jpg" alt="一間設計公司，一隻貓 主視覺" draggable="false"></div>
+              <div class="sc-between"><h4>位置與大小</h4><small>拖曳圖片就能移動</small></div>
+              <label class="hy-slider" data-slider data-unit="%"><span class="hy-slider__label">縮放</span><span class="hy-slider__track"><input class="hy-slider__input" type="range" min="100" max="300" value="140"></span><output class="hy-slider__value">140%</output></label>
+              <label class="hy-slider" data-slider data-unit="px"><span class="hy-slider__label">圓角</span><span class="hy-slider__track"><input class="hy-slider__input" type="range" min="0" max="80" value="12" data-edit="radius"></span><output class="hy-slider__value">12px</output></label>
+              <label class="hy-slider" data-slider data-unit="%"><span class="hy-slider__label">亮度</span><span class="hy-slider__track"><input class="hy-slider__input" type="range" min="50" max="150" value="100" data-edit="bright"></span><output class="hy-slider__value">100%</output></label>
+              <div class="sc-between"><div class="hy-segmented" role="group" aria-label="圖片比例" data-segmented><button class="hy-segmented__item" aria-pressed="true" data-ratio="1 / 1">1:1</button><button class="hy-segmented__item" aria-pressed="false" data-ratio="4 / 3">4:3</button><button class="hy-segmented__item" aria-pressed="false" data-ratio="16 / 9">16:9</button></div><button class="hy-btn hy-btn--tertiary hy-btn--sm" data-reset>重設</button></div>
+            </div>
+          <div class="sc-tile sc-form" style="--w:4;--r:-1.5deg;--dx:0px;--dy:4px">
+            <h4>新增專案</h4>
+            <div class="hy-field"><label class="hy-field__label" for="scName">專案名稱 <small>必填</small></label><input class="hy-input" id="scName" placeholder="例如：春季主視覺"></div>
+            <div class="hy-field"><label class="hy-field__label" for="scType">設計類型</label><select class="hy-select" id="scType"><option>品牌識別</option><option>網站設計</option><option>影像製作</option></select></div>
+            <div class="hy-field"><span class="hy-field__label">標籤</span><div class="sc-wrap" data-tag-group><span class="hy-tag">急件<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span><span class="hy-tag">印刷<button class="hy-tag__remove" aria-label="移除" data-icon="close"></button></span><button class="hy-tag hy-tag--add" data-icon="plus">新增標籤</button></div></div>
+            <div class="sc-between sc-inline"><span class="hy-field__label">提案數</span><div class="hy-quantity hy-quantity--sm" data-quantity data-min="1" data-max="5"><button aria-label="減少" data-icon="minus"></button><span class="hy-quantity__value"><output>2</output><small>款</small></span><button aria-label="增加" data-icon="plus"></button></div></div>
+            <div class="hy-field"><label class="hy-field__label" for="scNote">備註 <small>選填</small></label><textarea class="hy-textarea" id="scNote" placeholder="想法、參考資料、注意事項"></textarea></div>
+            <div class="sc-actions"><button class="hy-btn hy-btn--tertiary" data-toast="已儲存草稿">存草稿</button><button class="hy-btn hy-btn--primary hy-btn--icon-left" data-icon="plus" data-toast="專案已建立">建立專案</button></div>
           </div>
-          <div class="cl cl-bare cl--wide" style="--x:360px;--y:500px;--r:2deg">
-            <div class="hy-toast">已儲存草稿 <button>復原</button></div>
+          <div class="sc-tile" style="--w:4;--r:2.5deg;--dx:-6px;--dy:2px">
+              <div class="hy-datefield" data-datepicker="range" data-inline data-preset="6,17">
+                <label class="hy-field__label">專案期間</label>
+                <button type="button" class="hy-input hy-datefield__trigger"><span data-dp-value>選擇日期區間</span><span data-icon="calendar"></span></button>
+                <div class="hy-calendar" hidden></div>
+              </div>
+            </div>
+        </div>
+
+        <!-- 5 專案清單 -->
+        <div class="sc-row">
+          <div class="sc-tile sc-list" data-table-filter style="--w:12;--r:-.8deg;--dx:0px;--dy:-4px">
+            <div class="sc-between sc-list__head"><h3>專案清單</h3><div class="sc-list__tools"><div class="hy-search hy-search--sm"><span data-icon="search"></span><input class="hy-input" placeholder="搜尋專案或客戶" aria-label="搜尋專案或客戶"></div><button class="hy-btn hy-btn--primary hy-btn--sm hy-btn--icon-left" data-icon="plus" data-toast="已新增一筆空白專案">新增</button></div></div>
+            <div class="hy-tabs hy-tabs--slide" role="tablist" data-tabs><button class="hy-tab" role="tab" aria-selected="true" data-filter="all">全部<span class="hy-tab__count">6</span></button><button class="hy-tab" role="tab" aria-selected="false" data-filter="info">進行中<span class="hy-tab__count">3</span></button><button class="hy-tab" role="tab" aria-selected="false" data-filter="warning">待確認<span class="hy-tab__count">1</span></button><button class="hy-tab" role="tab" aria-selected="false" data-filter="success">已完成<span class="hy-tab__count">1</span></button><button class="hy-tab" role="tab" aria-selected="false" data-filter="draft">草稿<span class="hy-tab__count">1</span></button></div>
+            <div class="hy-table-wrap hy-scroll"><table class="hy-table"><thead><tr><th>專案</th><th>客戶</th><th>狀態</th><th>負責人</th><th>更新</th><th class="is-action"></th></tr></thead><tbody><tr data-status="info"><td class="is-strong">春季主視覺</td><td>好日子咖啡</td><td><span class="hy-badge hy-badge--sm hy-badge--info">進行中</span></td><td><span class="hy-avatar hy-avatar--xs">E</span></td><td class="is-muted">12/22</td><td class="is-action"><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></td></tr><tr data-status="info"><td class="is-strong">官網改版</td><td>山嵐民宿</td><td><span class="hy-badge hy-badge--sm hy-badge--info">進行中</span></td><td><span class="hy-avatar hy-avatar--xs">J</span></td><td class="is-muted">12/21</td><td class="is-action"><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></td></tr><tr data-status="warning"><td class="is-strong">開幕活動佈置</td><td>小島書店</td><td><span class="hy-badge hy-badge--sm hy-badge--warning">待確認</span></td><td><span class="hy-avatar hy-avatar--xs">A</span></td><td class="is-muted">12/20</td><td class="is-action"><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></td></tr><tr data-status="info"><td class="is-strong">禮盒包裝</td><td>禾田食品</td><td><span class="hy-badge hy-badge--sm hy-badge--info">進行中</span></td><td><span class="hy-avatar hy-avatar--xs">E</span></td><td class="is-muted">12/18</td><td class="is-action"><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></td></tr><tr data-status="success"><td class="is-strong">品牌識別手冊</td><td>好日子咖啡</td><td><span class="hy-badge hy-badge--sm hy-badge--success">已完成</span></td><td><span class="hy-avatar hy-avatar--xs">J</span></td><td class="is-muted">12/12</td><td class="is-action"><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></td></tr><tr data-status="draft"><td class="is-strong">社群貼文模板</td><td>山嵐民宿</td><td><span class="hy-badge hy-badge--sm ">草稿</span></td><td><span class="hy-avatar hy-avatar--xs">A</span></td><td class="is-muted">12/10</td><td class="is-action"><button class="hy-icon-btn hy-icon-btn--sm" aria-label="更多" data-icon="more-horizontal"></button></td></tr><tr class="sc-empty" hidden><td colspan="6">找不到符合的專案</td></tr></tbody></table></div>
           </div>
-          <div class="cl cl--wide" style="--x:330px;--y:590px;--r:-3deg;padding:12px">
-            <div class="hy-search" style="width:300px"><span data-icon="search"></span><input class="hy-input" placeholder="搜尋客戶或專案"></div>
+        </div>
+
+        <!-- 6 步驟＋卡片選項 -->
+        <div class="sc-row">
+          <div class="sc-tile sc-soft sc-steps" style="--w:12;--r:.6deg;--dx:0px;--dy:-4px">
+            <div class="hy-step-segment sc-segment"><div class="is-done" data-icon-small="check">需求</div><div class="is-current"><b>2</b>選擇服務</div><div><b>3</b>時程</div><div><b>4</b>確認</div></div>
+            <div class="sc-cards hy-scroll" data-toggle-group><button class="hy-chip-card" aria-pressed="true"><span class="hy-chip-card__text"><span class="hy-chip-card__title">品牌識別</span><span class="hy-chip-card__meta">Logo、色彩、字體</span></span></button><button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><span class="hy-chip-card__title">網站設計</span><span class="hy-chip-card__meta">官網、活動頁</span></span></button><button class="hy-chip-card" aria-pressed="true"><span class="hy-chip-card__text"><span class="hy-chip-card__title">形象影片</span><span class="hy-chip-card__meta">腳本、拍攝、剪輯</span></span></button><button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><span class="hy-chip-card__title">產品包裝</span><span class="hy-chip-card__meta">盒型、標籤</span></span></button><button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><span class="hy-chip-card__title">平面攝影</span><span class="hy-chip-card__meta">商品、空間</span></span></button><button class="hy-chip-card" aria-pressed="false"><span class="hy-chip-card__text"><span class="hy-chip-card__title">插畫繪製</span><span class="hy-chip-card__meta">角色、情境</span></span></button></div>
+            <div class="sc-between"><button class="hy-text-btn">上一步</button><button class="hy-btn hy-btn--primary hy-btn--lg hy-btn--icon-right" data-icon-right="arrow-right" data-toast="前往下一步">下一步</button></div>
           </div>
-          <div class="cl" style="--x:740px;--y:520px;--r:-4deg">
-            <div class="cl-label">Quantity</div>
-            <div class="hy-quantity" data-quantity data-min="0" data-max="10"><button aria-label="減少" data-icon="minus"></button><output>2</output><button aria-label="增加" data-icon="plus"></button></div>
-          </div>
-          <div class="cl cl-bare" style="--x:1000px;--y:560px;--r:5deg">
-            <div class="cl-col" style="align-items:flex-start;gap:12px">
-              <div class="hy-tooltip">複製連結</div>
-              <button class="hy-icon-btn hy-icon-btn--secondary" aria-label="複製" data-icon="copy"></button>
+        </div>
+
+        <!-- 7 輪播、常見問題 -->
+        <div class="sc-row">
+          <div class="sc-tile" style="--w:7;--r:-1deg;--dx:4px;--dy:0px">
+            <div class="hy-carousel-image" data-carousel-image>
+              <div class="hy-carousel-image__stage">
+                <img class="is-active" src="assets/images/office-2.jpg" alt="半年設計辦公座位" data-caption="半年設計｜辦公座位">
+                <img src="assets/images/logo.jpg" alt="HYDS 半年設計整合 Logo" data-caption="半年設計｜品牌 Logo">
+                <img src="assets/images/cat.jpg" alt="一間設計公司，一隻貓 主視覺" data-caption="半年設計｜一間設計公司，一隻貓">
+                <button class="hy-icon-btn hy-icon-btn--secondary hy-carousel-image__prev" aria-label="上一張" data-icon="chevron-left"></button>
+                <button class="hy-icon-btn hy-icon-btn--secondary hy-carousel-image__next" aria-label="下一張" data-icon="chevron-right"></button>
+                <span class="hy-carousel-image__count">1 / 3</span>
+              </div>
+              <div class="hy-carousel-image__foot"><span class="hy-carousel-image__caption">半年設計｜辦公座位</span><div class="hy-dots"></div></div>
             </div>
           </div>
-          <div class="cl" style="--x:960px;--y:680px;--r:-2deg">
-            <div class="cl-row"><span class="hy-step-indicator hy-step-indicator--done" data-icon-small="check"></span><span class="hy-step-indicator hy-step-indicator--current">2</span><span class="hy-step-indicator hy-step-indicator--upcoming">3</span></div>
+          <div class="sc-tile" style="--w:5;--r:1.5deg;--dx:-6px;--dy:-6px">
+            <h4>常見問題</h4>
+            <div>
+              <details class="hy-accordion hy-accordion--inline" open><summary class="hy-accordion__head">製作流程需要多久？<span class="hy-accordion__icon" data-icon="chevron-down"></span></summary><div class="hy-accordion__body">一般品牌識別約 4–6 週，開始前會先和你確認時程。</div></details>
+              <details class="hy-accordion hy-accordion--inline"><summary class="hy-accordion__head">可以只做 Logo 嗎？<span class="hy-accordion__icon" data-icon="chevron-down"></span></summary><div class="hy-accordion__body">可以，之後需要再延伸名片、包裝等應用。</div></details>
+              <details class="hy-accordion hy-accordion--inline"><summary class="hy-accordion__head">提案可以修改幾次？<span class="hy-accordion__icon" data-icon="chevron-down"></span></summary><div class="hy-accordion__body">每個階段包含兩次修改。</div></details>
+              <details class="hy-accordion hy-accordion--inline"><summary class="hy-accordion__head">會提供哪些檔案？<span class="hy-accordion__icon" data-icon="chevron-down"></span></summary><div class="hy-accordion__body">AI、PDF、PNG，印刷檔另附出血設定。</div></details>
+            </div>
           </div>
-          <div class="cl" style="--x:620px;--y:690px;--r:3deg">
-            <div class="cl-row"><button class="hy-btn hy-btn--primary hy-btn--sm">儲存</button><button class="hy-text-btn" data-icon-right="arrow-right">查看全部</button></div>
-          </div>
+        </div>
+
+        <!-- 8 彈窗 -->
+        <div class="sc-row">
+          <div class="sc-tile sc-photo" style="--w:12;--r:-.6deg;--dx:0px;--dy:0px"><img src="assets/images/office-2.jpg" alt="半年設計辦公座位"><div class="hy-dialog" role="group" aria-label="確認送出"><svg class="hy-dialog__illustration" viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="22" fill="#EADABB" fill-opacity=".3"/><circle cx="40" cy="40" r="14" fill="#000"/><path d="M32.5 40.5L36 37L39.5 40.5L46 34L49.5 37.5L39.5 47.5L32.5 40.5Z" fill="#D8C59F"/><circle cx="62" cy="20" r="3" fill="#BAA57E"/><circle cx="17" cy="58" r="2" fill="#D8C59F"/></svg><div class="hy-dialog__text"><h4 class="hy-dialog__title">確定送出提案？</h4><p class="hy-dialog__desc">送出後客戶會收到 Email，內容將無法再修改。</p></div><div class="hy-dialog__actions"><button class="hy-btn hy-btn--secondary" data-toast="好，回去再檢查一下">再檢查一下</button><button class="hy-btn hy-btn--primary" data-toast="提案已送出">確定送出</button></div></div></div>
         </div>
       </div>
     </section>
